@@ -1,18 +1,24 @@
 /* ==========================================================================
-   Modern CSS Reset
+   Modern CSS Reset (Ultimate Edition)
    ========================================================================== */
 /* 1. Use a more-intuitive box-sizing model */
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
-/* 2. Remove default margin and padding */
-* {
+/* 2. Remove default margin (and keep padding zeroing from before) */
+*:not(dialog) {
   margin: 0;
   padding: 0;
 }
 
-/* 3. Allow percentage-based heights in the application and smooth scrolling */
+/* 3. Enable keyword animations (like height: auto) */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+/* 4. Allow percentage-based heights and smooth scrolling */
 html {
   scroll-behavior: smooth;
   height: 100%;
@@ -20,10 +26,6 @@ html {
 
 body {
   height: 100%;
-}
-
-/* 4. Improve text rendering */
-body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -35,7 +37,7 @@ img, picture, video, canvas, svg {
   max-width: 100%;
 }
 
-/* 6. Remove built-in form typography styles */
+/* 6. Inherit fonts for form controls */
 input, button, textarea, select {
   font: inherit;
 }
@@ -45,11 +47,34 @@ p, h1, h2, h3, h4, h5, h6 {
   overflow-wrap: break-word;
 }
 
-/* 8. Create a root stacking context */
+/* 8. Improve line wrapping (Modern Typography) */
+p {
+  text-wrap: pretty;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+/* 9. Create a root stacking context */
 #root, #__next {
   isolation: isolate;
 }
 
+/* 10. Remove all animations, transitions and smooth scroll for people that prefer not to see them */
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 .bfy-row {
   display: flex;
   flex-wrap: wrap;
