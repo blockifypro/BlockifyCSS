@@ -12,8 +12,13 @@
   padding: 0;
 }
 
-/* 3. Allow percentage-based heights in the application */
-html, body {
+/* 3. Allow percentage-based heights in the application and smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
   height: 100%;
 }
 
