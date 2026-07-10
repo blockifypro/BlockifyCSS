@@ -1,0 +1,221 @@
+// Animation Variables
+$bfy-animation-duration: 1s !default;
+$bfy-animation-fast: 0.5s !default;
+$bfy-animation-slow: 2s !default;
+
+// Base animation class
+.bfy-animated {
+  animation-duration: $bfy-animation-duration;
+  animation-fill-mode: both;
+}
+
+// Scroll modifier
+.bfy-animate-on-scroll {
+  visibility: hidden;
+  animation-play-state: paused !important;
+}
+.bfy-animate-on-scroll.bfy-is-visible {
+  visibility: visible;
+  animation-play-state: running !important;
+}
+.bfy-animate-reset {
+  animation: none !important;
+}
+
+// Modifiers
+.bfy-animated-fast {
+  animation-duration: $bfy-animation-fast;
+}
+.bfy-animated-slow {
+  animation-duration: $bfy-animation-slow;
+}
+.bfy-animated-infinite {
+  animation-iteration-count: infinite;
+}
+.bfy-animated-delay-1s {
+  animation-delay: 1s;
+}
+.bfy-animated-delay-2s {
+  animation-delay: 2s;
+}
+.bfy-animated-delay-3s {
+  animation-delay: 3s;
+}
+
+/* ==========================================================================
+   Fading Entrances & Exits
+   ========================================================================== */
+
+@keyframes bfy-fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.bfy-fadeIn { animation-name: bfy-fadeIn; }
+
+@keyframes bfy-fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.bfy-fadeOut { animation-name: bfy-fadeOut; }
+
+/* ==========================================================================
+   Sliding Entrances
+   ========================================================================== */
+
+@keyframes bfy-slideInUp {
+  from {
+    transform: translate3d(0, 100%, 0);
+    visibility: visible;
+  }
+  to { transform: translate3d(0, 0, 0); }
+}
+.bfy-slideInUp { animation-name: bfy-slideInUp; }
+
+@keyframes bfy-slideInDown {
+  from {
+    transform: translate3d(0, -100%, 0);
+    visibility: visible;
+  }
+  to { transform: translate3d(0, 0, 0); }
+}
+.bfy-slideInDown { animation-name: bfy-slideInDown; }
+
+@keyframes bfy-slideInLeft {
+  from {
+    transform: translate3d(-100%, 0, 0);
+    visibility: visible;
+  }
+  to { transform: translate3d(0, 0, 0); }
+}
+.bfy-slideInLeft { animation-name: bfy-slideInLeft; }
+
+@keyframes bfy-slideInRight {
+  from {
+    transform: translate3d(100%, 0, 0);
+    visibility: visible;
+  }
+  to { transform: translate3d(0, 0, 0); }
+}
+.bfy-slideInRight { animation-name: bfy-slideInRight; }
+
+/* ==========================================================================
+   Sliding Exits
+   ========================================================================== */
+
+@keyframes bfy-slideOutUp {
+  from { transform: translate3d(0, 0, 0); }
+  to {
+    visibility: hidden;
+    transform: translate3d(0, -100%, 0);
+  }
+}
+.bfy-slideOutUp { animation-name: bfy-slideOutUp; }
+
+@keyframes bfy-slideOutDown {
+  from { transform: translate3d(0, 0, 0); }
+  to {
+    visibility: hidden;
+    transform: translate3d(0, 100%, 0);
+  }
+}
+.bfy-slideOutDown { animation-name: bfy-slideOutDown; }
+
+/* ==========================================================================
+   Zooming Entrances & Exits
+   ========================================================================== */
+
+@keyframes bfy-zoomIn {
+  from {
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+  50% { opacity: 1; }
+}
+.bfy-zoomIn { animation-name: bfy-zoomIn; }
+
+@keyframes bfy-zoomOut {
+  from { opacity: 1; }
+  50% {
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+  to { opacity: 0; }
+}
+.bfy-zoomOut { animation-name: bfy-zoomOut; }
+
+/* ==========================================================================
+   Attention Seekers
+   ========================================================================== */
+
+@keyframes bfy-bounce {
+  from, 20%, 53%, 80%, to {
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    transform: translate3d(0, 0, 0);
+  }
+  40%, 43% {
+    animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+    transform: translate3d(0, -30px, 0);
+  }
+  70% {
+    animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+    transform: translate3d(0, -15px, 0);
+  }
+  90% { transform: translate3d(0, -4px, 0); }
+}
+.bfy-bounce {
+  animation-name: bfy-bounce;
+  transform-origin: center bottom;
+}
+
+@keyframes bfy-pulse {
+  from { transform: scale3d(1, 1, 1); }
+  50% { transform: scale3d(1.05, 1.05, 1.05); }
+  to { transform: scale3d(1, 1, 1); }
+}
+.bfy-pulse { animation-name: bfy-pulse; }
+
+/* ==========================================================================
+   Continuous Floating
+   ========================================================================== */
+
+@keyframes bfy-float-y {
+  0% { transform: translateY(15px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(15px); }
+}
+.bfy-float-y { 
+  animation-name: bfy-float-y;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes bfy-float-x {
+  0% { transform: translateX(-15px); }
+  50% { transform: translateX(15px); }
+  100% { transform: translateX(-15px); }
+}
+.bfy-float-x { 
+  animation-name: bfy-float-x;
+  animation-timing-function: ease-in-out;
+}
+
+/* ==========================================================================
+   Shadow Animations
+   ========================================================================== */
+
+@keyframes bfy-pulse-shadow {
+  0% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+  50% { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+}
+.bfy-pulse-shadow {
+  animation-name: bfy-pulse-shadow;
+}
+
+@keyframes bfy-pulse-shadow-glow {
+  0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+  50% { box-shadow: 0 0 20px 5px rgba(79, 70, 229, 0.5); }
+  100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+}
+.bfy-pulse-shadow-glow {
+  animation-name: bfy-pulse-shadow-glow;
+}

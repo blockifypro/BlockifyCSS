@@ -1,0 +1,31 @@
+@use "sass:math";
+@use "variables" as *;
+@use "mixins" as *;
+
+// Flexbox Row
+.bfy-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+// Base Flexbox Columns (applies to 0px and up)
+@for $i from 1 through $grid-columns {
+  .bfy-col-#{$i} {
+    flex: 0 0 math.percentage(math.div($i, $grid-columns));
+    max-width: math.percentage(math.div($i, $grid-columns));
+    box-sizing: border-box; // Ensure padding doesn't affect width
+  }
+}
+
+// Responsive Flexbox Columns
+@each $name, $width in $breakpoints {
+  @include breakpoint($name) {
+    @for $i from 1 through $grid-columns {
+      .#{$name}\:bfy-col-#{$i} {
+        flex: 0 0 math.percentage(math.div($i, $grid-columns));
+        max-width: math.percentage(math.div($i, $grid-columns));
+        box-sizing: border-box;
+      }
+    }
+  }
+}

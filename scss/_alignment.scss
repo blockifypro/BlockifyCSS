@@ -1,0 +1,56 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+$alignment: (
+  'justify-content': (
+    start: flex-start,
+    end: flex-end,
+    center: center,
+    space-between: space-between,
+    space-around: space-around,
+    space-evenly: space-evenly
+  ),
+  'justify-items': (
+    start: start,
+    end: end,
+    center: center,
+    stretch: stretch
+  ),
+  'align-content': (
+    start: flex-start,
+    end: flex-end,
+    center: center,
+    space-between: space-between,
+    space-around: space-around,
+    stretch: stretch
+  ),
+  'align-items': (
+    start: flex-start,
+    end: flex-end,
+    center: center,
+    baseline: baseline,
+    stretch: stretch
+  )
+);
+
+// Base alignment classes (applies to 0px and up)
+@each $property, $values in $alignment {
+  @each $key, $value in $values {
+    .bfy-#{$property}-#{$key} {
+      #{$property}: #{$value};
+    }
+  }
+}
+
+// Responsive alignment classes
+@each $name, $width in $breakpoints {
+  @include breakpoint($name) {
+    @each $property, $values in $alignment {
+      @each $key, $value in $values {
+        .#{$name}\:bfy-#{$property}-#{$key} {
+          #{$property}: #{$value};
+        }
+      }
+    }
+  }
+}

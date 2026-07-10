@@ -1,0 +1,41 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// Grid Container
+.bfy-grid {
+  display: grid;
+}
+
+// Base Grid Columns and Spans (applies to 0px and up)
+@for $i from 1 through $grid-columns {
+  .bfy-grid-cols-#{$i} {
+    grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
+  }
+  
+  .bfy-grid-col-span-#{$i} {
+    grid-column: span #{$i} / span #{$i};
+  }
+  
+  .bfy-grid-row-span-#{$i} {
+    grid-row: span #{$i} / span #{$i};
+  }
+}
+
+// Responsive Grid Classes
+@each $name, $width in $breakpoints {
+  @include breakpoint($name) {
+    @for $i from 1 through $grid-columns {
+      .#{$name}\:bfy-grid-cols-#{$i} {
+        grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
+      }
+      
+      .#{$name}\:bfy-grid-col-span-#{$i} {
+        grid-column: span #{$i} / span #{$i};
+      }
+      
+      .#{$name}\:bfy-grid-row-span-#{$i} {
+        grid-row: span #{$i} / span #{$i};
+      }
+    }
+  }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlockifyCSS - Colors</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/blockify.css">
+  <style>
+    body { font-family: 'Inter', sans-serif; margin: 0; padding: 0; }
+    .nav-links { gap: 1rem; }
+    a { text-decoration: none; }
+  </style>
+</head>
+<body class="bfy-bg-light bfy-text-dark">
+
+  <nav class="bfy-bg-white bfy-shadow-sm bfy-py-3 bfy-px-4 bfy-d-flex bfy-justify-content-space-between bfy-align-items-center bfy-position-sticky bfy-top-0" style="z-index: 10;">
+    <a href="index.html" class="bfy-fw-black bfy-fs-4 bfy-text-primary">BlockifyCSS</a>
+    <div class="bfy-d-none tab:bfy-d-flex nav-links">
+      <a href="container.html" class="bfy-text-dark bfy-fw-medium">Container</a>
+      <a href="grid.html" class="bfy-text-dark bfy-fw-medium">Grid</a>
+      <a href="flexbox.html" class="bfy-text-dark bfy-fw-medium">Flexbox</a>
+      <a href="animations.html" class="bfy-text-dark bfy-fw-medium">Animations</a>
+      <a href="colors.html" class="bfy-text-primary bfy-fw-bold">Colors</a>
+      <a href="typography.html" class="bfy-text-dark bfy-fw-medium">Typography</a>
+      <a href="spacing.html" class="bfy-text-dark bfy-fw-medium">Spacing</a>
+      <a href="borders.html" class="bfy-text-dark bfy-fw-medium">Borders</a>
+    </div>
+  </nav>
+
+  <main class="bfy-container bfy-px-3 bfy-py-5">
+    <h1 class="bfy-fs-1 bfy-fw-bold bfy-mb-4">Colors</h1>
+    <p class="bfy-fs-5 bfy-text-gray-dark bfy-mb-5">Modern color palettes for backgrounds, text, and borders.</p>
+
+    <h2 class="bfy-fs-3 bfy-fw-semibold bfy-mb-3">Background Colors</h2>
+    <div class="bfy-grid bfy-grid-cols-2 tab:bfy-grid-cols-4 bfy-mb-5" style="gap: 1rem;">
+      <div class="bfy-bg-primary bfy-text-white bfy-p-4 bfy-rounded bfy-text-center">primary</div>
+      <div class="bfy-bg-secondary bfy-text-white bfy-p-4 bfy-rounded bfy-text-center">secondary</div>
+      <div class="bfy-bg-success bfy-text-white bfy-p-4 bfy-rounded bfy-text-center">success</div>
+      <div class="bfy-bg-danger bfy-text-white bfy-p-4 bfy-rounded bfy-text-center">danger</div>
+      <div class="bfy-bg-warning bfy-text-dark bfy-p-4 bfy-rounded bfy-text-center">warning</div>
+      <div class="bfy-bg-info bfy-text-white bfy-p-4 bfy-rounded bfy-text-center">info</div>
+      <div class="bfy-bg-dark bfy-text-white bfy-p-4 bfy-rounded bfy-text-center">dark</div>
+      <div class="bfy-bg-gray bfy-text-white bfy-p-4 bfy-rounded bfy-text-center">gray</div>
+    </div>
+
+    <h2 class="bfy-fs-3 bfy-fw-semibold bfy-mb-3">Text Colors</h2>
+    <div class="bfy-bg-white bfy-p-4 bfy-rounded bfy-shadow-sm bfy-mb-5">
+      <p class="bfy-text-primary bfy-fs-4 bfy-fw-bold bfy-mb-2">This is primary text.</p>
+      <p class="bfy-text-success bfy-fs-4 bfy-fw-bold bfy-mb-2">This is success text.</p>
+      <p class="bfy-text-danger bfy-fs-4 bfy-fw-bold bfy-mb-2">This is danger text.</p>
+      <p class="bfy-text-warning bfy-fs-4 bfy-fw-bold bfy-mb-2">This is warning text.</p>
+      <p class="bfy-text-gray bfy-fs-4 bfy-fw-bold">This is gray text.</p>
+    </div>
+
+    <h2 class="bfy-fs-3 bfy-fw-semibold bfy-mb-3">Dynamic Arbitrary Colors (JIT)</h2>
+    <p class="bfy-fs-5 bfy-text-gray-dark bfy-mb-2">Use any custom HEX, RGB, or HSL color instantly by wrapping it in brackets. The framework will automatically parse it and apply the style using Javascript.</p>
+    
+    <div class="bfy-bg-dark bfy-text-white bfy-p-3 bfy-rounded bfy-mb-4 bfy-fs-sm" style="font-family: monospace;">
+      &lt;div class="bfy-bg-[#253685] bfy-text-[#ffcc00]"&gt;Custom Colors!&lt;/div&gt;
+    </div>
+
+    <div class="bfy-grid bfy-grid-cols-1 tab:bfy-grid-cols-2 desk:bfy-grid-cols-3 bfy-mb-5" style="gap: 1rem;">
+      <!-- HEX Example -->
+      <div class="bfy-bg-[#253685] bfy-text-[#ffcc00] bfy-p-4 bfy-rounded bfy-text-center bfy-fs-4 bfy-fw-bold bfy-shadow">
+        bfy-bg-[#253685]<br><span class="bfy-fs-5 bfy-fw-normal">(HEX Color)</span>
+      </div>
+      
+      <!-- RGBA Example -->
+      <div class="bfy-bg-[rgba(255,99,71,0.2)] bfy-text-[tomato] bfy-border-[tomato] bfy-border-2 bfy-p-4 bfy-rounded bfy-text-center bfy-fs-4 bfy-fw-bold">
+        bfy-bg-[rgba(255,99...)]<br><span class="bfy-fs-5 bfy-fw-normal">(RGBA Opacity)</span>
+      </div>
+
+      <!-- Named Color Example -->
+      <div class="bfy-bg-[hotpink] bfy-text-[white] bfy-border-[deeppink] bfy-border-4 bfy-p-4 bfy-rounded bfy-text-center bfy-fs-4 bfy-fw-bold bfy-shadow">
+        bfy-bg-[hotpink]<br><span class="bfy-fs-5 bfy-fw-normal">(Named Colors)</span>
+      </div>
+
+      <!-- HSL Example -->
+      <div class="bfy-bg-[hsl(120,60%,70%)] bfy-text-[hsl(120,80%,20%)] bfy-p-4 bfy-rounded bfy-text-center bfy-fs-4 bfy-fw-bold bfy-shadow">
+        bfy-bg-[hsl(120,60%,70%)]<br><span class="bfy-fs-5 bfy-fw-normal">(HSL Color)</span>
+      </div>
+
+      <!-- RGB Example -->
+      <div class="bfy-bg-[rgb(0,0,0)] bfy-text-[rgb(0,255,128)] bfy-p-4 bfy-rounded bfy-text-center bfy-fs-4 bfy-fw-bold bfy-shadow">
+        bfy-bg-[rgb(0,0,0)]<br><span class="bfy-fs-5 bfy-fw-normal">(RGB Color)</span>
+      </div>
+
+      <!-- HEX with Alpha Example (8 digits) -->
+      <div class="bfy-bg-[#0000ff33] bfy-text-[#0000ff] bfy-border-[#0000ff] bfy-border-2 bfy-p-4 bfy-rounded bfy-text-center bfy-fs-4 bfy-fw-bold">
+        bfy-bg-[#0000ff33]<br><span class="bfy-fs-5 bfy-fw-normal">(HEX Alpha)</span>
+      </div>
+    </div>
+  </main>
+
+    <footer class="bfy-bg-white bfy-border-top bfy-border-gray-light bfy-py-4 bfy-mt-5">
+    <div class="bfy-container bfy-d-flex bfy-justify-content-space-between bfy-align-items-center">
+      <div class="bfy-text-gray bfy-fw-medium">
+        &copy; 2026 BlockifyPro.
+      </div>
+      <div>
+        <a href="https://blockifypro.com" target="_blank" class="bfy-text-primary bfy-fw-bold" style="text-decoration: none;">blockifypro.com</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/blockify.js?v=1.1"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+$positions: static, relative, absolute, fixed, sticky;
+
+$position-values: (
+  0: 0,
+  25: 25%,
+  50: 50%,
+  75: 75%,
+  100: 100%,
+  auto: auto
+);
+
+@mixin generate-position-utilities($prefix: "") {
+  // Positions
+  @each $pos in $positions {
+    .#{$prefix}position-#{$pos} {
+      position: $pos;
+    }
+  }
+
+  // Top, Right, Bottom, Left
+  @each $key, $value in $position-values {
+    .#{$prefix}top-#{$key} { top: $value; }
+    .#{$prefix}right-#{$key} { right: $value; }
+    .#{$prefix}bottom-#{$key} { bottom: $value; }
+    .#{$prefix}left-#{$key} { left: $value; }
+  }
+
+  // Transform Middle
+  .#{$prefix}transform-middle {
+    transform: translate(-50%, -50%);
+  }
+  .#{$prefix}transform-middle-x {
+    transform: translateX(-50%);
+  }
+  .#{$prefix}transform-middle-y {
+    transform: translateY(-50%);
+  }
+}
+
+// Generate base utilities (0px and up)
+@include generate-position-utilities("bfy-");
+
+// Generate responsive utilities
+@each $name, $width in $breakpoints {
+  @include breakpoint($name) {
+    @include generate-position-utilities("#{$name}\\:bfy-");
+  }
+}

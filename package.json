@@ -1,0 +1,24 @@
+{
+  "name": "blockifycss",
+  "version": "1.0.0",
+  "description": "Mobile-first SCSS flexbox and grid framework",
+  "main": "index.js",
+  "scripts": {
+    "build": "sass scss/blockify.scss css/blockify.css --style expanded",
+    "build:min": "sass scss/blockify.scss css/blockify.min.css --style compressed",
+    "watch": "sass --watch scss/blockify.scss css/blockify.css"
+  },
+  "keywords": [
+    "css",
+    "framework",
+    "flexbox",
+    "grid",
+    "mobile-first",
+    "jit"
+  ],
+  "author": "BFY Team",
+  "license": "MIT",
+  "devDependencies": {
+    "sass": "^1.69.0"
+  }
+}

@@ -1,0 +1,20 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+$displays: none, inline, inline-block, block, grid, table, table-row, table-cell, flex, inline-flex;
+
+@mixin generate-display-utilities($prefix: "") {
+  @each $display in $displays {
+    .#{$prefix}d-#{$display} { display: $display !important; }
+  }
+}
+
+// Generate base utilities
+@include generate-display-utilities("bfy-");
+
+// Generate responsive utilities
+@each $name, $width in $breakpoints {
+  @include breakpoint($name) {
+    @include generate-display-utilities("#{$name}\\:bfy-");
+  }
+}

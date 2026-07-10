@@ -1,0 +1,46 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+$spacers: (
+  0: 0,
+  1: 0.25rem,
+  2: 0.5rem,
+  3: 1rem,
+  4: 1.5rem,
+  5: 3rem,
+  auto: auto
+) !default;
+
+@mixin generate-spacing-utilities($prefix: "") {
+  @each $key, $value in $spacers {
+    // Margin
+    .#{$prefix}m-#{$key} { margin: $value !important; }
+    .#{$prefix}mt-#{$key} { margin-top: $value !important; }
+    .#{$prefix}mr-#{$key} { margin-right: $value !important; }
+    .#{$prefix}mb-#{$key} { margin-bottom: $value !important; }
+    .#{$prefix}ml-#{$key} { margin-left: $value !important; }
+    .#{$prefix}mx-#{$key} { margin-left: $value !important; margin-right: $value !important; }
+    .#{$prefix}my-#{$key} { margin-top: $value !important; margin-bottom: $value !important; }
+    
+    // Padding
+    @if $key != auto {
+      .#{$prefix}p-#{$key} { padding: $value !important; }
+      .#{$prefix}pt-#{$key} { padding-top: $value !important; }
+      .#{$prefix}pr-#{$key} { padding-right: $value !important; }
+      .#{$prefix}pb-#{$key} { padding-bottom: $value !important; }
+      .#{$prefix}pl-#{$key} { padding-left: $value !important; }
+      .#{$prefix}px-#{$key} { padding-left: $value !important; padding-right: $value !important; }
+      .#{$prefix}py-#{$key} { padding-top: $value !important; padding-bottom: $value !important; }
+    }
+  }
+}
+
+// Generate base utilities
+@include generate-spacing-utilities("bfy-");
+
+// Generate responsive utilities
+@each $name, $width in $breakpoints {
+  @include breakpoint($name) {
+    @include generate-spacing-utilities("#{$name}\\:bfy-");
+  }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlockifyCSS - Flexbox</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/blockify.css">
+  <style>
+    body { font-family: 'Inter', sans-serif; margin: 0; padding: 0; }
+    .nav-links { gap: 1rem; }
+    a { text-decoration: none; }
+    .demo-box { background: #10b981; color: white; padding: 1rem; text-align: center; border-radius: 0.25rem; }
+  </style>
+</head>
+<body class="bfy-bg-light bfy-text-dark">
+
+  <nav class="bfy-bg-white bfy-shadow-sm bfy-py-3 bfy-px-4 bfy-d-flex bfy-justify-content-space-between bfy-align-items-center bfy-position-sticky bfy-top-0" style="z-index: 10;">
+    <a href="index.html" class="bfy-fw-black bfy-fs-4 bfy-text-primary">BlockifyCSS</a>
+    <div class="bfy-d-none tab:bfy-d-flex nav-links">
+      <a href="container.html" class="bfy-text-dark bfy-fw-medium">Container</a>
+      <a href="grid.html" class="bfy-text-dark bfy-fw-medium">Grid</a>
+      <a href="flexbox.html" class="bfy-text-primary bfy-fw-bold">Flexbox</a>
+      <a href="animations.html" class="bfy-text-dark bfy-fw-medium">Animations</a>
+      <a href="colors.html" class="bfy-text-dark bfy-fw-medium">Colors</a>
+      <a href="typography.html" class="bfy-text-dark bfy-fw-medium">Typography</a>
+      <a href="spacing.html" class="bfy-text-dark bfy-fw-medium">Spacing</a>
+      <a href="borders.html" class="bfy-text-dark bfy-fw-medium">Borders</a>
+    </div>
+  </nav>
+
+  <main class="bfy-container bfy-px-3 bfy-py-5">
+    <h1 class="bfy-fs-1 bfy-fw-bold bfy-mb-4">Flexbox System</h1>
+    <p class="bfy-fs-5 bfy-text-gray-dark bfy-mb-5">Align and distribute space among items in a container easily.</p>
+
+    <h2 class="bfy-fs-3 bfy-fw-semibold bfy-mb-3">Space Between</h2>
+    <div class="bfy-bg-white bfy-border bfy-border-gray-light bfy-p-3 bfy-rounded bfy-d-flex bfy-justify-content-space-between bfy-mb-5">
+      <div class="demo-box">Left</div>
+      <div class="demo-box">Right</div>
+    </div>
+
+    <h2 class="bfy-fs-3 bfy-fw-semibold bfy-mb-3">Center Alignment</h2>
+    <div class="bfy-bg-white bfy-border bfy-border-gray-light bfy-p-3 bfy-rounded bfy-d-flex bfy-justify-content-center bfy-align-items-center bfy-mb-5" style="height: 150px;">
+      <div class="demo-box bfy-bg-danger">Perfectly Centered</div>
+    </div>
+
+    <h2 class="bfy-fs-3 bfy-fw-semibold bfy-mb-3">Responsive Alignment</h2>
+    <p class="bfy-mb-3 bfy-text-gray"><code>bfy-justify-content-start tab:bfy-justify-content-end</code></p>
+    <div class="bfy-bg-white bfy-border bfy-border-gray-light bfy-p-3 bfy-rounded bfy-d-flex bfy-justify-content-start tab:bfy-justify-content-end bfy-mb-5">
+      <div class="demo-box bfy-bg-info">I move to the right on tablet!</div>
+    </div>
+  </main>
+
+    <footer class="bfy-bg-white bfy-border-top bfy-border-gray-light bfy-py-4 bfy-mt-5">
+    <div class="bfy-container bfy-d-flex bfy-justify-content-space-between bfy-align-items-center">
+      <div class="bfy-text-gray bfy-fw-medium">
+        &copy; 2026 BlockifyPro.
+      </div>
+      <div>
+        <a href="https://blockifypro.com" target="_blank" class="bfy-text-primary bfy-fw-bold" style="text-decoration: none;">blockifypro.com</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/blockify.js"></script>
+</body>
+</html>

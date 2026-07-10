@@ -1,0 +1,56 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+$font-sizes: (
+  1: clamp(2rem, 5vw, 3.5rem),
+  2: clamp(1.75rem, 4vw, 2.5rem),
+  3: clamp(1.5rem, 3vw, 2rem),
+  4: clamp(1.25rem, 2.5vw, 1.75rem),
+  5: clamp(1.125rem, 2vw, 1.5rem),
+  6: clamp(1rem, 1.5vw, 1.125rem),
+  "lg": 1.125rem,
+  "sm": 0.875rem,
+  "xs": 0.75rem
+) !default;
+
+$font-weights: (
+  "light": 300,
+  "normal": 400,
+  "medium": 500,
+  "semibold": 600,
+  "bold": 700,
+  "black": 900
+) !default;
+
+@mixin generate-typography-utilities($prefix: "") {
+  // Font Sizes
+  @each $key, $value in $font-sizes {
+    .#{$prefix}fs-#{$key} { font-size: $value !important; }
+  }
+
+  // Font Weights
+  @each $key, $value in $font-weights {
+    .#{$prefix}fw-#{$key} { font-weight: $value !important; }
+  }
+
+  // Text Alignment
+  .#{$prefix}text-center { text-align: center !important; }
+  .#{$prefix}text-left { text-align: left !important; }
+  .#{$prefix}text-right { text-align: right !important; }
+  .#{$prefix}text-justify { text-align: justify !important; }
+
+  // Text Transform
+  .#{$prefix}text-uppercase { text-transform: uppercase !important; }
+  .#{$prefix}text-lowercase { text-transform: lowercase !important; }
+  .#{$prefix}text-capitalize { text-transform: capitalize !important; }
+}
+
+// Generate base utilities
+@include generate-typography-utilities("bfy-");
+
+// Generate responsive utilities
+@each $name, $width in $breakpoints {
+  @include breakpoint($name) {
+    @include generate-typography-utilities("#{$name}\\:bfy-");
+  }
+}

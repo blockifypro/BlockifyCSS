@@ -1,0 +1,13 @@
+@use "sass:map";
+@use "variables" as *;
+
+// Media Query Mixin
+@mixin breakpoint($name) {
+  @if map.has-key($breakpoints, $name) {
+    @media (min-width: map.get($breakpoints, $name)) {
+      @content;
+    }
+  } @else {
+    @warn "Invalid breakpoint: #{$name}.";
+  }
+}

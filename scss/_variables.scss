@@ -1,0 +1,10 @@
+// Grid & Flexbox Variables
+$grid-columns: 12 !default;
+
+// Breakpoints (Mobile First)
+// Base is 0px
+$breakpoints: (
+  mob: 480px,
+  tab: 768px,
+  desk: 1024px
+) !default;

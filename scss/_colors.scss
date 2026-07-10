@@ -1,0 +1,29 @@
+@use "variables" as *;
+
+$colors: (
+  "primary": #4f46e5,
+  "secondary": #64748b,
+  "success": #10b981,
+  "danger": #ef4444,
+  "warning": #f59e0b,
+  "info": #3b82f6,
+  "light": #f8fafc,
+  "dark": #0f172a,
+  "white": #ffffff,
+  "black": #000000,
+  "gray": #94a3b8,
+  "gray-light": #e2e8f0,
+  "gray-dark": #334155,
+  "transparent": transparent
+) !default;
+
+@mixin generate-color-utilities($prefix: "") {
+  @each $name, $hex in $colors {
+    .#{$prefix}bg-#{$name} { background-color: $hex !important; }
+    .#{$prefix}text-#{$name} { color: $hex !important; }
+    .#{$prefix}border-#{$name} { border-color: $hex !important; }
+  }
+}
+
+// Base colors
+@include generate-color-utilities("bfy-");

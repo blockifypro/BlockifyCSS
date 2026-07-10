@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlockifyCSS - Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/blockify.css">
+  <style>
+    body { font-family: 'Inter', sans-serif; margin: 0; padding: 0; }
+    .nav-links { gap: 1rem; }
+    a { text-decoration: none; }
+    .doc-card { transition: transform 0.2s; }
+    .doc-card:hover { transform: translateY(-5px); }
+  </style>
+</head>
+<body class="bfy-bg-light bfy-text-dark">
+
+  <!-- Navbar -->
+  <nav class="bfy-bg-white bfy-shadow-sm bfy-py-3 bfy-px-4 bfy-d-flex bfy-justify-content-space-between bfy-align-items-center bfy-position-sticky bfy-top-0" style="z-index: 10;">
+    <a href="index.html" class="bfy-fw-black bfy-fs-4 bfy-text-primary">BlockifyCSS</a>
+    <div class="bfy-d-none tab:bfy-d-flex nav-links">
+      <a href="container.html" class="bfy-text-dark bfy-fw-medium">Container</a>
+      <a href="grid.html" class="bfy-text-dark bfy-fw-medium">Grid</a>
+      <a href="flexbox.html" class="bfy-text-dark bfy-fw-medium">Flexbox</a>
+      <a href="animations.html" class="bfy-text-dark bfy-fw-medium">Animations</a>
+      <a href="colors.html" class="bfy-text-dark bfy-fw-medium">Colors</a>
+      <a href="typography.html" class="bfy-text-dark bfy-fw-medium">Typography</a>
+      <a href="spacing.html" class="bfy-text-dark bfy-fw-medium">Spacing</a>
+      <a href="borders.html" class="bfy-text-dark bfy-fw-medium">Borders</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="bfy-bg-primary bfy-text-white bfy-py-5 bfy-text-center bfy-position-relative" style="overflow: hidden;">
+    <div class="bfy-container bfy-px-3 bfy-py-5">
+      <h1 class="bfy-fs-1 bfy-fw-black bfy-mb-3 bfy-animated bfy-slideInDown">BFY Framework Docs</h1>
+      <p class="bfy-fs-5 bfy-mb-4 bfy-fw-light bfy-mx-auto bfy-animated bfy-fadeIn bfy-animated-delay-1s" style="max-width: 600px;">
+        Everything you need to build stunning websites. Pure utility classes. Zero configuration.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="bfy-container bfy-px-3 bfy-py-5">
+    
+    <div class="bfy-text-center bfy-mb-5 bfy-pt-4">
+      <h2 class="bfy-fs-2 bfy-fw-bold bfy-text-dark bfy-mb-2">Documentation Topics</h2>
+      <p class="bfy-text-gray bfy-fs-5">Select a module below to view detailed examples.</p>
+    </div>
+
+    <div class="bfy-grid bfy-grid-cols-1 mob:bfy-grid-cols-2 tab:bfy-grid-cols-3 bfy-mb-5" style="gap: 2rem;">
+      
+      <a href="grid.html" class="bfy-bg-white bfy-p-4 bfy-rounded-lg bfy-shadow doc-card bfy-animated bfy-animate-on-scroll bfy-slideInUp">
+        <h3 class="bfy-fs-4 bfy-fw-semibold bfy-mb-2 bfy-text-dark">Grid System</h3>
+        <p class="bfy-text-gray-dark bfy-fw-light">12-column responsive CSS grid.</p>
+      </a>
+
+      <a href="flexbox.html" class="bfy-bg-white bfy-p-4 bfy-rounded-lg bfy-shadow doc-card bfy-animated bfy-animate-on-scroll bfy-slideInUp bfy-animated-delay-1s">
+        <h3 class="bfy-fs-4 bfy-fw-semibold bfy-mb-2 bfy-text-dark">Flexbox</h3>
+        <p class="bfy-text-gray-dark bfy-fw-light">Alignment and layout utilities.</p>
+      </a>
+
+      <a href="animations.html" class="bfy-bg-white bfy-p-4 bfy-rounded-lg bfy-shadow doc-card bfy-animated bfy-animate-on-scroll bfy-slideInUp bfy-animated-delay-2s">
+        <h3 class="bfy-fs-4 bfy-fw-semibold bfy-mb-2 bfy-text-dark">Animations</h3>
+        <p class="bfy-text-gray-dark bfy-fw-light">Scroll-triggered entrance effects.</p>
+      </a>
+
+      <a href="colors.html" class="bfy-bg-white bfy-p-4 bfy-rounded-lg bfy-shadow doc-card bfy-animated bfy-animate-on-scroll bfy-slideInUp">
+        <h3 class="bfy-fs-4 bfy-fw-semibold bfy-mb-2 bfy-text-dark">Colors</h3>
+        <p class="bfy-text-gray-dark bfy-fw-light">Text and background palettes.</p>
+      </a>
+
+      <a href="typography.html" class="bfy-bg-white bfy-p-4 bfy-rounded-lg bfy-shadow doc-card bfy-animated bfy-animate-on-scroll bfy-slideInUp bfy-animated-delay-1s">
+        <h3 class="bfy-fs-4 bfy-fw-semibold bfy-mb-2 bfy-text-dark">Typography</h3>
+        <p class="bfy-text-gray-dark bfy-fw-light">Fonts, sizes, and alignments.</p>
+      </a>
+
+      <a href="spacing.html" class="bfy-bg-white bfy-p-4 bfy-rounded-lg bfy-shadow doc-card bfy-animated bfy-animate-on-scroll bfy-slideInUp bfy-animated-delay-2s">
+        <h3 class="bfy-fs-4 bfy-fw-semibold bfy-mb-2 bfy-text-dark">Spacing & Sizing</h3>
+        <p class="bfy-text-gray-dark bfy-fw-light">Margin, padding, width, height.</p>
+      </a>
+      
+      <a href="borders.html" class="bfy-bg-white bfy-p-4 bfy-rounded-lg bfy-shadow doc-card bfy-animated bfy-animate-on-scroll bfy-slideInUp">
+        <h3 class="bfy-fs-4 bfy-fw-semibold bfy-mb-2 bfy-text-dark">Borders & Shadows</h3>
+        <p class="bfy-text-gray-dark bfy-fw-light">Rounded corners and elevations.</p>
+      </a>
+
+    </div>
+  </main>
+
+  <footer class="bfy-bg-dark bfy-text-white bfy-py-5 bfy-mt-5">
+    <div class="bfy-container bfy-px-3 bfy-text-center">
+      <div class="bfy-fs-3 bfy-fw-black bfy-mb-3 bfy-text-primary">BlockifyCSS</div>
+      <p class="bfy-text-gray bfy-fs-6 bfy-fw-light">Mobile-first SCSS framework.</p>
+    </div>
+  </footer>
+
+  <script src="../js/blockify.js"></script>
+</body>
+</html>

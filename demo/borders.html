@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlockifyCSS - Borders & Shadows</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/blockify.css">
+  <style>
+    body { font-family: 'Inter', sans-serif; margin: 0; padding: 0; }
+    .nav-links { gap: 1rem; }
+    a { text-decoration: none; }
+  </style>
+</head>
+<body class="bfy-bg-light bfy-text-dark">
+
+  <nav class="bfy-bg-white bfy-shadow-sm bfy-py-3 bfy-px-4 bfy-d-flex bfy-justify-content-space-between bfy-align-items-center bfy-position-sticky bfy-top-0" style="z-index: 10;">
+    <a href="index.html" class="bfy-fw-black bfy-fs-4 bfy-text-primary">BlockifyCSS</a>
+    <div class="bfy-d-none tab:bfy-d-flex nav-links">
+      <a href="container.html" class="bfy-text-dark bfy-fw-medium">Container</a>
+      <a href="grid.html" class="bfy-text-dark bfy-fw-medium">Grid</a>
+      <a href="flexbox.html" class="bfy-text-dark bfy-fw-medium">Flexbox</a>
+      <a href="animations.html" class="bfy-text-dark bfy-fw-medium">Animations</a>
+      <a href="colors.html" class="bfy-text-dark bfy-fw-medium">Colors</a>
+      <a href="typography.html" class="bfy-text-dark bfy-fw-medium">Typography</a>
+      <a href="spacing.html" class="bfy-text-dark bfy-fw-medium">Spacing</a>
+      <a href="borders.html" class="bfy-text-primary bfy-fw-bold">Borders</a>
+    </div>
+  </nav>
+
+  <main class="bfy-container bfy-px-3 bfy-py-5">
+    <h1 class="bfy-fs-1 bfy-fw-bold bfy-mb-4">Borders & Shadows</h1>
+    <p class="bfy-fs-5 bfy-text-gray-dark bfy-mb-5">Add depth and style with border radiuses and box shadows.</p>
+
+    <h2 class="bfy-fs-3 bfy-fw-semibold bfy-mb-3">Border Radius</h2>
+    <div class="bfy-d-flex bfy-align-items-center bfy-mb-5" style="gap: 1rem; flex-wrap: wrap;">
+      <div class="bfy-bg-primary bfy-text-white bfy-p-3 bfy-rounded-sm">rounded-sm</div>
+      <div class="bfy-bg-primary bfy-text-white bfy-p-3 bfy-rounded">rounded (md)</div>
+      <div class="bfy-bg-primary bfy-text-white bfy-p-3 bfy-rounded-lg">rounded-lg</div>
+      <div class="bfy-bg-primary bfy-text-white bfy-p-3 bfy-rounded-xl">rounded-xl</div>
+      <div class="bfy-bg-primary bfy-text-white bfy-p-3 bfy-rounded-pill">rounded-pill</div>
+      <div class="bfy-bg-primary bfy-text-white bfy-p-3 bfy-rounded-circle bfy-d-flex bfy-justify-content-center bfy-align-items-center" style="width: 80px; height: 80px;">circle</div>
+    </div>
+
+    <h2 class="bfy-fs-3 bfy-fw-semibold bfy-mb-3">Shadows</h2>
+    <div class="bfy-grid bfy-grid-cols-2 tab:bfy-grid-cols-4 bfy-mb-5" style="gap: 1rem;">
+      <div class="bfy-bg-white bfy-p-4 bfy-rounded bfy-shadow-sm bfy-text-center">shadow-sm</div>
+      <div class="bfy-bg-white bfy-p-4 bfy-rounded bfy-shadow bfy-text-center">shadow (md)</div>
+      <div class="bfy-bg-white bfy-p-4 bfy-rounded bfy-shadow-lg bfy-text-center">shadow-lg</div>
+      <div class="bfy-bg-white bfy-p-4 bfy-rounded bfy-shadow-xl bfy-text-center">shadow-xl</div>
+    </div>
+  </main>
+
+    <footer class="bfy-bg-white bfy-border-top bfy-border-gray-light bfy-py-4 bfy-mt-5">
+    <div class="bfy-container bfy-d-flex bfy-justify-content-space-between bfy-align-items-center">
+      <div class="bfy-text-gray bfy-fw-medium">
+        &copy; 2026 BlockifyPro.
+      </div>
+      <div>
+        <a href="https://blockifypro.com" target="_blank" class="bfy-text-primary bfy-fw-bold" style="text-decoration: none;">blockifypro.com</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/blockify.js"></script>
+</body>
+</html>
