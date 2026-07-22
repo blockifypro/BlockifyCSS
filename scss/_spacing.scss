@@ -11,26 +11,32 @@ $spacers: (
   auto: auto
 ) !default;
 
+:root {
+  @each $key, $value in $spacers {
+    --bfy-spacer-#{$key}: #{$value};
+  }
+}
+
 @mixin generate-spacing-utilities($prefix: "") {
   @each $key, $value in $spacers {
     // Margin
-    .#{$prefix}m-#{$key} { margin: $value !important; }
-    .#{$prefix}mt-#{$key} { margin-top: $value !important; }
-    .#{$prefix}mr-#{$key} { margin-right: $value !important; }
-    .#{$prefix}mb-#{$key} { margin-bottom: $value !important; }
-    .#{$prefix}ml-#{$key} { margin-left: $value !important; }
-    .#{$prefix}mx-#{$key} { margin-left: $value !important; margin-right: $value !important; }
-    .#{$prefix}my-#{$key} { margin-top: $value !important; margin-bottom: $value !important; }
+    .#{$prefix}m-#{$key} { margin: var(--bfy-spacer-#{$key}) !important; }
+    .#{$prefix}mt-#{$key} { margin-top: var(--bfy-spacer-#{$key}) !important; }
+    .#{$prefix}mr-#{$key} { margin-right: var(--bfy-spacer-#{$key}) !important; }
+    .#{$prefix}mb-#{$key} { margin-bottom: var(--bfy-spacer-#{$key}) !important; }
+    .#{$prefix}ml-#{$key} { margin-left: var(--bfy-spacer-#{$key}) !important; }
+    .#{$prefix}mx-#{$key} { margin-left: var(--bfy-spacer-#{$key}) !important; margin-right: var(--bfy-spacer-#{$key}) !important; }
+    .#{$prefix}my-#{$key} { margin-top: var(--bfy-spacer-#{$key}) !important; margin-bottom: var(--bfy-spacer-#{$key}) !important; }
     
     // Padding
     @if $key != auto {
-      .#{$prefix}p-#{$key} { padding: $value !important; }
-      .#{$prefix}pt-#{$key} { padding-top: $value !important; }
-      .#{$prefix}pr-#{$key} { padding-right: $value !important; }
-      .#{$prefix}pb-#{$key} { padding-bottom: $value !important; }
-      .#{$prefix}pl-#{$key} { padding-left: $value !important; }
-      .#{$prefix}px-#{$key} { padding-left: $value !important; padding-right: $value !important; }
-      .#{$prefix}py-#{$key} { padding-top: $value !important; padding-bottom: $value !important; }
+      .#{$prefix}p-#{$key} { padding: var(--bfy-spacer-#{$key}) !important; }
+      .#{$prefix}pt-#{$key} { padding-top: var(--bfy-spacer-#{$key}) !important; }
+      .#{$prefix}pr-#{$key} { padding-right: var(--bfy-spacer-#{$key}) !important; }
+      .#{$prefix}pb-#{$key} { padding-bottom: var(--bfy-spacer-#{$key}) !important; }
+      .#{$prefix}pl-#{$key} { padding-left: var(--bfy-spacer-#{$key}) !important; }
+      .#{$prefix}px-#{$key} { padding-left: var(--bfy-spacer-#{$key}) !important; padding-right: var(--bfy-spacer-#{$key}) !important; }
+      .#{$prefix}py-#{$key} { padding-top: var(--bfy-spacer-#{$key}) !important; padding-bottom: var(--bfy-spacer-#{$key}) !important; }
     }
   }
 }

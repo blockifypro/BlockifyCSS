@@ -6,6 +6,7 @@
 .bfy-row {
   display: flex;
   flex-wrap: wrap;
+  gap: var(--bfy-global-gap);
 }
 
 // Base Flexbox Columns (applies to 0px and up)

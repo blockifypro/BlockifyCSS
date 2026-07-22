@@ -22,15 +22,24 @@ $font-weights: (
   "black": 900
 ) !default;
 
+:root {
+  @each $key, $value in $font-sizes {
+    --bfy-font-size-#{$key}: #{$value};
+  }
+  @each $key, $value in $font-weights {
+    --bfy-font-weight-#{$key}: #{$value};
+  }
+}
+
 @mixin generate-typography-utilities($prefix: "") {
   // Font Sizes
   @each $key, $value in $font-sizes {
-    .#{$prefix}fs-#{$key} { font-size: $value !important; }
+    .#{$prefix}fs-#{$key} { font-size: var(--bfy-font-size-#{$key}) !important; }
   }
 
   // Font Weights
   @each $key, $value in $font-weights {
-    .#{$prefix}fw-#{$key} { font-weight: $value !important; }
+    .#{$prefix}fw-#{$key} { font-weight: var(--bfy-font-weight-#{$key}) !important; }
   }
 
   // Text Alignment

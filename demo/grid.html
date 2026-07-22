@@ -1,75 +1,132 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BlockifyCSS - Grid System</title>
+  <title>BFY Framework - Grid System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/blockify.css">
   <style>
-    body { font-family: 'Inter', sans-serif; margin: 0; padding: 0; }
-    .nav-links { gap: 1rem; }
-    a { text-decoration: none; }
-    .demo-grid-box { background: #4f46e5; color: white; padding: 1rem; text-align: center; border-radius: 0.25rem; }
+    :root {
+      --docs-sidebar-width: 260px;
+    }
+    body {
+      background-color: var(--bfy-light);
+      color: var(--bfy-dark);
+    }
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: calc(100vh - 65px);
+    }
+    @media (min-width: 1024.001px) {
+      .docs-layout {
+        grid-template-columns: var(--docs-sidebar-width) 1fr;
+      }
+    }
+    .docs-sidebar {
+      background: var(--bfy-white);
+      border-right: 1px solid var(--bfy-gray-light);
+      position: sticky;
+      top: 65px;
+      height: calc(100vh - 65px);
+      overflow-y: auto;
+    }
+    .docs-nav-item {
+      display: block;
+      padding: 0.65rem 1.25rem;
+      color: var(--bfy-body-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      border-left: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .docs-nav-item:hover, .docs-nav-item.active {
+      color: var(--bfy-primary);
+      background-color: rgba(79, 70, 229, 0.05);
+      border-left-color: var(--bfy-primary);
+    }
+    .grid-demo-col {
+      background-color: rgba(79, 70, 229, 0.1);
+      border: 1px solid var(--bfy-primary);
+      color: var(--bfy-primary-emphasis);
+      padding: 1rem;
+      text-align: center;
+      font-weight: 600;
+      border-radius: var(--bfy-border-radius-md);
+    }
   </style>
 </head>
 <body class="bfy-bg-light bfy-text-dark">
 
-  <nav class="bfy-bg-white bfy-shadow-sm bfy-py-3 bfy-px-4 bfy-d-flex bfy-justify-content-space-between bfy-align-items-center bfy-position-sticky bfy-top-0" style="z-index: 10;">
-    <a href="index.html" class="bfy-fw-black bfy-fs-4 bfy-text-primary">BlockifyCSS</a>
-    <div class="bfy-d-none tab:bfy-d-flex nav-links">
-      <a href="container.html" class="bfy-text-dark bfy-fw-medium">Container</a>
-      <a href="grid.html" class="bfy-text-primary bfy-fw-bold">Grid</a>
-      <a href="flexbox.html" class="bfy-text-dark bfy-fw-medium">Flexbox</a>
-      <a href="animations.html" class="bfy-text-dark bfy-fw-medium">Animations</a>
-      <a href="colors.html" class="bfy-text-dark bfy-fw-medium">Colors</a>
-      <a href="typography.html" class="bfy-text-dark bfy-fw-medium">Typography</a>
-      <a href="spacing.html" class="bfy-text-dark bfy-fw-medium">Spacing</a>
-      <a href="borders.html" class="bfy-text-dark bfy-fw-medium">Borders</a>
+  <!-- Header / Navbar -->
+  <header class="bfy-bg-white bfy-border-bottom bfy-border-gray-light bfy-py-3 bfy-px-4 bfy-d-flex bfy-justify-content-space-between bfy-align-items-center bfy-position-sticky bfy-top-0" style="z-index: 100; height: 65px;">
+    <div class="bfy-d-flex bfy-align-items-center" style="gap: 1rem;">
+      <a href="index.html" class="bfy-fw-black bfy-fs-3 bfy-text-primary" style="text-decoration: none;">
+        BFY <span class="bfy-text-dark bfy-fw-light bfy-fs-5">Framework</span>
+      </a>
+      <span class="bfy-bg-primary bfy-text-white bfy-px-2 bfy-py-1 bfy-rounded-pill bfy-fs-xs bfy-fw-bold">Grid Doc</span>
     </div>
-  </nav>
-
-  <main class="bfy-container bfy-px-3 bfy-py-5">
-    <h1 class="bfy-fs-1 bfy-fw-bold bfy-mb-4">Grid System</h1>
-    <p class="bfy-fs-5 bfy-text-gray-dark bfy-mb-5">A powerful 12-column CSS grid system for building complex layouts.</p>
-
-    <h2 class="bfy-fs-3 bfy-fw-semibold bfy-mb-3">Basic Grid (bfy-grid-cols-4)</h2>
-    <div class="bfy-grid bfy-grid-cols-4 bfy-mb-5" style="gap: 1rem;">
-      <div class="demo-grid-box">1</div>
-      <div class="demo-grid-box">2</div>
-      <div class="demo-grid-box">3</div>
-      <div class="demo-grid-box">4</div>
+    <div class="bfy-d-flex bfy-align-items-center" style="gap: 1rem;">
+      <a href="index.html" class="bfy-text-dark bfy-fw-medium bfy-fs-sm" style="text-decoration: none;">&larr; Ana Sayfaya Dön</a>
     </div>
+  </header>
 
-    <h2 class="bfy-fs-3 bfy-fw-semibold bfy-mb-3">Responsive Grid (1 to 2 to 4 cols)</h2>
-    <p class="bfy-mb-3 bfy-text-gray">Resize browser to see changes: <code>bfy-grid bfy-grid-cols-1 tab:bfy-grid-cols-2 desk:bfy-grid-cols-4</code></p>
-    <div class="bfy-grid bfy-grid-cols-1 tab:bfy-grid-cols-2 desk:bfy-grid-cols-4 bfy-mb-5" style="gap: 1rem;">
-      <div class="demo-grid-box bfy-bg-success">Item 1</div>
-      <div class="demo-grid-box bfy-bg-success">Item 2</div>
-      <div class="demo-grid-box bfy-bg-success">Item 3</div>
-      <div class="demo-grid-box bfy-bg-success">Item 4</div>
-    </div>
+  <div class="docs-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="docs-sidebar bfy-d-none desk:bfy-d-block bfy-py-4">
+      <div class="bfy-px-4 bfy-mb-3 bfy-fs-xs bfy-fw-bold bfy-text-gray bfy-text-uppercase">Başlangıç</div>
+      <a href="index.html" class="docs-nav-item">Genel Bakış & Root</a>
+      
+      <div class="bfy-px-4 bfy-mt-4 bfy-mb-3 bfy-fs-xs bfy-fw-bold bfy-text-gray bfy-text-uppercase">Özellikler & Tasarım</div>
+      <a href="colors.html" class="docs-nav-item">Colors & Color Modes</a>
+      <a href="typography.html" class="docs-nav-item">Typography</a>
+      <a href="borders.html" class="docs-nav-item">Borders & Shadows</a>
+      <a href="spacing.html" class="docs-nav-item">Spacing & Sizing</a>
+      
+      <div class="bfy-px-4 bfy-mt-4 bfy-mb-3 bfy-fs-xs bfy-fw-bold bfy-text-gray bfy-text-uppercase">Düzen (Layout)</div>
+      <a href="container.html" class="docs-nav-item">Container</a>
+      <a href="grid.html" class="docs-nav-item active">Grid System (12-Col)</a>
+      <a href="flexbox.html" class="docs-nav-item">Flexbox & Alignment</a>
+      <a href="animations.html" class="docs-nav-item">Animations & JIT</a>
+    </aside>
 
-    <h2 class="bfy-fs-3 bfy-fw-semibold bfy-mb-3">Column Spans</h2>
-    <p class="bfy-mb-3 bfy-text-gray">Use <code>bfy-grid-col-span-*</code> to make items span multiple columns.</p>
-    <div class="bfy-grid bfy-grid-cols-4 bfy-mb-5" style="gap: 1rem;">
-      <div class="demo-grid-box bfy-grid-col-span-2 bfy-bg-warning bfy-text-dark">Span 2</div>
-      <div class="demo-grid-box">1</div>
-      <div class="demo-grid-box">1</div>
-      <div class="demo-grid-box bfy-grid-col-span-4 bfy-bg-danger">Span 4</div>
-    </div>
-  </main>
+    <!-- Main Content -->
+    <main class="bfy-p-4 tab:bfy-p-5" style="max-width: 1200px;">
+      <h1 class="bfy-fs-1 bfy-fw-black bfy-text-dark bfy-mb-2">12 Kolonlu CSS Grid Sistemi</h1>
+      <p class="bfy-fs-4 bfy-text-gray-dark bfy-mb-5">
+        <code>var(--bfy-global-gap)</code> ile çalışan esnek ve duyarlı (responsive) 12 kolon yapısı.
+      </p>
 
-    <footer class="bfy-bg-white bfy-border-top bfy-border-gray-light bfy-py-4 bfy-mt-5">
-    <div class="bfy-container bfy-d-flex bfy-justify-content-space-between bfy-align-items-center">
-      <div class="bfy-text-gray bfy-fw-medium">
-        &copy; 2026 BlockifyPro.
-      </div>
-      <div>
-        <a href="https://blockifypro.com" target="_blank" class="bfy-text-primary bfy-fw-bold" style="text-decoration: none;">blockifypro.com</a>
-      </div>
-    </div>
-  </footer>
+      <section class="bfy-mb-5">
+        <h2 class="bfy-fs-3 bfy-fw-bold bfy-text-dark bfy-mb-3">1. Temel 12 Kolon Örneği</h2>
+        <div class="bfy-grid bfy-grid-cols-12 bfy-mb-4">
+          <div class="grid-demo-col bfy-grid-col-span-12">col-span-12</div>
+          <div class="grid-demo-col bfy-grid-col-span-6">col-span-6</div>
+          <div class="grid-demo-col bfy-grid-col-span-6">col-span-6</div>
+          <div class="grid-demo-col bfy-grid-col-span-4">col-span-4</div>
+          <div class="grid-demo-col bfy-grid-col-span-4">col-span-4</div>
+          <div class="grid-demo-col bfy-grid-col-span-4">col-span-4</div>
+        </div>
+      </section>
+
+      <section class="bfy-mb-5">
+        <h2 class="bfy-fs-3 bfy-fw-bold bfy-text-dark bfy-mb-3">2. Duyarlı Kolon Değişimi (mob / tab / desk)</h2>
+        <p class="bfy-text-gray-dark bfy-mb-3">
+          Ekran boyutuna göre kolon sayısını değiştirmek için breakpoint ön eklerini kullanın (Örn: <code>mob:bfy-grid-cols-1 tab:bfy-grid-cols-2 desk:bfy-grid-cols-4</code>):
+        </p>
+        <div class="bfy-grid bfy-grid-cols-1 mob:bfy-grid-cols-2 tab:bfy-grid-cols-3 desk:bfy-grid-cols-4 bfy-mb-4">
+          <div class="grid-demo-col">1. Kart</div>
+          <div class="grid-demo-col">2. Kart</div>
+          <div class="grid-demo-col">3. Kart</div>
+          <div class="grid-demo-col">4. Kart</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
   <script src="../js/blockify.js"></script>
 </body>
 </html>

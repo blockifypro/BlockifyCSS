@@ -4,8 +4,20 @@
 // Media Query Mixin
 @mixin breakpoint($name) {
   @if map.has-key($breakpoints, $name) {
-    @media (min-width: map.get($breakpoints, $name)) {
-      @content;
+    $bp: map.get($breakpoints, $name);
+    
+    @if map.has-key($bp, min) and map.has-key($bp, max) {
+      @media (min-width: map.get($bp, min)) and (max-width: map.get($bp, max)) {
+        @content;
+      }
+    } @else if map.has-key($bp, min) {
+      @media (min-width: map.get($bp, min)) {
+        @content;
+      }
+    } @else if map.has-key($bp, max) {
+      @media (max-width: map.get($bp, max)) {
+        @content;
+      }
     }
   } @else {
     @warn "Invalid breakpoint: #{$name}.";

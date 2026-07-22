@@ -1,27 +1,70 @@
 @use "variables" as *;
 
 $colors: (
-  "primary": #4f46e5,
-  "secondary": #64748b,
+  "body": #ffffff,
+  "body-emphasis": #0f172a,
+  "body-secondary": #64748b,
+  "body-tertiary": #94a3b8,
   "success": #10b981,
+  "success-emphasis": #047857,
   "danger": #ef4444,
+  "danger-emphasis": #b91c1c,
   "warning": #f59e0b,
+  "warning-emphasis": #b45309,
   "info": #3b82f6,
+  "info-emphasis": #1d4ed8,
+  "primary": #4f46e5,
+  "primary-emphasis": #3730a3,
+  "secondary": #64748b,
+  "secondary-emphasis": #334155,
   "light": #f8fafc,
+  "light-emphasis": #f1f5f9,
   "dark": #0f172a,
+  "dark-emphasis": #020617,
   "white": #ffffff,
   "black": #000000,
-  "gray": #94a3b8,
-  "gray-light": #e2e8f0,
-  "gray-dark": #334155,
   "transparent": transparent
+) !default;
+
+$dark-colors: (
+  "body": #0f172a,
+  "body-emphasis": #f8fafc,
+  "body-secondary": #94a3b8,
+  "body-tertiary": #64748b,
+  "light": #1e293b,
+  "light-emphasis": #334155,
+  "dark": #f8fafc,
+  "dark-emphasis": #ffffff,
+  "white": #0f172a,
+  "black": #ffffff
 ) !default;
 
 @mixin generate-color-utilities($prefix: "") {
   @each $name, $hex in $colors {
-    .#{$prefix}bg-#{$name} { background-color: $hex !important; }
-    .#{$prefix}text-#{$name} { color: $hex !important; }
-    .#{$prefix}border-#{$name} { border-color: $hex !important; }
+    .#{$prefix}bg-#{$name} { background-color: var(--bfy-#{$name}) !important; }
+    .#{$prefix}text-#{$name} { color: var(--bfy-#{$name}) !important; }
+    .#{$prefix}border-#{$name} { border-color: var(--bfy-#{$name}) !important; }
+  }
+}
+
+:root {
+  @each $name, $hex in $colors {
+    --bfy-#{$name}: #{$hex};
+  }
+}
+
+// Dark Theme Overrides
+[data-theme="dark"] {
+  @each $name, $hex in $dark-colors {
+    --bfy-#{$name}: #{$hex};
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @each $name, $hex in $dark-colors {
+      --bfy-#{$name}: #{$hex};
+    }
   }
 }
 

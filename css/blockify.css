@@ -27,6 +27,10 @@ html {
 body {
   height: 100%;
   line-height: 1.5;
+  font-family: var(--bfy-body-font-family);
+  color: var(--bfy-body-emphasis);
+  background-color: var(--bfy-body);
+  transition: background-color 0.3s ease, color 0.3s ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -42,6 +46,10 @@ input, button, textarea, select {
   font: inherit;
 }
 
+button, .bfy-btn {
+  padding: var(--bfy-button-padding);
+}
+
 /* 7. Avoid text overflows */
 p, h1, h2, h3, h4, h5, h6 {
   overflow-wrap: break-word;
@@ -54,6 +62,7 @@ p {
 
 h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
+  font-family: var(--bfy-heading-font-family);
 }
 
 /* 9. Create a root stacking context */
@@ -75,9 +84,17 @@ h1, h2, h3, h4, h5, h6 {
     scroll-behavior: auto !important;
   }
 }
+:root {
+  --bfy-global-gap: 1rem;
+  --bfy-heading-font-family: Inter, sans-serif;
+  --bfy-body-font-family: Inter, sans-serif;
+  --bfy-button-padding: 0.5rem 1rem;
+}
+
 .bfy-row {
   display: flex;
   flex-wrap: wrap;
+  gap: var(--bfy-global-gap);
 }
 
 .bfy-col-1 {
@@ -152,7 +169,7 @@ h1, h2, h3, h4, h5, h6 {
   box-sizing: border-box;
 }
 
-@media (min-width: 480px) {
+@media (max-width: 767px) {
   .mob\:bfy-col-1 {
     flex: 0 0 8.3333333333%;
     max-width: 8.3333333333%;
@@ -214,7 +231,7 @@ h1, h2, h3, h4, h5, h6 {
     box-sizing: border-box;
   }
 }
-@media (min-width: 768px) {
+@media (min-width: 767.00000001px) and (max-width: 1024px) {
   .tab\:bfy-col-1 {
     flex: 0 0 8.3333333333%;
     max-width: 8.3333333333%;
@@ -276,7 +293,7 @@ h1, h2, h3, h4, h5, h6 {
     box-sizing: border-box;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024.00000001px) {
   .desk\:bfy-col-1 {
     flex: 0 0 8.3333333333%;
     max-width: 8.3333333333%;
@@ -340,6 +357,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 .bfy-grid {
   display: grid;
+  gap: var(--bfy-global-gap);
 }
 
 .bfy-grid-cols-1 {
@@ -486,7 +504,7 @@ h1, h2, h3, h4, h5, h6 {
   grid-row: span 12/span 12;
 }
 
-@media (min-width: 480px) {
+@media (max-width: 767px) {
   .mob\:bfy-grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }
@@ -596,7 +614,7 @@ h1, h2, h3, h4, h5, h6 {
     grid-row: span 12/span 12;
   }
 }
-@media (min-width: 768px) {
+@media (min-width: 767.00000001px) and (max-width: 1024px) {
   .tab\:bfy-grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }
@@ -706,7 +724,7 @@ h1, h2, h3, h4, h5, h6 {
     grid-row: span 12/span 12;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024.00000001px) {
   .desk\:bfy-grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }
@@ -900,7 +918,7 @@ h1, h2, h3, h4, h5, h6 {
   align-items: stretch;
 }
 
-@media (min-width: 480px) {
+@media (max-width: 767px) {
   .mob\:bfy-justify-content-start {
     justify-content: flex-start;
   }
@@ -965,7 +983,7 @@ h1, h2, h3, h4, h5, h6 {
     align-items: stretch;
   }
 }
-@media (min-width: 768px) {
+@media (min-width: 767.00000001px) and (max-width: 1024px) {
   .tab\:bfy-justify-content-start {
     justify-content: flex-start;
   }
@@ -1030,7 +1048,7 @@ h1, h2, h3, h4, h5, h6 {
     align-items: stretch;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024.00000001px) {
   .desk\:bfy-justify-content-start {
     justify-content: flex-start;
   }
@@ -1223,7 +1241,7 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateY(-50%);
 }
 
-@media (min-width: 480px) {
+@media (max-width: 767px) {
   .mob\:bfy-position-static {
     position: static;
   }
@@ -1321,7 +1339,7 @@ h1, h2, h3, h4, h5, h6 {
     transform: translateY(-50%);
   }
 }
-@media (min-width: 768px) {
+@media (min-width: 767.00000001px) and (max-width: 1024px) {
   .tab\:bfy-position-static {
     position: static;
   }
@@ -1419,7 +1437,7 @@ h1, h2, h3, h4, h5, h6 {
     transform: translateY(-50%);
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024.00000001px) {
   .desk\:bfy-position-static {
     position: static;
   }
@@ -1811,1297 +1829,1307 @@ h1, h2, h3, h4, h5, h6 {
   animation-name: bfy-pulse-shadow-glow;
 }
 
+:root {
+  --bfy-spacer-0: 0;
+  --bfy-spacer-1: 0.25rem;
+  --bfy-spacer-2: 0.5rem;
+  --bfy-spacer-3: 1rem;
+  --bfy-spacer-4: 1.5rem;
+  --bfy-spacer-5: 3rem;
+  --bfy-spacer-auto: auto;
+}
+
 .bfy-m-0 {
-  margin: 0 !important;
+  margin: var(--bfy-spacer-0) !important;
 }
 
 .bfy-mt-0 {
-  margin-top: 0 !important;
+  margin-top: var(--bfy-spacer-0) !important;
 }
 
 .bfy-mr-0 {
-  margin-right: 0 !important;
+  margin-right: var(--bfy-spacer-0) !important;
 }
 
 .bfy-mb-0 {
-  margin-bottom: 0 !important;
+  margin-bottom: var(--bfy-spacer-0) !important;
 }
 
 .bfy-ml-0 {
-  margin-left: 0 !important;
+  margin-left: var(--bfy-spacer-0) !important;
 }
 
 .bfy-mx-0 {
-  margin-left: 0 !important;
-  margin-right: 0 !important;
+  margin-left: var(--bfy-spacer-0) !important;
+  margin-right: var(--bfy-spacer-0) !important;
 }
 
 .bfy-my-0 {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
+  margin-top: var(--bfy-spacer-0) !important;
+  margin-bottom: var(--bfy-spacer-0) !important;
 }
 
 .bfy-p-0 {
-  padding: 0 !important;
+  padding: var(--bfy-spacer-0) !important;
 }
 
 .bfy-pt-0 {
-  padding-top: 0 !important;
+  padding-top: var(--bfy-spacer-0) !important;
 }
 
 .bfy-pr-0 {
-  padding-right: 0 !important;
+  padding-right: var(--bfy-spacer-0) !important;
 }
 
 .bfy-pb-0 {
-  padding-bottom: 0 !important;
+  padding-bottom: var(--bfy-spacer-0) !important;
 }
 
 .bfy-pl-0 {
-  padding-left: 0 !important;
+  padding-left: var(--bfy-spacer-0) !important;
 }
 
 .bfy-px-0 {
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+  padding-left: var(--bfy-spacer-0) !important;
+  padding-right: var(--bfy-spacer-0) !important;
 }
 
 .bfy-py-0 {
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
+  padding-top: var(--bfy-spacer-0) !important;
+  padding-bottom: var(--bfy-spacer-0) !important;
 }
 
 .bfy-m-1 {
-  margin: 0.25rem !important;
+  margin: var(--bfy-spacer-1) !important;
 }
 
 .bfy-mt-1 {
-  margin-top: 0.25rem !important;
+  margin-top: var(--bfy-spacer-1) !important;
 }
 
 .bfy-mr-1 {
-  margin-right: 0.25rem !important;
+  margin-right: var(--bfy-spacer-1) !important;
 }
 
 .bfy-mb-1 {
-  margin-bottom: 0.25rem !important;
+  margin-bottom: var(--bfy-spacer-1) !important;
 }
 
 .bfy-ml-1 {
-  margin-left: 0.25rem !important;
+  margin-left: var(--bfy-spacer-1) !important;
 }
 
 .bfy-mx-1 {
-  margin-left: 0.25rem !important;
-  margin-right: 0.25rem !important;
+  margin-left: var(--bfy-spacer-1) !important;
+  margin-right: var(--bfy-spacer-1) !important;
 }
 
 .bfy-my-1 {
-  margin-top: 0.25rem !important;
-  margin-bottom: 0.25rem !important;
+  margin-top: var(--bfy-spacer-1) !important;
+  margin-bottom: var(--bfy-spacer-1) !important;
 }
 
 .bfy-p-1 {
-  padding: 0.25rem !important;
+  padding: var(--bfy-spacer-1) !important;
 }
 
 .bfy-pt-1 {
-  padding-top: 0.25rem !important;
+  padding-top: var(--bfy-spacer-1) !important;
 }
 
 .bfy-pr-1 {
-  padding-right: 0.25rem !important;
+  padding-right: var(--bfy-spacer-1) !important;
 }
 
 .bfy-pb-1 {
-  padding-bottom: 0.25rem !important;
+  padding-bottom: var(--bfy-spacer-1) !important;
 }
 
 .bfy-pl-1 {
-  padding-left: 0.25rem !important;
+  padding-left: var(--bfy-spacer-1) !important;
 }
 
 .bfy-px-1 {
-  padding-left: 0.25rem !important;
-  padding-right: 0.25rem !important;
+  padding-left: var(--bfy-spacer-1) !important;
+  padding-right: var(--bfy-spacer-1) !important;
 }
 
 .bfy-py-1 {
-  padding-top: 0.25rem !important;
-  padding-bottom: 0.25rem !important;
+  padding-top: var(--bfy-spacer-1) !important;
+  padding-bottom: var(--bfy-spacer-1) !important;
 }
 
 .bfy-m-2 {
-  margin: 0.5rem !important;
+  margin: var(--bfy-spacer-2) !important;
 }
 
 .bfy-mt-2 {
-  margin-top: 0.5rem !important;
+  margin-top: var(--bfy-spacer-2) !important;
 }
 
 .bfy-mr-2 {
-  margin-right: 0.5rem !important;
+  margin-right: var(--bfy-spacer-2) !important;
 }
 
 .bfy-mb-2 {
-  margin-bottom: 0.5rem !important;
+  margin-bottom: var(--bfy-spacer-2) !important;
 }
 
 .bfy-ml-2 {
-  margin-left: 0.5rem !important;
+  margin-left: var(--bfy-spacer-2) !important;
 }
 
 .bfy-mx-2 {
-  margin-left: 0.5rem !important;
-  margin-right: 0.5rem !important;
+  margin-left: var(--bfy-spacer-2) !important;
+  margin-right: var(--bfy-spacer-2) !important;
 }
 
 .bfy-my-2 {
-  margin-top: 0.5rem !important;
-  margin-bottom: 0.5rem !important;
+  margin-top: var(--bfy-spacer-2) !important;
+  margin-bottom: var(--bfy-spacer-2) !important;
 }
 
 .bfy-p-2 {
-  padding: 0.5rem !important;
+  padding: var(--bfy-spacer-2) !important;
 }
 
 .bfy-pt-2 {
-  padding-top: 0.5rem !important;
+  padding-top: var(--bfy-spacer-2) !important;
 }
 
 .bfy-pr-2 {
-  padding-right: 0.5rem !important;
+  padding-right: var(--bfy-spacer-2) !important;
 }
 
 .bfy-pb-2 {
-  padding-bottom: 0.5rem !important;
+  padding-bottom: var(--bfy-spacer-2) !important;
 }
 
 .bfy-pl-2 {
-  padding-left: 0.5rem !important;
+  padding-left: var(--bfy-spacer-2) !important;
 }
 
 .bfy-px-2 {
-  padding-left: 0.5rem !important;
-  padding-right: 0.5rem !important;
+  padding-left: var(--bfy-spacer-2) !important;
+  padding-right: var(--bfy-spacer-2) !important;
 }
 
 .bfy-py-2 {
-  padding-top: 0.5rem !important;
-  padding-bottom: 0.5rem !important;
+  padding-top: var(--bfy-spacer-2) !important;
+  padding-bottom: var(--bfy-spacer-2) !important;
 }
 
 .bfy-m-3 {
-  margin: 1rem !important;
+  margin: var(--bfy-spacer-3) !important;
 }
 
 .bfy-mt-3 {
-  margin-top: 1rem !important;
+  margin-top: var(--bfy-spacer-3) !important;
 }
 
 .bfy-mr-3 {
-  margin-right: 1rem !important;
+  margin-right: var(--bfy-spacer-3) !important;
 }
 
 .bfy-mb-3 {
-  margin-bottom: 1rem !important;
+  margin-bottom: var(--bfy-spacer-3) !important;
 }
 
 .bfy-ml-3 {
-  margin-left: 1rem !important;
+  margin-left: var(--bfy-spacer-3) !important;
 }
 
 .bfy-mx-3 {
-  margin-left: 1rem !important;
-  margin-right: 1rem !important;
+  margin-left: var(--bfy-spacer-3) !important;
+  margin-right: var(--bfy-spacer-3) !important;
 }
 
 .bfy-my-3 {
-  margin-top: 1rem !important;
-  margin-bottom: 1rem !important;
+  margin-top: var(--bfy-spacer-3) !important;
+  margin-bottom: var(--bfy-spacer-3) !important;
 }
 
 .bfy-p-3 {
-  padding: 1rem !important;
+  padding: var(--bfy-spacer-3) !important;
 }
 
 .bfy-pt-3 {
-  padding-top: 1rem !important;
+  padding-top: var(--bfy-spacer-3) !important;
 }
 
 .bfy-pr-3 {
-  padding-right: 1rem !important;
+  padding-right: var(--bfy-spacer-3) !important;
 }
 
 .bfy-pb-3 {
-  padding-bottom: 1rem !important;
+  padding-bottom: var(--bfy-spacer-3) !important;
 }
 
 .bfy-pl-3 {
-  padding-left: 1rem !important;
+  padding-left: var(--bfy-spacer-3) !important;
 }
 
 .bfy-px-3 {
-  padding-left: 1rem !important;
-  padding-right: 1rem !important;
+  padding-left: var(--bfy-spacer-3) !important;
+  padding-right: var(--bfy-spacer-3) !important;
 }
 
 .bfy-py-3 {
-  padding-top: 1rem !important;
-  padding-bottom: 1rem !important;
+  padding-top: var(--bfy-spacer-3) !important;
+  padding-bottom: var(--bfy-spacer-3) !important;
 }
 
 .bfy-m-4 {
-  margin: 1.5rem !important;
+  margin: var(--bfy-spacer-4) !important;
 }
 
 .bfy-mt-4 {
-  margin-top: 1.5rem !important;
+  margin-top: var(--bfy-spacer-4) !important;
 }
 
 .bfy-mr-4 {
-  margin-right: 1.5rem !important;
+  margin-right: var(--bfy-spacer-4) !important;
 }
 
 .bfy-mb-4 {
-  margin-bottom: 1.5rem !important;
+  margin-bottom: var(--bfy-spacer-4) !important;
 }
 
 .bfy-ml-4 {
-  margin-left: 1.5rem !important;
+  margin-left: var(--bfy-spacer-4) !important;
 }
 
 .bfy-mx-4 {
-  margin-left: 1.5rem !important;
-  margin-right: 1.5rem !important;
+  margin-left: var(--bfy-spacer-4) !important;
+  margin-right: var(--bfy-spacer-4) !important;
 }
 
 .bfy-my-4 {
-  margin-top: 1.5rem !important;
-  margin-bottom: 1.5rem !important;
+  margin-top: var(--bfy-spacer-4) !important;
+  margin-bottom: var(--bfy-spacer-4) !important;
 }
 
 .bfy-p-4 {
-  padding: 1.5rem !important;
+  padding: var(--bfy-spacer-4) !important;
 }
 
 .bfy-pt-4 {
-  padding-top: 1.5rem !important;
+  padding-top: var(--bfy-spacer-4) !important;
 }
 
 .bfy-pr-4 {
-  padding-right: 1.5rem !important;
+  padding-right: var(--bfy-spacer-4) !important;
 }
 
 .bfy-pb-4 {
-  padding-bottom: 1.5rem !important;
+  padding-bottom: var(--bfy-spacer-4) !important;
 }
 
 .bfy-pl-4 {
-  padding-left: 1.5rem !important;
+  padding-left: var(--bfy-spacer-4) !important;
 }
 
 .bfy-px-4 {
-  padding-left: 1.5rem !important;
-  padding-right: 1.5rem !important;
+  padding-left: var(--bfy-spacer-4) !important;
+  padding-right: var(--bfy-spacer-4) !important;
 }
 
 .bfy-py-4 {
-  padding-top: 1.5rem !important;
-  padding-bottom: 1.5rem !important;
+  padding-top: var(--bfy-spacer-4) !important;
+  padding-bottom: var(--bfy-spacer-4) !important;
 }
 
 .bfy-m-5 {
-  margin: 3rem !important;
+  margin: var(--bfy-spacer-5) !important;
 }
 
 .bfy-mt-5 {
-  margin-top: 3rem !important;
+  margin-top: var(--bfy-spacer-5) !important;
 }
 
 .bfy-mr-5 {
-  margin-right: 3rem !important;
+  margin-right: var(--bfy-spacer-5) !important;
 }
 
 .bfy-mb-5 {
-  margin-bottom: 3rem !important;
+  margin-bottom: var(--bfy-spacer-5) !important;
 }
 
 .bfy-ml-5 {
-  margin-left: 3rem !important;
+  margin-left: var(--bfy-spacer-5) !important;
 }
 
 .bfy-mx-5 {
-  margin-left: 3rem !important;
-  margin-right: 3rem !important;
+  margin-left: var(--bfy-spacer-5) !important;
+  margin-right: var(--bfy-spacer-5) !important;
 }
 
 .bfy-my-5 {
-  margin-top: 3rem !important;
-  margin-bottom: 3rem !important;
+  margin-top: var(--bfy-spacer-5) !important;
+  margin-bottom: var(--bfy-spacer-5) !important;
 }
 
 .bfy-p-5 {
-  padding: 3rem !important;
+  padding: var(--bfy-spacer-5) !important;
 }
 
 .bfy-pt-5 {
-  padding-top: 3rem !important;
+  padding-top: var(--bfy-spacer-5) !important;
 }
 
 .bfy-pr-5 {
-  padding-right: 3rem !important;
+  padding-right: var(--bfy-spacer-5) !important;
 }
 
 .bfy-pb-5 {
-  padding-bottom: 3rem !important;
+  padding-bottom: var(--bfy-spacer-5) !important;
 }
 
 .bfy-pl-5 {
-  padding-left: 3rem !important;
+  padding-left: var(--bfy-spacer-5) !important;
 }
 
 .bfy-px-5 {
-  padding-left: 3rem !important;
-  padding-right: 3rem !important;
+  padding-left: var(--bfy-spacer-5) !important;
+  padding-right: var(--bfy-spacer-5) !important;
 }
 
 .bfy-py-5 {
-  padding-top: 3rem !important;
-  padding-bottom: 3rem !important;
+  padding-top: var(--bfy-spacer-5) !important;
+  padding-bottom: var(--bfy-spacer-5) !important;
 }
 
 .bfy-m-auto {
-  margin: auto !important;
+  margin: var(--bfy-spacer-auto) !important;
 }
 
 .bfy-mt-auto {
-  margin-top: auto !important;
+  margin-top: var(--bfy-spacer-auto) !important;
 }
 
 .bfy-mr-auto {
-  margin-right: auto !important;
+  margin-right: var(--bfy-spacer-auto) !important;
 }
 
 .bfy-mb-auto {
-  margin-bottom: auto !important;
+  margin-bottom: var(--bfy-spacer-auto) !important;
 }
 
 .bfy-ml-auto {
-  margin-left: auto !important;
+  margin-left: var(--bfy-spacer-auto) !important;
 }
 
 .bfy-mx-auto {
-  margin-left: auto !important;
-  margin-right: auto !important;
+  margin-left: var(--bfy-spacer-auto) !important;
+  margin-right: var(--bfy-spacer-auto) !important;
 }
 
 .bfy-my-auto {
-  margin-top: auto !important;
-  margin-bottom: auto !important;
+  margin-top: var(--bfy-spacer-auto) !important;
+  margin-bottom: var(--bfy-spacer-auto) !important;
 }
 
-@media (min-width: 480px) {
+@media (max-width: 767px) {
   .mob\:bfy-m-0 {
-    margin: 0 !important;
+    margin: var(--bfy-spacer-0) !important;
   }
   .mob\:bfy-mt-0 {
-    margin-top: 0 !important;
+    margin-top: var(--bfy-spacer-0) !important;
   }
   .mob\:bfy-mr-0 {
-    margin-right: 0 !important;
+    margin-right: var(--bfy-spacer-0) !important;
   }
   .mob\:bfy-mb-0 {
-    margin-bottom: 0 !important;
+    margin-bottom: var(--bfy-spacer-0) !important;
   }
   .mob\:bfy-ml-0 {
-    margin-left: 0 !important;
+    margin-left: var(--bfy-spacer-0) !important;
   }
   .mob\:bfy-mx-0 {
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+    margin-left: var(--bfy-spacer-0) !important;
+    margin-right: var(--bfy-spacer-0) !important;
   }
   .mob\:bfy-my-0 {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
+    margin-top: var(--bfy-spacer-0) !important;
+    margin-bottom: var(--bfy-spacer-0) !important;
   }
   .mob\:bfy-p-0 {
-    padding: 0 !important;
+    padding: var(--bfy-spacer-0) !important;
   }
   .mob\:bfy-pt-0 {
-    padding-top: 0 !important;
+    padding-top: var(--bfy-spacer-0) !important;
   }
   .mob\:bfy-pr-0 {
-    padding-right: 0 !important;
+    padding-right: var(--bfy-spacer-0) !important;
   }
   .mob\:bfy-pb-0 {
-    padding-bottom: 0 !important;
+    padding-bottom: var(--bfy-spacer-0) !important;
   }
   .mob\:bfy-pl-0 {
-    padding-left: 0 !important;
+    padding-left: var(--bfy-spacer-0) !important;
   }
   .mob\:bfy-px-0 {
-    padding-left: 0 !important;
-    padding-right: 0 !important;
+    padding-left: var(--bfy-spacer-0) !important;
+    padding-right: var(--bfy-spacer-0) !important;
   }
   .mob\:bfy-py-0 {
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
+    padding-top: var(--bfy-spacer-0) !important;
+    padding-bottom: var(--bfy-spacer-0) !important;
   }
   .mob\:bfy-m-1 {
-    margin: 0.25rem !important;
+    margin: var(--bfy-spacer-1) !important;
   }
   .mob\:bfy-mt-1 {
-    margin-top: 0.25rem !important;
+    margin-top: var(--bfy-spacer-1) !important;
   }
   .mob\:bfy-mr-1 {
-    margin-right: 0.25rem !important;
+    margin-right: var(--bfy-spacer-1) !important;
   }
   .mob\:bfy-mb-1 {
-    margin-bottom: 0.25rem !important;
+    margin-bottom: var(--bfy-spacer-1) !important;
   }
   .mob\:bfy-ml-1 {
-    margin-left: 0.25rem !important;
+    margin-left: var(--bfy-spacer-1) !important;
   }
   .mob\:bfy-mx-1 {
-    margin-left: 0.25rem !important;
-    margin-right: 0.25rem !important;
+    margin-left: var(--bfy-spacer-1) !important;
+    margin-right: var(--bfy-spacer-1) !important;
   }
   .mob\:bfy-my-1 {
-    margin-top: 0.25rem !important;
-    margin-bottom: 0.25rem !important;
+    margin-top: var(--bfy-spacer-1) !important;
+    margin-bottom: var(--bfy-spacer-1) !important;
   }
   .mob\:bfy-p-1 {
-    padding: 0.25rem !important;
+    padding: var(--bfy-spacer-1) !important;
   }
   .mob\:bfy-pt-1 {
-    padding-top: 0.25rem !important;
+    padding-top: var(--bfy-spacer-1) !important;
   }
   .mob\:bfy-pr-1 {
-    padding-right: 0.25rem !important;
+    padding-right: var(--bfy-spacer-1) !important;
   }
   .mob\:bfy-pb-1 {
-    padding-bottom: 0.25rem !important;
+    padding-bottom: var(--bfy-spacer-1) !important;
   }
   .mob\:bfy-pl-1 {
-    padding-left: 0.25rem !important;
+    padding-left: var(--bfy-spacer-1) !important;
   }
   .mob\:bfy-px-1 {
-    padding-left: 0.25rem !important;
-    padding-right: 0.25rem !important;
+    padding-left: var(--bfy-spacer-1) !important;
+    padding-right: var(--bfy-spacer-1) !important;
   }
   .mob\:bfy-py-1 {
-    padding-top: 0.25rem !important;
-    padding-bottom: 0.25rem !important;
+    padding-top: var(--bfy-spacer-1) !important;
+    padding-bottom: var(--bfy-spacer-1) !important;
   }
   .mob\:bfy-m-2 {
-    margin: 0.5rem !important;
+    margin: var(--bfy-spacer-2) !important;
   }
   .mob\:bfy-mt-2 {
-    margin-top: 0.5rem !important;
+    margin-top: var(--bfy-spacer-2) !important;
   }
   .mob\:bfy-mr-2 {
-    margin-right: 0.5rem !important;
+    margin-right: var(--bfy-spacer-2) !important;
   }
   .mob\:bfy-mb-2 {
-    margin-bottom: 0.5rem !important;
+    margin-bottom: var(--bfy-spacer-2) !important;
   }
   .mob\:bfy-ml-2 {
-    margin-left: 0.5rem !important;
+    margin-left: var(--bfy-spacer-2) !important;
   }
   .mob\:bfy-mx-2 {
-    margin-left: 0.5rem !important;
-    margin-right: 0.5rem !important;
+    margin-left: var(--bfy-spacer-2) !important;
+    margin-right: var(--bfy-spacer-2) !important;
   }
   .mob\:bfy-my-2 {
-    margin-top: 0.5rem !important;
-    margin-bottom: 0.5rem !important;
+    margin-top: var(--bfy-spacer-2) !important;
+    margin-bottom: var(--bfy-spacer-2) !important;
   }
   .mob\:bfy-p-2 {
-    padding: 0.5rem !important;
+    padding: var(--bfy-spacer-2) !important;
   }
   .mob\:bfy-pt-2 {
-    padding-top: 0.5rem !important;
+    padding-top: var(--bfy-spacer-2) !important;
   }
   .mob\:bfy-pr-2 {
-    padding-right: 0.5rem !important;
+    padding-right: var(--bfy-spacer-2) !important;
   }
   .mob\:bfy-pb-2 {
-    padding-bottom: 0.5rem !important;
+    padding-bottom: var(--bfy-spacer-2) !important;
   }
   .mob\:bfy-pl-2 {
-    padding-left: 0.5rem !important;
+    padding-left: var(--bfy-spacer-2) !important;
   }
   .mob\:bfy-px-2 {
-    padding-left: 0.5rem !important;
-    padding-right: 0.5rem !important;
+    padding-left: var(--bfy-spacer-2) !important;
+    padding-right: var(--bfy-spacer-2) !important;
   }
   .mob\:bfy-py-2 {
-    padding-top: 0.5rem !important;
-    padding-bottom: 0.5rem !important;
+    padding-top: var(--bfy-spacer-2) !important;
+    padding-bottom: var(--bfy-spacer-2) !important;
   }
   .mob\:bfy-m-3 {
-    margin: 1rem !important;
+    margin: var(--bfy-spacer-3) !important;
   }
   .mob\:bfy-mt-3 {
-    margin-top: 1rem !important;
+    margin-top: var(--bfy-spacer-3) !important;
   }
   .mob\:bfy-mr-3 {
-    margin-right: 1rem !important;
+    margin-right: var(--bfy-spacer-3) !important;
   }
   .mob\:bfy-mb-3 {
-    margin-bottom: 1rem !important;
+    margin-bottom: var(--bfy-spacer-3) !important;
   }
   .mob\:bfy-ml-3 {
-    margin-left: 1rem !important;
+    margin-left: var(--bfy-spacer-3) !important;
   }
   .mob\:bfy-mx-3 {
-    margin-left: 1rem !important;
-    margin-right: 1rem !important;
+    margin-left: var(--bfy-spacer-3) !important;
+    margin-right: var(--bfy-spacer-3) !important;
   }
   .mob\:bfy-my-3 {
-    margin-top: 1rem !important;
-    margin-bottom: 1rem !important;
+    margin-top: var(--bfy-spacer-3) !important;
+    margin-bottom: var(--bfy-spacer-3) !important;
   }
   .mob\:bfy-p-3 {
-    padding: 1rem !important;
+    padding: var(--bfy-spacer-3) !important;
   }
   .mob\:bfy-pt-3 {
-    padding-top: 1rem !important;
+    padding-top: var(--bfy-spacer-3) !important;
   }
   .mob\:bfy-pr-3 {
-    padding-right: 1rem !important;
+    padding-right: var(--bfy-spacer-3) !important;
   }
   .mob\:bfy-pb-3 {
-    padding-bottom: 1rem !important;
+    padding-bottom: var(--bfy-spacer-3) !important;
   }
   .mob\:bfy-pl-3 {
-    padding-left: 1rem !important;
+    padding-left: var(--bfy-spacer-3) !important;
   }
   .mob\:bfy-px-3 {
-    padding-left: 1rem !important;
-    padding-right: 1rem !important;
+    padding-left: var(--bfy-spacer-3) !important;
+    padding-right: var(--bfy-spacer-3) !important;
   }
   .mob\:bfy-py-3 {
-    padding-top: 1rem !important;
-    padding-bottom: 1rem !important;
+    padding-top: var(--bfy-spacer-3) !important;
+    padding-bottom: var(--bfy-spacer-3) !important;
   }
   .mob\:bfy-m-4 {
-    margin: 1.5rem !important;
+    margin: var(--bfy-spacer-4) !important;
   }
   .mob\:bfy-mt-4 {
-    margin-top: 1.5rem !important;
+    margin-top: var(--bfy-spacer-4) !important;
   }
   .mob\:bfy-mr-4 {
-    margin-right: 1.5rem !important;
+    margin-right: var(--bfy-spacer-4) !important;
   }
   .mob\:bfy-mb-4 {
-    margin-bottom: 1.5rem !important;
+    margin-bottom: var(--bfy-spacer-4) !important;
   }
   .mob\:bfy-ml-4 {
-    margin-left: 1.5rem !important;
+    margin-left: var(--bfy-spacer-4) !important;
   }
   .mob\:bfy-mx-4 {
-    margin-left: 1.5rem !important;
-    margin-right: 1.5rem !important;
+    margin-left: var(--bfy-spacer-4) !important;
+    margin-right: var(--bfy-spacer-4) !important;
   }
   .mob\:bfy-my-4 {
-    margin-top: 1.5rem !important;
-    margin-bottom: 1.5rem !important;
+    margin-top: var(--bfy-spacer-4) !important;
+    margin-bottom: var(--bfy-spacer-4) !important;
   }
   .mob\:bfy-p-4 {
-    padding: 1.5rem !important;
+    padding: var(--bfy-spacer-4) !important;
   }
   .mob\:bfy-pt-4 {
-    padding-top: 1.5rem !important;
+    padding-top: var(--bfy-spacer-4) !important;
   }
   .mob\:bfy-pr-4 {
-    padding-right: 1.5rem !important;
+    padding-right: var(--bfy-spacer-4) !important;
   }
   .mob\:bfy-pb-4 {
-    padding-bottom: 1.5rem !important;
+    padding-bottom: var(--bfy-spacer-4) !important;
   }
   .mob\:bfy-pl-4 {
-    padding-left: 1.5rem !important;
+    padding-left: var(--bfy-spacer-4) !important;
   }
   .mob\:bfy-px-4 {
-    padding-left: 1.5rem !important;
-    padding-right: 1.5rem !important;
+    padding-left: var(--bfy-spacer-4) !important;
+    padding-right: var(--bfy-spacer-4) !important;
   }
   .mob\:bfy-py-4 {
-    padding-top: 1.5rem !important;
-    padding-bottom: 1.5rem !important;
+    padding-top: var(--bfy-spacer-4) !important;
+    padding-bottom: var(--bfy-spacer-4) !important;
   }
   .mob\:bfy-m-5 {
-    margin: 3rem !important;
+    margin: var(--bfy-spacer-5) !important;
   }
   .mob\:bfy-mt-5 {
-    margin-top: 3rem !important;
+    margin-top: var(--bfy-spacer-5) !important;
   }
   .mob\:bfy-mr-5 {
-    margin-right: 3rem !important;
+    margin-right: var(--bfy-spacer-5) !important;
   }
   .mob\:bfy-mb-5 {
-    margin-bottom: 3rem !important;
+    margin-bottom: var(--bfy-spacer-5) !important;
   }
   .mob\:bfy-ml-5 {
-    margin-left: 3rem !important;
+    margin-left: var(--bfy-spacer-5) !important;
   }
   .mob\:bfy-mx-5 {
-    margin-left: 3rem !important;
-    margin-right: 3rem !important;
+    margin-left: var(--bfy-spacer-5) !important;
+    margin-right: var(--bfy-spacer-5) !important;
   }
   .mob\:bfy-my-5 {
-    margin-top: 3rem !important;
-    margin-bottom: 3rem !important;
+    margin-top: var(--bfy-spacer-5) !important;
+    margin-bottom: var(--bfy-spacer-5) !important;
   }
   .mob\:bfy-p-5 {
-    padding: 3rem !important;
+    padding: var(--bfy-spacer-5) !important;
   }
   .mob\:bfy-pt-5 {
-    padding-top: 3rem !important;
+    padding-top: var(--bfy-spacer-5) !important;
   }
   .mob\:bfy-pr-5 {
-    padding-right: 3rem !important;
+    padding-right: var(--bfy-spacer-5) !important;
   }
   .mob\:bfy-pb-5 {
-    padding-bottom: 3rem !important;
+    padding-bottom: var(--bfy-spacer-5) !important;
   }
   .mob\:bfy-pl-5 {
-    padding-left: 3rem !important;
+    padding-left: var(--bfy-spacer-5) !important;
   }
   .mob\:bfy-px-5 {
-    padding-left: 3rem !important;
-    padding-right: 3rem !important;
+    padding-left: var(--bfy-spacer-5) !important;
+    padding-right: var(--bfy-spacer-5) !important;
   }
   .mob\:bfy-py-5 {
-    padding-top: 3rem !important;
-    padding-bottom: 3rem !important;
+    padding-top: var(--bfy-spacer-5) !important;
+    padding-bottom: var(--bfy-spacer-5) !important;
   }
   .mob\:bfy-m-auto {
-    margin: auto !important;
+    margin: var(--bfy-spacer-auto) !important;
   }
   .mob\:bfy-mt-auto {
-    margin-top: auto !important;
+    margin-top: var(--bfy-spacer-auto) !important;
   }
   .mob\:bfy-mr-auto {
-    margin-right: auto !important;
+    margin-right: var(--bfy-spacer-auto) !important;
   }
   .mob\:bfy-mb-auto {
-    margin-bottom: auto !important;
+    margin-bottom: var(--bfy-spacer-auto) !important;
   }
   .mob\:bfy-ml-auto {
-    margin-left: auto !important;
+    margin-left: var(--bfy-spacer-auto) !important;
   }
   .mob\:bfy-mx-auto {
-    margin-left: auto !important;
-    margin-right: auto !important;
+    margin-left: var(--bfy-spacer-auto) !important;
+    margin-right: var(--bfy-spacer-auto) !important;
   }
   .mob\:bfy-my-auto {
-    margin-top: auto !important;
-    margin-bottom: auto !important;
+    margin-top: var(--bfy-spacer-auto) !important;
+    margin-bottom: var(--bfy-spacer-auto) !important;
   }
 }
-@media (min-width: 768px) {
+@media (min-width: 767.00000001px) and (max-width: 1024px) {
   .tab\:bfy-m-0 {
-    margin: 0 !important;
+    margin: var(--bfy-spacer-0) !important;
   }
   .tab\:bfy-mt-0 {
-    margin-top: 0 !important;
+    margin-top: var(--bfy-spacer-0) !important;
   }
   .tab\:bfy-mr-0 {
-    margin-right: 0 !important;
+    margin-right: var(--bfy-spacer-0) !important;
   }
   .tab\:bfy-mb-0 {
-    margin-bottom: 0 !important;
+    margin-bottom: var(--bfy-spacer-0) !important;
   }
   .tab\:bfy-ml-0 {
-    margin-left: 0 !important;
+    margin-left: var(--bfy-spacer-0) !important;
   }
   .tab\:bfy-mx-0 {
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+    margin-left: var(--bfy-spacer-0) !important;
+    margin-right: var(--bfy-spacer-0) !important;
   }
   .tab\:bfy-my-0 {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
+    margin-top: var(--bfy-spacer-0) !important;
+    margin-bottom: var(--bfy-spacer-0) !important;
   }
   .tab\:bfy-p-0 {
-    padding: 0 !important;
+    padding: var(--bfy-spacer-0) !important;
   }
   .tab\:bfy-pt-0 {
-    padding-top: 0 !important;
+    padding-top: var(--bfy-spacer-0) !important;
   }
   .tab\:bfy-pr-0 {
-    padding-right: 0 !important;
+    padding-right: var(--bfy-spacer-0) !important;
   }
   .tab\:bfy-pb-0 {
-    padding-bottom: 0 !important;
+    padding-bottom: var(--bfy-spacer-0) !important;
   }
   .tab\:bfy-pl-0 {
-    padding-left: 0 !important;
+    padding-left: var(--bfy-spacer-0) !important;
   }
   .tab\:bfy-px-0 {
-    padding-left: 0 !important;
-    padding-right: 0 !important;
+    padding-left: var(--bfy-spacer-0) !important;
+    padding-right: var(--bfy-spacer-0) !important;
   }
   .tab\:bfy-py-0 {
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
+    padding-top: var(--bfy-spacer-0) !important;
+    padding-bottom: var(--bfy-spacer-0) !important;
   }
   .tab\:bfy-m-1 {
-    margin: 0.25rem !important;
+    margin: var(--bfy-spacer-1) !important;
   }
   .tab\:bfy-mt-1 {
-    margin-top: 0.25rem !important;
+    margin-top: var(--bfy-spacer-1) !important;
   }
   .tab\:bfy-mr-1 {
-    margin-right: 0.25rem !important;
+    margin-right: var(--bfy-spacer-1) !important;
   }
   .tab\:bfy-mb-1 {
-    margin-bottom: 0.25rem !important;
+    margin-bottom: var(--bfy-spacer-1) !important;
   }
   .tab\:bfy-ml-1 {
-    margin-left: 0.25rem !important;
+    margin-left: var(--bfy-spacer-1) !important;
   }
   .tab\:bfy-mx-1 {
-    margin-left: 0.25rem !important;
-    margin-right: 0.25rem !important;
+    margin-left: var(--bfy-spacer-1) !important;
+    margin-right: var(--bfy-spacer-1) !important;
   }
   .tab\:bfy-my-1 {
-    margin-top: 0.25rem !important;
-    margin-bottom: 0.25rem !important;
+    margin-top: var(--bfy-spacer-1) !important;
+    margin-bottom: var(--bfy-spacer-1) !important;
   }
   .tab\:bfy-p-1 {
-    padding: 0.25rem !important;
+    padding: var(--bfy-spacer-1) !important;
   }
   .tab\:bfy-pt-1 {
-    padding-top: 0.25rem !important;
+    padding-top: var(--bfy-spacer-1) !important;
   }
   .tab\:bfy-pr-1 {
-    padding-right: 0.25rem !important;
+    padding-right: var(--bfy-spacer-1) !important;
   }
   .tab\:bfy-pb-1 {
-    padding-bottom: 0.25rem !important;
+    padding-bottom: var(--bfy-spacer-1) !important;
   }
   .tab\:bfy-pl-1 {
-    padding-left: 0.25rem !important;
+    padding-left: var(--bfy-spacer-1) !important;
   }
   .tab\:bfy-px-1 {
-    padding-left: 0.25rem !important;
-    padding-right: 0.25rem !important;
+    padding-left: var(--bfy-spacer-1) !important;
+    padding-right: var(--bfy-spacer-1) !important;
   }
   .tab\:bfy-py-1 {
-    padding-top: 0.25rem !important;
-    padding-bottom: 0.25rem !important;
+    padding-top: var(--bfy-spacer-1) !important;
+    padding-bottom: var(--bfy-spacer-1) !important;
   }
   .tab\:bfy-m-2 {
-    margin: 0.5rem !important;
+    margin: var(--bfy-spacer-2) !important;
   }
   .tab\:bfy-mt-2 {
-    margin-top: 0.5rem !important;
+    margin-top: var(--bfy-spacer-2) !important;
   }
   .tab\:bfy-mr-2 {
-    margin-right: 0.5rem !important;
+    margin-right: var(--bfy-spacer-2) !important;
   }
   .tab\:bfy-mb-2 {
-    margin-bottom: 0.5rem !important;
+    margin-bottom: var(--bfy-spacer-2) !important;
   }
   .tab\:bfy-ml-2 {
-    margin-left: 0.5rem !important;
+    margin-left: var(--bfy-spacer-2) !important;
   }
   .tab\:bfy-mx-2 {
-    margin-left: 0.5rem !important;
-    margin-right: 0.5rem !important;
+    margin-left: var(--bfy-spacer-2) !important;
+    margin-right: var(--bfy-spacer-2) !important;
   }
   .tab\:bfy-my-2 {
-    margin-top: 0.5rem !important;
-    margin-bottom: 0.5rem !important;
+    margin-top: var(--bfy-spacer-2) !important;
+    margin-bottom: var(--bfy-spacer-2) !important;
   }
   .tab\:bfy-p-2 {
-    padding: 0.5rem !important;
+    padding: var(--bfy-spacer-2) !important;
   }
   .tab\:bfy-pt-2 {
-    padding-top: 0.5rem !important;
+    padding-top: var(--bfy-spacer-2) !important;
   }
   .tab\:bfy-pr-2 {
-    padding-right: 0.5rem !important;
+    padding-right: var(--bfy-spacer-2) !important;
   }
   .tab\:bfy-pb-2 {
-    padding-bottom: 0.5rem !important;
+    padding-bottom: var(--bfy-spacer-2) !important;
   }
   .tab\:bfy-pl-2 {
-    padding-left: 0.5rem !important;
+    padding-left: var(--bfy-spacer-2) !important;
   }
   .tab\:bfy-px-2 {
-    padding-left: 0.5rem !important;
-    padding-right: 0.5rem !important;
+    padding-left: var(--bfy-spacer-2) !important;
+    padding-right: var(--bfy-spacer-2) !important;
   }
   .tab\:bfy-py-2 {
-    padding-top: 0.5rem !important;
-    padding-bottom: 0.5rem !important;
+    padding-top: var(--bfy-spacer-2) !important;
+    padding-bottom: var(--bfy-spacer-2) !important;
   }
   .tab\:bfy-m-3 {
-    margin: 1rem !important;
+    margin: var(--bfy-spacer-3) !important;
   }
   .tab\:bfy-mt-3 {
-    margin-top: 1rem !important;
+    margin-top: var(--bfy-spacer-3) !important;
   }
   .tab\:bfy-mr-3 {
-    margin-right: 1rem !important;
+    margin-right: var(--bfy-spacer-3) !important;
   }
   .tab\:bfy-mb-3 {
-    margin-bottom: 1rem !important;
+    margin-bottom: var(--bfy-spacer-3) !important;
   }
   .tab\:bfy-ml-3 {
-    margin-left: 1rem !important;
+    margin-left: var(--bfy-spacer-3) !important;
   }
   .tab\:bfy-mx-3 {
-    margin-left: 1rem !important;
-    margin-right: 1rem !important;
+    margin-left: var(--bfy-spacer-3) !important;
+    margin-right: var(--bfy-spacer-3) !important;
   }
   .tab\:bfy-my-3 {
-    margin-top: 1rem !important;
-    margin-bottom: 1rem !important;
+    margin-top: var(--bfy-spacer-3) !important;
+    margin-bottom: var(--bfy-spacer-3) !important;
   }
   .tab\:bfy-p-3 {
-    padding: 1rem !important;
+    padding: var(--bfy-spacer-3) !important;
   }
   .tab\:bfy-pt-3 {
-    padding-top: 1rem !important;
+    padding-top: var(--bfy-spacer-3) !important;
   }
   .tab\:bfy-pr-3 {
-    padding-right: 1rem !important;
+    padding-right: var(--bfy-spacer-3) !important;
   }
   .tab\:bfy-pb-3 {
-    padding-bottom: 1rem !important;
+    padding-bottom: var(--bfy-spacer-3) !important;
   }
   .tab\:bfy-pl-3 {
-    padding-left: 1rem !important;
+    padding-left: var(--bfy-spacer-3) !important;
   }
   .tab\:bfy-px-3 {
-    padding-left: 1rem !important;
-    padding-right: 1rem !important;
+    padding-left: var(--bfy-spacer-3) !important;
+    padding-right: var(--bfy-spacer-3) !important;
   }
   .tab\:bfy-py-3 {
-    padding-top: 1rem !important;
-    padding-bottom: 1rem !important;
+    padding-top: var(--bfy-spacer-3) !important;
+    padding-bottom: var(--bfy-spacer-3) !important;
   }
   .tab\:bfy-m-4 {
-    margin: 1.5rem !important;
+    margin: var(--bfy-spacer-4) !important;
   }
   .tab\:bfy-mt-4 {
-    margin-top: 1.5rem !important;
+    margin-top: var(--bfy-spacer-4) !important;
   }
   .tab\:bfy-mr-4 {
-    margin-right: 1.5rem !important;
+    margin-right: var(--bfy-spacer-4) !important;
   }
   .tab\:bfy-mb-4 {
-    margin-bottom: 1.5rem !important;
+    margin-bottom: var(--bfy-spacer-4) !important;
   }
   .tab\:bfy-ml-4 {
-    margin-left: 1.5rem !important;
+    margin-left: var(--bfy-spacer-4) !important;
   }
   .tab\:bfy-mx-4 {
-    margin-left: 1.5rem !important;
-    margin-right: 1.5rem !important;
+    margin-left: var(--bfy-spacer-4) !important;
+    margin-right: var(--bfy-spacer-4) !important;
   }
   .tab\:bfy-my-4 {
-    margin-top: 1.5rem !important;
-    margin-bottom: 1.5rem !important;
+    margin-top: var(--bfy-spacer-4) !important;
+    margin-bottom: var(--bfy-spacer-4) !important;
   }
   .tab\:bfy-p-4 {
-    padding: 1.5rem !important;
+    padding: var(--bfy-spacer-4) !important;
   }
   .tab\:bfy-pt-4 {
-    padding-top: 1.5rem !important;
+    padding-top: var(--bfy-spacer-4) !important;
   }
   .tab\:bfy-pr-4 {
-    padding-right: 1.5rem !important;
+    padding-right: var(--bfy-spacer-4) !important;
   }
   .tab\:bfy-pb-4 {
-    padding-bottom: 1.5rem !important;
+    padding-bottom: var(--bfy-spacer-4) !important;
   }
   .tab\:bfy-pl-4 {
-    padding-left: 1.5rem !important;
+    padding-left: var(--bfy-spacer-4) !important;
   }
   .tab\:bfy-px-4 {
-    padding-left: 1.5rem !important;
-    padding-right: 1.5rem !important;
+    padding-left: var(--bfy-spacer-4) !important;
+    padding-right: var(--bfy-spacer-4) !important;
   }
   .tab\:bfy-py-4 {
-    padding-top: 1.5rem !important;
-    padding-bottom: 1.5rem !important;
+    padding-top: var(--bfy-spacer-4) !important;
+    padding-bottom: var(--bfy-spacer-4) !important;
   }
   .tab\:bfy-m-5 {
-    margin: 3rem !important;
+    margin: var(--bfy-spacer-5) !important;
   }
   .tab\:bfy-mt-5 {
-    margin-top: 3rem !important;
+    margin-top: var(--bfy-spacer-5) !important;
   }
   .tab\:bfy-mr-5 {
-    margin-right: 3rem !important;
+    margin-right: var(--bfy-spacer-5) !important;
   }
   .tab\:bfy-mb-5 {
-    margin-bottom: 3rem !important;
+    margin-bottom: var(--bfy-spacer-5) !important;
   }
   .tab\:bfy-ml-5 {
-    margin-left: 3rem !important;
+    margin-left: var(--bfy-spacer-5) !important;
   }
   .tab\:bfy-mx-5 {
-    margin-left: 3rem !important;
-    margin-right: 3rem !important;
+    margin-left: var(--bfy-spacer-5) !important;
+    margin-right: var(--bfy-spacer-5) !important;
   }
   .tab\:bfy-my-5 {
-    margin-top: 3rem !important;
-    margin-bottom: 3rem !important;
+    margin-top: var(--bfy-spacer-5) !important;
+    margin-bottom: var(--bfy-spacer-5) !important;
   }
   .tab\:bfy-p-5 {
-    padding: 3rem !important;
+    padding: var(--bfy-spacer-5) !important;
   }
   .tab\:bfy-pt-5 {
-    padding-top: 3rem !important;
+    padding-top: var(--bfy-spacer-5) !important;
   }
   .tab\:bfy-pr-5 {
-    padding-right: 3rem !important;
+    padding-right: var(--bfy-spacer-5) !important;
   }
   .tab\:bfy-pb-5 {
-    padding-bottom: 3rem !important;
+    padding-bottom: var(--bfy-spacer-5) !important;
   }
   .tab\:bfy-pl-5 {
-    padding-left: 3rem !important;
+    padding-left: var(--bfy-spacer-5) !important;
   }
   .tab\:bfy-px-5 {
-    padding-left: 3rem !important;
-    padding-right: 3rem !important;
+    padding-left: var(--bfy-spacer-5) !important;
+    padding-right: var(--bfy-spacer-5) !important;
   }
   .tab\:bfy-py-5 {
-    padding-top: 3rem !important;
-    padding-bottom: 3rem !important;
+    padding-top: var(--bfy-spacer-5) !important;
+    padding-bottom: var(--bfy-spacer-5) !important;
   }
   .tab\:bfy-m-auto {
-    margin: auto !important;
+    margin: var(--bfy-spacer-auto) !important;
   }
   .tab\:bfy-mt-auto {
-    margin-top: auto !important;
+    margin-top: var(--bfy-spacer-auto) !important;
   }
   .tab\:bfy-mr-auto {
-    margin-right: auto !important;
+    margin-right: var(--bfy-spacer-auto) !important;
   }
   .tab\:bfy-mb-auto {
-    margin-bottom: auto !important;
+    margin-bottom: var(--bfy-spacer-auto) !important;
   }
   .tab\:bfy-ml-auto {
-    margin-left: auto !important;
+    margin-left: var(--bfy-spacer-auto) !important;
   }
   .tab\:bfy-mx-auto {
-    margin-left: auto !important;
-    margin-right: auto !important;
+    margin-left: var(--bfy-spacer-auto) !important;
+    margin-right: var(--bfy-spacer-auto) !important;
   }
   .tab\:bfy-my-auto {
-    margin-top: auto !important;
-    margin-bottom: auto !important;
+    margin-top: var(--bfy-spacer-auto) !important;
+    margin-bottom: var(--bfy-spacer-auto) !important;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024.00000001px) {
   .desk\:bfy-m-0 {
-    margin: 0 !important;
+    margin: var(--bfy-spacer-0) !important;
   }
   .desk\:bfy-mt-0 {
-    margin-top: 0 !important;
+    margin-top: var(--bfy-spacer-0) !important;
   }
   .desk\:bfy-mr-0 {
-    margin-right: 0 !important;
+    margin-right: var(--bfy-spacer-0) !important;
   }
   .desk\:bfy-mb-0 {
-    margin-bottom: 0 !important;
+    margin-bottom: var(--bfy-spacer-0) !important;
   }
   .desk\:bfy-ml-0 {
-    margin-left: 0 !important;
+    margin-left: var(--bfy-spacer-0) !important;
   }
   .desk\:bfy-mx-0 {
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+    margin-left: var(--bfy-spacer-0) !important;
+    margin-right: var(--bfy-spacer-0) !important;
   }
   .desk\:bfy-my-0 {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
+    margin-top: var(--bfy-spacer-0) !important;
+    margin-bottom: var(--bfy-spacer-0) !important;
   }
   .desk\:bfy-p-0 {
-    padding: 0 !important;
+    padding: var(--bfy-spacer-0) !important;
   }
   .desk\:bfy-pt-0 {
-    padding-top: 0 !important;
+    padding-top: var(--bfy-spacer-0) !important;
   }
   .desk\:bfy-pr-0 {
-    padding-right: 0 !important;
+    padding-right: var(--bfy-spacer-0) !important;
   }
   .desk\:bfy-pb-0 {
-    padding-bottom: 0 !important;
+    padding-bottom: var(--bfy-spacer-0) !important;
   }
   .desk\:bfy-pl-0 {
-    padding-left: 0 !important;
+    padding-left: var(--bfy-spacer-0) !important;
   }
   .desk\:bfy-px-0 {
-    padding-left: 0 !important;
-    padding-right: 0 !important;
+    padding-left: var(--bfy-spacer-0) !important;
+    padding-right: var(--bfy-spacer-0) !important;
   }
   .desk\:bfy-py-0 {
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
+    padding-top: var(--bfy-spacer-0) !important;
+    padding-bottom: var(--bfy-spacer-0) !important;
   }
   .desk\:bfy-m-1 {
-    margin: 0.25rem !important;
+    margin: var(--bfy-spacer-1) !important;
   }
   .desk\:bfy-mt-1 {
-    margin-top: 0.25rem !important;
+    margin-top: var(--bfy-spacer-1) !important;
   }
   .desk\:bfy-mr-1 {
-    margin-right: 0.25rem !important;
+    margin-right: var(--bfy-spacer-1) !important;
   }
   .desk\:bfy-mb-1 {
-    margin-bottom: 0.25rem !important;
+    margin-bottom: var(--bfy-spacer-1) !important;
   }
   .desk\:bfy-ml-1 {
-    margin-left: 0.25rem !important;
+    margin-left: var(--bfy-spacer-1) !important;
   }
   .desk\:bfy-mx-1 {
-    margin-left: 0.25rem !important;
-    margin-right: 0.25rem !important;
+    margin-left: var(--bfy-spacer-1) !important;
+    margin-right: var(--bfy-spacer-1) !important;
   }
   .desk\:bfy-my-1 {
-    margin-top: 0.25rem !important;
-    margin-bottom: 0.25rem !important;
+    margin-top: var(--bfy-spacer-1) !important;
+    margin-bottom: var(--bfy-spacer-1) !important;
   }
   .desk\:bfy-p-1 {
-    padding: 0.25rem !important;
+    padding: var(--bfy-spacer-1) !important;
   }
   .desk\:bfy-pt-1 {
-    padding-top: 0.25rem !important;
+    padding-top: var(--bfy-spacer-1) !important;
   }
   .desk\:bfy-pr-1 {
-    padding-right: 0.25rem !important;
+    padding-right: var(--bfy-spacer-1) !important;
   }
   .desk\:bfy-pb-1 {
-    padding-bottom: 0.25rem !important;
+    padding-bottom: var(--bfy-spacer-1) !important;
   }
   .desk\:bfy-pl-1 {
-    padding-left: 0.25rem !important;
+    padding-left: var(--bfy-spacer-1) !important;
   }
   .desk\:bfy-px-1 {
-    padding-left: 0.25rem !important;
-    padding-right: 0.25rem !important;
+    padding-left: var(--bfy-spacer-1) !important;
+    padding-right: var(--bfy-spacer-1) !important;
   }
   .desk\:bfy-py-1 {
-    padding-top: 0.25rem !important;
-    padding-bottom: 0.25rem !important;
+    padding-top: var(--bfy-spacer-1) !important;
+    padding-bottom: var(--bfy-spacer-1) !important;
   }
   .desk\:bfy-m-2 {
-    margin: 0.5rem !important;
+    margin: var(--bfy-spacer-2) !important;
   }
   .desk\:bfy-mt-2 {
-    margin-top: 0.5rem !important;
+    margin-top: var(--bfy-spacer-2) !important;
   }
   .desk\:bfy-mr-2 {
-    margin-right: 0.5rem !important;
+    margin-right: var(--bfy-spacer-2) !important;
   }
   .desk\:bfy-mb-2 {
-    margin-bottom: 0.5rem !important;
+    margin-bottom: var(--bfy-spacer-2) !important;
   }
   .desk\:bfy-ml-2 {
-    margin-left: 0.5rem !important;
+    margin-left: var(--bfy-spacer-2) !important;
   }
   .desk\:bfy-mx-2 {
-    margin-left: 0.5rem !important;
-    margin-right: 0.5rem !important;
+    margin-left: var(--bfy-spacer-2) !important;
+    margin-right: var(--bfy-spacer-2) !important;
   }
   .desk\:bfy-my-2 {
-    margin-top: 0.5rem !important;
-    margin-bottom: 0.5rem !important;
+    margin-top: var(--bfy-spacer-2) !important;
+    margin-bottom: var(--bfy-spacer-2) !important;
   }
   .desk\:bfy-p-2 {
-    padding: 0.5rem !important;
+    padding: var(--bfy-spacer-2) !important;
   }
   .desk\:bfy-pt-2 {
-    padding-top: 0.5rem !important;
+    padding-top: var(--bfy-spacer-2) !important;
   }
   .desk\:bfy-pr-2 {
-    padding-right: 0.5rem !important;
+    padding-right: var(--bfy-spacer-2) !important;
   }
   .desk\:bfy-pb-2 {
-    padding-bottom: 0.5rem !important;
+    padding-bottom: var(--bfy-spacer-2) !important;
   }
   .desk\:bfy-pl-2 {
-    padding-left: 0.5rem !important;
+    padding-left: var(--bfy-spacer-2) !important;
   }
   .desk\:bfy-px-2 {
-    padding-left: 0.5rem !important;
-    padding-right: 0.5rem !important;
+    padding-left: var(--bfy-spacer-2) !important;
+    padding-right: var(--bfy-spacer-2) !important;
   }
   .desk\:bfy-py-2 {
-    padding-top: 0.5rem !important;
-    padding-bottom: 0.5rem !important;
+    padding-top: var(--bfy-spacer-2) !important;
+    padding-bottom: var(--bfy-spacer-2) !important;
   }
   .desk\:bfy-m-3 {
-    margin: 1rem !important;
+    margin: var(--bfy-spacer-3) !important;
   }
   .desk\:bfy-mt-3 {
-    margin-top: 1rem !important;
+    margin-top: var(--bfy-spacer-3) !important;
   }
   .desk\:bfy-mr-3 {
-    margin-right: 1rem !important;
+    margin-right: var(--bfy-spacer-3) !important;
   }
   .desk\:bfy-mb-3 {
-    margin-bottom: 1rem !important;
+    margin-bottom: var(--bfy-spacer-3) !important;
   }
   .desk\:bfy-ml-3 {
-    margin-left: 1rem !important;
+    margin-left: var(--bfy-spacer-3) !important;
   }
   .desk\:bfy-mx-3 {
-    margin-left: 1rem !important;
-    margin-right: 1rem !important;
+    margin-left: var(--bfy-spacer-3) !important;
+    margin-right: var(--bfy-spacer-3) !important;
   }
   .desk\:bfy-my-3 {
-    margin-top: 1rem !important;
-    margin-bottom: 1rem !important;
+    margin-top: var(--bfy-spacer-3) !important;
+    margin-bottom: var(--bfy-spacer-3) !important;
   }
   .desk\:bfy-p-3 {
-    padding: 1rem !important;
+    padding: var(--bfy-spacer-3) !important;
   }
   .desk\:bfy-pt-3 {
-    padding-top: 1rem !important;
+    padding-top: var(--bfy-spacer-3) !important;
   }
   .desk\:bfy-pr-3 {
-    padding-right: 1rem !important;
+    padding-right: var(--bfy-spacer-3) !important;
   }
   .desk\:bfy-pb-3 {
-    padding-bottom: 1rem !important;
+    padding-bottom: var(--bfy-spacer-3) !important;
   }
   .desk\:bfy-pl-3 {
-    padding-left: 1rem !important;
+    padding-left: var(--bfy-spacer-3) !important;
   }
   .desk\:bfy-px-3 {
-    padding-left: 1rem !important;
-    padding-right: 1rem !important;
+    padding-left: var(--bfy-spacer-3) !important;
+    padding-right: var(--bfy-spacer-3) !important;
   }
   .desk\:bfy-py-3 {
-    padding-top: 1rem !important;
-    padding-bottom: 1rem !important;
+    padding-top: var(--bfy-spacer-3) !important;
+    padding-bottom: var(--bfy-spacer-3) !important;
   }
   .desk\:bfy-m-4 {
-    margin: 1.5rem !important;
+    margin: var(--bfy-spacer-4) !important;
   }
   .desk\:bfy-mt-4 {
-    margin-top: 1.5rem !important;
+    margin-top: var(--bfy-spacer-4) !important;
   }
   .desk\:bfy-mr-4 {
-    margin-right: 1.5rem !important;
+    margin-right: var(--bfy-spacer-4) !important;
   }
   .desk\:bfy-mb-4 {
-    margin-bottom: 1.5rem !important;
+    margin-bottom: var(--bfy-spacer-4) !important;
   }
   .desk\:bfy-ml-4 {
-    margin-left: 1.5rem !important;
+    margin-left: var(--bfy-spacer-4) !important;
   }
   .desk\:bfy-mx-4 {
-    margin-left: 1.5rem !important;
-    margin-right: 1.5rem !important;
+    margin-left: var(--bfy-spacer-4) !important;
+    margin-right: var(--bfy-spacer-4) !important;
   }
   .desk\:bfy-my-4 {
-    margin-top: 1.5rem !important;
-    margin-bottom: 1.5rem !important;
+    margin-top: var(--bfy-spacer-4) !important;
+    margin-bottom: var(--bfy-spacer-4) !important;
   }
   .desk\:bfy-p-4 {
-    padding: 1.5rem !important;
+    padding: var(--bfy-spacer-4) !important;
   }
   .desk\:bfy-pt-4 {
-    padding-top: 1.5rem !important;
+    padding-top: var(--bfy-spacer-4) !important;
   }
   .desk\:bfy-pr-4 {
-    padding-right: 1.5rem !important;
+    padding-right: var(--bfy-spacer-4) !important;
   }
   .desk\:bfy-pb-4 {
-    padding-bottom: 1.5rem !important;
+    padding-bottom: var(--bfy-spacer-4) !important;
   }
   .desk\:bfy-pl-4 {
-    padding-left: 1.5rem !important;
+    padding-left: var(--bfy-spacer-4) !important;
   }
   .desk\:bfy-px-4 {
-    padding-left: 1.5rem !important;
-    padding-right: 1.5rem !important;
+    padding-left: var(--bfy-spacer-4) !important;
+    padding-right: var(--bfy-spacer-4) !important;
   }
   .desk\:bfy-py-4 {
-    padding-top: 1.5rem !important;
-    padding-bottom: 1.5rem !important;
+    padding-top: var(--bfy-spacer-4) !important;
+    padding-bottom: var(--bfy-spacer-4) !important;
   }
   .desk\:bfy-m-5 {
-    margin: 3rem !important;
+    margin: var(--bfy-spacer-5) !important;
   }
   .desk\:bfy-mt-5 {
-    margin-top: 3rem !important;
+    margin-top: var(--bfy-spacer-5) !important;
   }
   .desk\:bfy-mr-5 {
-    margin-right: 3rem !important;
+    margin-right: var(--bfy-spacer-5) !important;
   }
   .desk\:bfy-mb-5 {
-    margin-bottom: 3rem !important;
+    margin-bottom: var(--bfy-spacer-5) !important;
   }
   .desk\:bfy-ml-5 {
-    margin-left: 3rem !important;
+    margin-left: var(--bfy-spacer-5) !important;
   }
   .desk\:bfy-mx-5 {
-    margin-left: 3rem !important;
-    margin-right: 3rem !important;
+    margin-left: var(--bfy-spacer-5) !important;
+    margin-right: var(--bfy-spacer-5) !important;
   }
   .desk\:bfy-my-5 {
-    margin-top: 3rem !important;
-    margin-bottom: 3rem !important;
+    margin-top: var(--bfy-spacer-5) !important;
+    margin-bottom: var(--bfy-spacer-5) !important;
   }
   .desk\:bfy-p-5 {
-    padding: 3rem !important;
+    padding: var(--bfy-spacer-5) !important;
   }
   .desk\:bfy-pt-5 {
-    padding-top: 3rem !important;
+    padding-top: var(--bfy-spacer-5) !important;
   }
   .desk\:bfy-pr-5 {
-    padding-right: 3rem !important;
+    padding-right: var(--bfy-spacer-5) !important;
   }
   .desk\:bfy-pb-5 {
-    padding-bottom: 3rem !important;
+    padding-bottom: var(--bfy-spacer-5) !important;
   }
   .desk\:bfy-pl-5 {
-    padding-left: 3rem !important;
+    padding-left: var(--bfy-spacer-5) !important;
   }
   .desk\:bfy-px-5 {
-    padding-left: 3rem !important;
-    padding-right: 3rem !important;
+    padding-left: var(--bfy-spacer-5) !important;
+    padding-right: var(--bfy-spacer-5) !important;
   }
   .desk\:bfy-py-5 {
-    padding-top: 3rem !important;
-    padding-bottom: 3rem !important;
+    padding-top: var(--bfy-spacer-5) !important;
+    padding-bottom: var(--bfy-spacer-5) !important;
   }
   .desk\:bfy-m-auto {
-    margin: auto !important;
+    margin: var(--bfy-spacer-auto) !important;
   }
   .desk\:bfy-mt-auto {
-    margin-top: auto !important;
+    margin-top: var(--bfy-spacer-auto) !important;
   }
   .desk\:bfy-mr-auto {
-    margin-right: auto !important;
+    margin-right: var(--bfy-spacer-auto) !important;
   }
   .desk\:bfy-mb-auto {
-    margin-bottom: auto !important;
+    margin-bottom: var(--bfy-spacer-auto) !important;
   }
   .desk\:bfy-ml-auto {
-    margin-left: auto !important;
+    margin-left: var(--bfy-spacer-auto) !important;
   }
   .desk\:bfy-mx-auto {
-    margin-left: auto !important;
-    margin-right: auto !important;
+    margin-left: var(--bfy-spacer-auto) !important;
+    margin-right: var(--bfy-spacer-auto) !important;
   }
   .desk\:bfy-my-auto {
-    margin-top: auto !important;
-    margin-bottom: auto !important;
+    margin-top: var(--bfy-spacer-auto) !important;
+    margin-bottom: var(--bfy-spacer-auto) !important;
   }
 }
 .bfy-d-none {
@@ -3144,7 +3172,7 @@ h1, h2, h3, h4, h5, h6 {
   display: inline-flex !important;
 }
 
-@media (min-width: 480px) {
+@media (max-width: 767px) {
   .mob\:bfy-d-none {
     display: none !important;
   }
@@ -3176,7 +3204,7 @@ h1, h2, h3, h4, h5, h6 {
     display: inline-flex !important;
   }
 }
-@media (min-width: 768px) {
+@media (min-width: 767.00000001px) and (max-width: 1024px) {
   .tab\:bfy-d-none {
     display: none !important;
   }
@@ -3208,7 +3236,7 @@ h1, h2, h3, h4, h5, h6 {
     display: inline-flex !important;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024.00000001px) {
   .desk\:bfy-d-none {
     display: none !important;
   }
@@ -3240,232 +3268,411 @@ h1, h2, h3, h4, h5, h6 {
     display: inline-flex !important;
   }
 }
-.bfy-bg-primary {
-  background-color: #4f46e5 !important;
+:root {
+  --bfy-body: #ffffff;
+  --bfy-body-emphasis: #0f172a;
+  --bfy-body-secondary: #64748b;
+  --bfy-body-tertiary: #94a3b8;
+  --bfy-success: #10b981;
+  --bfy-success-emphasis: #047857;
+  --bfy-danger: #ef4444;
+  --bfy-danger-emphasis: #b91c1c;
+  --bfy-warning: #f59e0b;
+  --bfy-warning-emphasis: #b45309;
+  --bfy-info: #3b82f6;
+  --bfy-info-emphasis: #1d4ed8;
+  --bfy-primary: #4f46e5;
+  --bfy-primary-emphasis: #3730a3;
+  --bfy-secondary: #64748b;
+  --bfy-secondary-emphasis: #334155;
+  --bfy-light: #f8fafc;
+  --bfy-light-emphasis: #f1f5f9;
+  --bfy-dark: #0f172a;
+  --bfy-dark-emphasis: #020617;
+  --bfy-white: #ffffff;
+  --bfy-black: #000000;
+  --bfy-transparent: transparent;
 }
 
-.bfy-text-primary {
-  color: #4f46e5 !important;
+[data-theme=dark] {
+  --bfy-body: #0f172a;
+  --bfy-body-emphasis: #f8fafc;
+  --bfy-body-secondary: #94a3b8;
+  --bfy-body-tertiary: #64748b;
+  --bfy-light: #1e293b;
+  --bfy-light-emphasis: #334155;
+  --bfy-dark: #f8fafc;
+  --bfy-dark-emphasis: #ffffff;
+  --bfy-white: #0f172a;
+  --bfy-black: #ffffff;
 }
 
-.bfy-border-primary {
-  border-color: #4f46e5 !important;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    --bfy-body: #0f172a;
+    --bfy-body-emphasis: #f8fafc;
+    --bfy-body-secondary: #94a3b8;
+    --bfy-body-tertiary: #64748b;
+    --bfy-light: #1e293b;
+    --bfy-light-emphasis: #334155;
+    --bfy-dark: #f8fafc;
+    --bfy-dark-emphasis: #ffffff;
+    --bfy-white: #0f172a;
+    --bfy-black: #ffffff;
+  }
+}
+.bfy-bg-body {
+  background-color: var(--bfy-body) !important;
 }
 
-.bfy-bg-secondary {
-  background-color: #64748b !important;
+.bfy-text-body {
+  color: var(--bfy-body) !important;
 }
 
-.bfy-text-secondary {
-  color: #64748b !important;
+.bfy-border-body {
+  border-color: var(--bfy-body) !important;
 }
 
-.bfy-border-secondary {
-  border-color: #64748b !important;
+.bfy-bg-body-emphasis {
+  background-color: var(--bfy-body-emphasis) !important;
+}
+
+.bfy-text-body-emphasis {
+  color: var(--bfy-body-emphasis) !important;
+}
+
+.bfy-border-body-emphasis {
+  border-color: var(--bfy-body-emphasis) !important;
+}
+
+.bfy-bg-body-secondary {
+  background-color: var(--bfy-body-secondary) !important;
+}
+
+.bfy-text-body-secondary {
+  color: var(--bfy-body-secondary) !important;
+}
+
+.bfy-border-body-secondary {
+  border-color: var(--bfy-body-secondary) !important;
+}
+
+.bfy-bg-body-tertiary {
+  background-color: var(--bfy-body-tertiary) !important;
+}
+
+.bfy-text-body-tertiary {
+  color: var(--bfy-body-tertiary) !important;
+}
+
+.bfy-border-body-tertiary {
+  border-color: var(--bfy-body-tertiary) !important;
 }
 
 .bfy-bg-success {
-  background-color: #10b981 !important;
+  background-color: var(--bfy-success) !important;
 }
 
 .bfy-text-success {
-  color: #10b981 !important;
+  color: var(--bfy-success) !important;
 }
 
 .bfy-border-success {
-  border-color: #10b981 !important;
+  border-color: var(--bfy-success) !important;
+}
+
+.bfy-bg-success-emphasis {
+  background-color: var(--bfy-success-emphasis) !important;
+}
+
+.bfy-text-success-emphasis {
+  color: var(--bfy-success-emphasis) !important;
+}
+
+.bfy-border-success-emphasis {
+  border-color: var(--bfy-success-emphasis) !important;
 }
 
 .bfy-bg-danger {
-  background-color: #ef4444 !important;
+  background-color: var(--bfy-danger) !important;
 }
 
 .bfy-text-danger {
-  color: #ef4444 !important;
+  color: var(--bfy-danger) !important;
 }
 
 .bfy-border-danger {
-  border-color: #ef4444 !important;
+  border-color: var(--bfy-danger) !important;
+}
+
+.bfy-bg-danger-emphasis {
+  background-color: var(--bfy-danger-emphasis) !important;
+}
+
+.bfy-text-danger-emphasis {
+  color: var(--bfy-danger-emphasis) !important;
+}
+
+.bfy-border-danger-emphasis {
+  border-color: var(--bfy-danger-emphasis) !important;
 }
 
 .bfy-bg-warning {
-  background-color: #f59e0b !important;
+  background-color: var(--bfy-warning) !important;
 }
 
 .bfy-text-warning {
-  color: #f59e0b !important;
+  color: var(--bfy-warning) !important;
 }
 
 .bfy-border-warning {
-  border-color: #f59e0b !important;
+  border-color: var(--bfy-warning) !important;
+}
+
+.bfy-bg-warning-emphasis {
+  background-color: var(--bfy-warning-emphasis) !important;
+}
+
+.bfy-text-warning-emphasis {
+  color: var(--bfy-warning-emphasis) !important;
+}
+
+.bfy-border-warning-emphasis {
+  border-color: var(--bfy-warning-emphasis) !important;
 }
 
 .bfy-bg-info {
-  background-color: #3b82f6 !important;
+  background-color: var(--bfy-info) !important;
 }
 
 .bfy-text-info {
-  color: #3b82f6 !important;
+  color: var(--bfy-info) !important;
 }
 
 .bfy-border-info {
-  border-color: #3b82f6 !important;
+  border-color: var(--bfy-info) !important;
+}
+
+.bfy-bg-info-emphasis {
+  background-color: var(--bfy-info-emphasis) !important;
+}
+
+.bfy-text-info-emphasis {
+  color: var(--bfy-info-emphasis) !important;
+}
+
+.bfy-border-info-emphasis {
+  border-color: var(--bfy-info-emphasis) !important;
+}
+
+.bfy-bg-primary {
+  background-color: var(--bfy-primary) !important;
+}
+
+.bfy-text-primary {
+  color: var(--bfy-primary) !important;
+}
+
+.bfy-border-primary {
+  border-color: var(--bfy-primary) !important;
+}
+
+.bfy-bg-primary-emphasis {
+  background-color: var(--bfy-primary-emphasis) !important;
+}
+
+.bfy-text-primary-emphasis {
+  color: var(--bfy-primary-emphasis) !important;
+}
+
+.bfy-border-primary-emphasis {
+  border-color: var(--bfy-primary-emphasis) !important;
+}
+
+.bfy-bg-secondary {
+  background-color: var(--bfy-secondary) !important;
+}
+
+.bfy-text-secondary {
+  color: var(--bfy-secondary) !important;
+}
+
+.bfy-border-secondary {
+  border-color: var(--bfy-secondary) !important;
+}
+
+.bfy-bg-secondary-emphasis {
+  background-color: var(--bfy-secondary-emphasis) !important;
+}
+
+.bfy-text-secondary-emphasis {
+  color: var(--bfy-secondary-emphasis) !important;
+}
+
+.bfy-border-secondary-emphasis {
+  border-color: var(--bfy-secondary-emphasis) !important;
 }
 
 .bfy-bg-light {
-  background-color: #f8fafc !important;
+  background-color: var(--bfy-light) !important;
 }
 
 .bfy-text-light {
-  color: #f8fafc !important;
+  color: var(--bfy-light) !important;
 }
 
 .bfy-border-light {
-  border-color: #f8fafc !important;
+  border-color: var(--bfy-light) !important;
+}
+
+.bfy-bg-light-emphasis {
+  background-color: var(--bfy-light-emphasis) !important;
+}
+
+.bfy-text-light-emphasis {
+  color: var(--bfy-light-emphasis) !important;
+}
+
+.bfy-border-light-emphasis {
+  border-color: var(--bfy-light-emphasis) !important;
 }
 
 .bfy-bg-dark {
-  background-color: #0f172a !important;
+  background-color: var(--bfy-dark) !important;
 }
 
 .bfy-text-dark {
-  color: #0f172a !important;
+  color: var(--bfy-dark) !important;
 }
 
 .bfy-border-dark {
-  border-color: #0f172a !important;
+  border-color: var(--bfy-dark) !important;
+}
+
+.bfy-bg-dark-emphasis {
+  background-color: var(--bfy-dark-emphasis) !important;
+}
+
+.bfy-text-dark-emphasis {
+  color: var(--bfy-dark-emphasis) !important;
+}
+
+.bfy-border-dark-emphasis {
+  border-color: var(--bfy-dark-emphasis) !important;
 }
 
 .bfy-bg-white {
-  background-color: #ffffff !important;
+  background-color: var(--bfy-white) !important;
 }
 
 .bfy-text-white {
-  color: #ffffff !important;
+  color: var(--bfy-white) !important;
 }
 
 .bfy-border-white {
-  border-color: #ffffff !important;
+  border-color: var(--bfy-white) !important;
 }
 
 .bfy-bg-black {
-  background-color: #000000 !important;
+  background-color: var(--bfy-black) !important;
 }
 
 .bfy-text-black {
-  color: #000000 !important;
+  color: var(--bfy-black) !important;
 }
 
 .bfy-border-black {
-  border-color: #000000 !important;
-}
-
-.bfy-bg-gray {
-  background-color: #94a3b8 !important;
-}
-
-.bfy-text-gray {
-  color: #94a3b8 !important;
-}
-
-.bfy-border-gray {
-  border-color: #94a3b8 !important;
-}
-
-.bfy-bg-gray-light {
-  background-color: #e2e8f0 !important;
-}
-
-.bfy-text-gray-light {
-  color: #e2e8f0 !important;
-}
-
-.bfy-border-gray-light {
-  border-color: #e2e8f0 !important;
-}
-
-.bfy-bg-gray-dark {
-  background-color: #334155 !important;
-}
-
-.bfy-text-gray-dark {
-  color: #334155 !important;
-}
-
-.bfy-border-gray-dark {
-  border-color: #334155 !important;
+  border-color: var(--bfy-black) !important;
 }
 
 .bfy-bg-transparent {
-  background-color: transparent !important;
+  background-color: var(--bfy-transparent) !important;
 }
 
 .bfy-text-transparent {
-  color: transparent !important;
+  color: var(--bfy-transparent) !important;
 }
 
 .bfy-border-transparent {
-  border-color: transparent !important;
+  border-color: var(--bfy-transparent) !important;
+}
+
+:root {
+  --bfy-font-size-1: clamp(2rem, 5vw, 3.5rem);
+  --bfy-font-size-2: clamp(1.75rem, 4vw, 2.5rem);
+  --bfy-font-size-3: clamp(1.5rem, 3vw, 2rem);
+  --bfy-font-size-4: clamp(1.25rem, 2.5vw, 1.75rem);
+  --bfy-font-size-5: clamp(1.125rem, 2vw, 1.5rem);
+  --bfy-font-size-6: clamp(1rem, 1.5vw, 1.125rem);
+  --bfy-font-size-lg: 1.125rem;
+  --bfy-font-size-sm: 0.875rem;
+  --bfy-font-size-xs: 0.75rem;
+  --bfy-font-weight-light: 300;
+  --bfy-font-weight-normal: 400;
+  --bfy-font-weight-medium: 500;
+  --bfy-font-weight-semibold: 600;
+  --bfy-font-weight-bold: 700;
+  --bfy-font-weight-black: 900;
 }
 
 .bfy-fs-1 {
-  font-size: clamp(2rem, 5vw, 3.5rem) !important;
+  font-size: var(--bfy-font-size-1) !important;
 }
 
 .bfy-fs-2 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem) !important;
+  font-size: var(--bfy-font-size-2) !important;
 }
 
 .bfy-fs-3 {
-  font-size: clamp(1.5rem, 3vw, 2rem) !important;
+  font-size: var(--bfy-font-size-3) !important;
 }
 
 .bfy-fs-4 {
-  font-size: clamp(1.25rem, 2.5vw, 1.75rem) !important;
+  font-size: var(--bfy-font-size-4) !important;
 }
 
 .bfy-fs-5 {
-  font-size: clamp(1.125rem, 2vw, 1.5rem) !important;
+  font-size: var(--bfy-font-size-5) !important;
 }
 
 .bfy-fs-6 {
-  font-size: clamp(1rem, 1.5vw, 1.125rem) !important;
+  font-size: var(--bfy-font-size-6) !important;
 }
 
 .bfy-fs-lg {
-  font-size: 1.125rem !important;
+  font-size: var(--bfy-font-size-lg) !important;
 }
 
 .bfy-fs-sm {
-  font-size: 0.875rem !important;
+  font-size: var(--bfy-font-size-sm) !important;
 }
 
 .bfy-fs-xs {
-  font-size: 0.75rem !important;
+  font-size: var(--bfy-font-size-xs) !important;
 }
 
 .bfy-fw-light {
-  font-weight: 300 !important;
+  font-weight: var(--bfy-font-weight-light) !important;
 }
 
 .bfy-fw-normal {
-  font-weight: 400 !important;
+  font-weight: var(--bfy-font-weight-normal) !important;
 }
 
 .bfy-fw-medium {
-  font-weight: 500 !important;
+  font-weight: var(--bfy-font-weight-medium) !important;
 }
 
 .bfy-fw-semibold {
-  font-weight: 600 !important;
+  font-weight: var(--bfy-font-weight-semibold) !important;
 }
 
 .bfy-fw-bold {
-  font-weight: 700 !important;
+  font-weight: var(--bfy-font-weight-bold) !important;
 }
 
 .bfy-fw-black {
-  font-weight: 900 !important;
+  font-weight: var(--bfy-font-weight-black) !important;
 }
 
 .bfy-text-center {
@@ -3496,51 +3703,51 @@ h1, h2, h3, h4, h5, h6 {
   text-transform: capitalize !important;
 }
 
-@media (min-width: 480px) {
+@media (max-width: 767px) {
   .mob\:bfy-fs-1 {
-    font-size: clamp(2rem, 5vw, 3.5rem) !important;
+    font-size: var(--bfy-font-size-1) !important;
   }
   .mob\:bfy-fs-2 {
-    font-size: clamp(1.75rem, 4vw, 2.5rem) !important;
+    font-size: var(--bfy-font-size-2) !important;
   }
   .mob\:bfy-fs-3 {
-    font-size: clamp(1.5rem, 3vw, 2rem) !important;
+    font-size: var(--bfy-font-size-3) !important;
   }
   .mob\:bfy-fs-4 {
-    font-size: clamp(1.25rem, 2.5vw, 1.75rem) !important;
+    font-size: var(--bfy-font-size-4) !important;
   }
   .mob\:bfy-fs-5 {
-    font-size: clamp(1.125rem, 2vw, 1.5rem) !important;
+    font-size: var(--bfy-font-size-5) !important;
   }
   .mob\:bfy-fs-6 {
-    font-size: clamp(1rem, 1.5vw, 1.125rem) !important;
+    font-size: var(--bfy-font-size-6) !important;
   }
   .mob\:bfy-fs-lg {
-    font-size: 1.125rem !important;
+    font-size: var(--bfy-font-size-lg) !important;
   }
   .mob\:bfy-fs-sm {
-    font-size: 0.875rem !important;
+    font-size: var(--bfy-font-size-sm) !important;
   }
   .mob\:bfy-fs-xs {
-    font-size: 0.75rem !important;
+    font-size: var(--bfy-font-size-xs) !important;
   }
   .mob\:bfy-fw-light {
-    font-weight: 300 !important;
+    font-weight: var(--bfy-font-weight-light) !important;
   }
   .mob\:bfy-fw-normal {
-    font-weight: 400 !important;
+    font-weight: var(--bfy-font-weight-normal) !important;
   }
   .mob\:bfy-fw-medium {
-    font-weight: 500 !important;
+    font-weight: var(--bfy-font-weight-medium) !important;
   }
   .mob\:bfy-fw-semibold {
-    font-weight: 600 !important;
+    font-weight: var(--bfy-font-weight-semibold) !important;
   }
   .mob\:bfy-fw-bold {
-    font-weight: 700 !important;
+    font-weight: var(--bfy-font-weight-bold) !important;
   }
   .mob\:bfy-fw-black {
-    font-weight: 900 !important;
+    font-weight: var(--bfy-font-weight-black) !important;
   }
   .mob\:bfy-text-center {
     text-align: center !important;
@@ -3564,51 +3771,51 @@ h1, h2, h3, h4, h5, h6 {
     text-transform: capitalize !important;
   }
 }
-@media (min-width: 768px) {
+@media (min-width: 767.00000001px) and (max-width: 1024px) {
   .tab\:bfy-fs-1 {
-    font-size: clamp(2rem, 5vw, 3.5rem) !important;
+    font-size: var(--bfy-font-size-1) !important;
   }
   .tab\:bfy-fs-2 {
-    font-size: clamp(1.75rem, 4vw, 2.5rem) !important;
+    font-size: var(--bfy-font-size-2) !important;
   }
   .tab\:bfy-fs-3 {
-    font-size: clamp(1.5rem, 3vw, 2rem) !important;
+    font-size: var(--bfy-font-size-3) !important;
   }
   .tab\:bfy-fs-4 {
-    font-size: clamp(1.25rem, 2.5vw, 1.75rem) !important;
+    font-size: var(--bfy-font-size-4) !important;
   }
   .tab\:bfy-fs-5 {
-    font-size: clamp(1.125rem, 2vw, 1.5rem) !important;
+    font-size: var(--bfy-font-size-5) !important;
   }
   .tab\:bfy-fs-6 {
-    font-size: clamp(1rem, 1.5vw, 1.125rem) !important;
+    font-size: var(--bfy-font-size-6) !important;
   }
   .tab\:bfy-fs-lg {
-    font-size: 1.125rem !important;
+    font-size: var(--bfy-font-size-lg) !important;
   }
   .tab\:bfy-fs-sm {
-    font-size: 0.875rem !important;
+    font-size: var(--bfy-font-size-sm) !important;
   }
   .tab\:bfy-fs-xs {
-    font-size: 0.75rem !important;
+    font-size: var(--bfy-font-size-xs) !important;
   }
   .tab\:bfy-fw-light {
-    font-weight: 300 !important;
+    font-weight: var(--bfy-font-weight-light) !important;
   }
   .tab\:bfy-fw-normal {
-    font-weight: 400 !important;
+    font-weight: var(--bfy-font-weight-normal) !important;
   }
   .tab\:bfy-fw-medium {
-    font-weight: 500 !important;
+    font-weight: var(--bfy-font-weight-medium) !important;
   }
   .tab\:bfy-fw-semibold {
-    font-weight: 600 !important;
+    font-weight: var(--bfy-font-weight-semibold) !important;
   }
   .tab\:bfy-fw-bold {
-    font-weight: 700 !important;
+    font-weight: var(--bfy-font-weight-bold) !important;
   }
   .tab\:bfy-fw-black {
-    font-weight: 900 !important;
+    font-weight: var(--bfy-font-weight-black) !important;
   }
   .tab\:bfy-text-center {
     text-align: center !important;
@@ -3632,51 +3839,51 @@ h1, h2, h3, h4, h5, h6 {
     text-transform: capitalize !important;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024.00000001px) {
   .desk\:bfy-fs-1 {
-    font-size: clamp(2rem, 5vw, 3.5rem) !important;
+    font-size: var(--bfy-font-size-1) !important;
   }
   .desk\:bfy-fs-2 {
-    font-size: clamp(1.75rem, 4vw, 2.5rem) !important;
+    font-size: var(--bfy-font-size-2) !important;
   }
   .desk\:bfy-fs-3 {
-    font-size: clamp(1.5rem, 3vw, 2rem) !important;
+    font-size: var(--bfy-font-size-3) !important;
   }
   .desk\:bfy-fs-4 {
-    font-size: clamp(1.25rem, 2.5vw, 1.75rem) !important;
+    font-size: var(--bfy-font-size-4) !important;
   }
   .desk\:bfy-fs-5 {
-    font-size: clamp(1.125rem, 2vw, 1.5rem) !important;
+    font-size: var(--bfy-font-size-5) !important;
   }
   .desk\:bfy-fs-6 {
-    font-size: clamp(1rem, 1.5vw, 1.125rem) !important;
+    font-size: var(--bfy-font-size-6) !important;
   }
   .desk\:bfy-fs-lg {
-    font-size: 1.125rem !important;
+    font-size: var(--bfy-font-size-lg) !important;
   }
   .desk\:bfy-fs-sm {
-    font-size: 0.875rem !important;
+    font-size: var(--bfy-font-size-sm) !important;
   }
   .desk\:bfy-fs-xs {
-    font-size: 0.75rem !important;
+    font-size: var(--bfy-font-size-xs) !important;
   }
   .desk\:bfy-fw-light {
-    font-weight: 300 !important;
+    font-weight: var(--bfy-font-weight-light) !important;
   }
   .desk\:bfy-fw-normal {
-    font-weight: 400 !important;
+    font-weight: var(--bfy-font-weight-normal) !important;
   }
   .desk\:bfy-fw-medium {
-    font-weight: 500 !important;
+    font-weight: var(--bfy-font-weight-medium) !important;
   }
   .desk\:bfy-fw-semibold {
-    font-weight: 600 !important;
+    font-weight: var(--bfy-font-weight-semibold) !important;
   }
   .desk\:bfy-fw-bold {
-    font-weight: 700 !important;
+    font-weight: var(--bfy-font-weight-bold) !important;
   }
   .desk\:bfy-fw-black {
-    font-weight: 900 !important;
+    font-weight: var(--bfy-font-weight-black) !important;
   }
   .desk\:bfy-text-center {
     text-align: center !important;
@@ -3700,6 +3907,28 @@ h1, h2, h3, h4, h5, h6 {
     text-transform: capitalize !important;
   }
 }
+:root {
+  --bfy-border-width-0: 0;
+  --bfy-border-width-1: 1px;
+  --bfy-border-width-2: 2px;
+  --bfy-border-width-3: 3px;
+  --bfy-border-width-4: 4px;
+  --bfy-border-width-5: 5px;
+  --bfy-border-radius-0: 0;
+  --bfy-border-radius-sm: 0.25rem;
+  --bfy-border-radius-md: 0.375rem;
+  --bfy-border-radius-lg: 0.5rem;
+  --bfy-border-radius-xl: 0.75rem;
+  --bfy-border-radius-2xl: 1rem;
+  --bfy-border-radius-pill: 50rem;
+  --bfy-border-radius-circle: 50%;
+  --bfy-shadow-none: none;
+  --bfy-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --bfy-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --bfy-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --bfy-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
 .bfy-border {
   border: 1px solid currentColor !important;
 }
@@ -3725,82 +3954,82 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .bfy-border-2 {
-  border-width: 2px !important;
+  border-width: var(--bfy-border-width-2) !important;
 }
 
 .bfy-border-3 {
-  border-width: 3px !important;
+  border-width: var(--bfy-border-width-3) !important;
 }
 
 .bfy-border-4 {
-  border-width: 4px !important;
+  border-width: var(--bfy-border-width-4) !important;
 }
 
 .bfy-border-5 {
-  border-width: 5px !important;
+  border-width: var(--bfy-border-width-5) !important;
 }
 
 .bfy-rounded {
-  border-radius: 0.375rem !important;
+  border-radius: var(--bfy-border-radius-md) !important;
 }
 
 .bfy-rounded-0 {
-  border-radius: 0 !important;
+  border-radius: var(--bfy-border-radius-0) !important;
 }
 
 .bfy-rounded-sm {
-  border-radius: 0.25rem !important;
+  border-radius: var(--bfy-border-radius-sm) !important;
 }
 
 .bfy-rounded-md {
-  border-radius: 0.375rem !important;
+  border-radius: var(--bfy-border-radius-md) !important;
 }
 
 .bfy-rounded-lg {
-  border-radius: 0.5rem !important;
+  border-radius: var(--bfy-border-radius-lg) !important;
 }
 
 .bfy-rounded-xl {
-  border-radius: 0.75rem !important;
+  border-radius: var(--bfy-border-radius-xl) !important;
 }
 
 .bfy-rounded-2xl {
-  border-radius: 1rem !important;
+  border-radius: var(--bfy-border-radius-2xl) !important;
 }
 
 .bfy-rounded-pill {
-  border-radius: 50rem !important;
+  border-radius: var(--bfy-border-radius-pill) !important;
 }
 
 .bfy-rounded-circle {
-  border-radius: 50% !important;
+  border-radius: var(--bfy-border-radius-circle) !important;
 }
 
 .bfy-shadow {
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+  box-shadow: var(--bfy-shadow-md) !important;
 }
 
 .bfy-shadow-none {
-  box-shadow: none !important;
+  box-shadow: var(--bfy-shadow-none) !important;
 }
 
 .bfy-shadow-sm {
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+  box-shadow: var(--bfy-shadow-sm) !important;
 }
 
 .bfy-shadow-md {
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+  box-shadow: var(--bfy-shadow-md) !important;
 }
 
 .bfy-shadow-lg {
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+  box-shadow: var(--bfy-shadow-lg) !important;
 }
 
 .bfy-shadow-xl {
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+  box-shadow: var(--bfy-shadow-xl) !important;
 }
 
-@media (min-width: 480px) {
+@media (max-width: 767px) {
   .mob\:bfy-border {
     border: 1px solid currentColor !important;
   }
@@ -3820,64 +4049,64 @@ h1, h2, h3, h4, h5, h6 {
     border: 0 !important;
   }
   .mob\:bfy-border-2 {
-    border-width: 2px !important;
+    border-width: var(--bfy-border-width-2) !important;
   }
   .mob\:bfy-border-3 {
-    border-width: 3px !important;
+    border-width: var(--bfy-border-width-3) !important;
   }
   .mob\:bfy-border-4 {
-    border-width: 4px !important;
+    border-width: var(--bfy-border-width-4) !important;
   }
   .mob\:bfy-border-5 {
-    border-width: 5px !important;
+    border-width: var(--bfy-border-width-5) !important;
   }
   .mob\:bfy-rounded {
-    border-radius: 0.375rem !important;
+    border-radius: var(--bfy-border-radius-md) !important;
   }
   .mob\:bfy-rounded-0 {
-    border-radius: 0 !important;
+    border-radius: var(--bfy-border-radius-0) !important;
   }
   .mob\:bfy-rounded-sm {
-    border-radius: 0.25rem !important;
+    border-radius: var(--bfy-border-radius-sm) !important;
   }
   .mob\:bfy-rounded-md {
-    border-radius: 0.375rem !important;
+    border-radius: var(--bfy-border-radius-md) !important;
   }
   .mob\:bfy-rounded-lg {
-    border-radius: 0.5rem !important;
+    border-radius: var(--bfy-border-radius-lg) !important;
   }
   .mob\:bfy-rounded-xl {
-    border-radius: 0.75rem !important;
+    border-radius: var(--bfy-border-radius-xl) !important;
   }
   .mob\:bfy-rounded-2xl {
-    border-radius: 1rem !important;
+    border-radius: var(--bfy-border-radius-2xl) !important;
   }
   .mob\:bfy-rounded-pill {
-    border-radius: 50rem !important;
+    border-radius: var(--bfy-border-radius-pill) !important;
   }
   .mob\:bfy-rounded-circle {
-    border-radius: 50% !important;
+    border-radius: var(--bfy-border-radius-circle) !important;
   }
   .mob\:bfy-shadow {
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+    box-shadow: var(--bfy-shadow-md) !important;
   }
   .mob\:bfy-shadow-none {
-    box-shadow: none !important;
+    box-shadow: var(--bfy-shadow-none) !important;
   }
   .mob\:bfy-shadow-sm {
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+    box-shadow: var(--bfy-shadow-sm) !important;
   }
   .mob\:bfy-shadow-md {
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+    box-shadow: var(--bfy-shadow-md) !important;
   }
   .mob\:bfy-shadow-lg {
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+    box-shadow: var(--bfy-shadow-lg) !important;
   }
   .mob\:bfy-shadow-xl {
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+    box-shadow: var(--bfy-shadow-xl) !important;
   }
 }
-@media (min-width: 768px) {
+@media (min-width: 767.00000001px) and (max-width: 1024px) {
   .tab\:bfy-border {
     border: 1px solid currentColor !important;
   }
@@ -3897,64 +4126,64 @@ h1, h2, h3, h4, h5, h6 {
     border: 0 !important;
   }
   .tab\:bfy-border-2 {
-    border-width: 2px !important;
+    border-width: var(--bfy-border-width-2) !important;
   }
   .tab\:bfy-border-3 {
-    border-width: 3px !important;
+    border-width: var(--bfy-border-width-3) !important;
   }
   .tab\:bfy-border-4 {
-    border-width: 4px !important;
+    border-width: var(--bfy-border-width-4) !important;
   }
   .tab\:bfy-border-5 {
-    border-width: 5px !important;
+    border-width: var(--bfy-border-width-5) !important;
   }
   .tab\:bfy-rounded {
-    border-radius: 0.375rem !important;
+    border-radius: var(--bfy-border-radius-md) !important;
   }
   .tab\:bfy-rounded-0 {
-    border-radius: 0 !important;
+    border-radius: var(--bfy-border-radius-0) !important;
   }
   .tab\:bfy-rounded-sm {
-    border-radius: 0.25rem !important;
+    border-radius: var(--bfy-border-radius-sm) !important;
   }
   .tab\:bfy-rounded-md {
-    border-radius: 0.375rem !important;
+    border-radius: var(--bfy-border-radius-md) !important;
   }
   .tab\:bfy-rounded-lg {
-    border-radius: 0.5rem !important;
+    border-radius: var(--bfy-border-radius-lg) !important;
   }
   .tab\:bfy-rounded-xl {
-    border-radius: 0.75rem !important;
+    border-radius: var(--bfy-border-radius-xl) !important;
   }
   .tab\:bfy-rounded-2xl {
-    border-radius: 1rem !important;
+    border-radius: var(--bfy-border-radius-2xl) !important;
   }
   .tab\:bfy-rounded-pill {
-    border-radius: 50rem !important;
+    border-radius: var(--bfy-border-radius-pill) !important;
   }
   .tab\:bfy-rounded-circle {
-    border-radius: 50% !important;
+    border-radius: var(--bfy-border-radius-circle) !important;
   }
   .tab\:bfy-shadow {
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+    box-shadow: var(--bfy-shadow-md) !important;
   }
   .tab\:bfy-shadow-none {
-    box-shadow: none !important;
+    box-shadow: var(--bfy-shadow-none) !important;
   }
   .tab\:bfy-shadow-sm {
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+    box-shadow: var(--bfy-shadow-sm) !important;
   }
   .tab\:bfy-shadow-md {
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+    box-shadow: var(--bfy-shadow-md) !important;
   }
   .tab\:bfy-shadow-lg {
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+    box-shadow: var(--bfy-shadow-lg) !important;
   }
   .tab\:bfy-shadow-xl {
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+    box-shadow: var(--bfy-shadow-xl) !important;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024.00000001px) {
   .desk\:bfy-border {
     border: 1px solid currentColor !important;
   }
@@ -3974,61 +4203,61 @@ h1, h2, h3, h4, h5, h6 {
     border: 0 !important;
   }
   .desk\:bfy-border-2 {
-    border-width: 2px !important;
+    border-width: var(--bfy-border-width-2) !important;
   }
   .desk\:bfy-border-3 {
-    border-width: 3px !important;
+    border-width: var(--bfy-border-width-3) !important;
   }
   .desk\:bfy-border-4 {
-    border-width: 4px !important;
+    border-width: var(--bfy-border-width-4) !important;
   }
   .desk\:bfy-border-5 {
-    border-width: 5px !important;
+    border-width: var(--bfy-border-width-5) !important;
   }
   .desk\:bfy-rounded {
-    border-radius: 0.375rem !important;
+    border-radius: var(--bfy-border-radius-md) !important;
   }
   .desk\:bfy-rounded-0 {
-    border-radius: 0 !important;
+    border-radius: var(--bfy-border-radius-0) !important;
   }
   .desk\:bfy-rounded-sm {
-    border-radius: 0.25rem !important;
+    border-radius: var(--bfy-border-radius-sm) !important;
   }
   .desk\:bfy-rounded-md {
-    border-radius: 0.375rem !important;
+    border-radius: var(--bfy-border-radius-md) !important;
   }
   .desk\:bfy-rounded-lg {
-    border-radius: 0.5rem !important;
+    border-radius: var(--bfy-border-radius-lg) !important;
   }
   .desk\:bfy-rounded-xl {
-    border-radius: 0.75rem !important;
+    border-radius: var(--bfy-border-radius-xl) !important;
   }
   .desk\:bfy-rounded-2xl {
-    border-radius: 1rem !important;
+    border-radius: var(--bfy-border-radius-2xl) !important;
   }
   .desk\:bfy-rounded-pill {
-    border-radius: 50rem !important;
+    border-radius: var(--bfy-border-radius-pill) !important;
   }
   .desk\:bfy-rounded-circle {
-    border-radius: 50% !important;
+    border-radius: var(--bfy-border-radius-circle) !important;
   }
   .desk\:bfy-shadow {
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+    box-shadow: var(--bfy-shadow-md) !important;
   }
   .desk\:bfy-shadow-none {
-    box-shadow: none !important;
+    box-shadow: var(--bfy-shadow-none) !important;
   }
   .desk\:bfy-shadow-sm {
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+    box-shadow: var(--bfy-shadow-sm) !important;
   }
   .desk\:bfy-shadow-md {
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+    box-shadow: var(--bfy-shadow-md) !important;
   }
   .desk\:bfy-shadow-lg {
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+    box-shadow: var(--bfy-shadow-lg) !important;
   }
   .desk\:bfy-shadow-xl {
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+    box-shadow: var(--bfy-shadow-xl) !important;
   }
 }
 .bfy-w-25 {
@@ -4095,7 +4324,7 @@ h1, h2, h3, h4, h5, h6 {
   max-height: 100vh !important;
 }
 
-@media (min-width: 480px) {
+@media (max-width: 767px) {
   .mob\:bfy-w-25 {
     width: 25% !important;
   }
@@ -4145,7 +4374,7 @@ h1, h2, h3, h4, h5, h6 {
     max-height: 100vh !important;
   }
 }
-@media (min-width: 768px) {
+@media (min-width: 767.00000001px) and (max-width: 1024px) {
   .tab\:bfy-w-25 {
     width: 25% !important;
   }
@@ -4195,7 +4424,7 @@ h1, h2, h3, h4, h5, h6 {
     max-height: 100vh !important;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024.00000001px) {
   .desk\:bfy-w-25 {
     width: 25% !important;
   }
@@ -4255,17 +4484,17 @@ h1, h2, h3, h4, h5, h6 {
   padding-left: 1rem;
 }
 
-@media (min-width: 480px) {
+@media (max-width: 767px) {
   .bfy-container {
     max-width: 100%;
   }
 }
-@media (min-width: 768px) {
+@media (min-width: 767.00000001px) and (max-width: 1024px) {
   .bfy-container {
     max-width: 720px;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024.00000001px) {
   .bfy-container {
     max-width: 960px;
   }

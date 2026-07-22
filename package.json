@@ -4,7 +4,8 @@
   "description": "Mobile-first SCSS flexbox and grid framework",
   "main": "index.js",
   "scripts": {
-    "build": "sass scss/blockify.scss css/blockify.css --style expanded",
+    "build": "sass scss/blockify.scss css/blockify.css --style expanded && sass scss/blockify.scss css/blockify.min.css --style compressed",
+    "build:expanded": "sass scss/blockify.scss css/blockify.css --style expanded",
     "build:min": "sass scss/blockify.scss css/blockify.min.css --style compressed",
     "watch": "sass --watch scss/blockify.scss css/blockify.css"
   },

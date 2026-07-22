@@ -17,10 +17,10 @@
     max-width: 100%;
   }
   @include breakpoint(tab) {
-    max-width: map.get($breakpoints, tab) - 48px; 
+    max-width: 720px; 
   }
   @include breakpoint(desk) {
-    max-width: map.get($breakpoints, desk) - 64px;
+    max-width: 960px;
   }
   @media (min-width: 1200px) {
     max-width: 1140px;

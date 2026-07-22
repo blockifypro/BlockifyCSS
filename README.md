@@ -1,41 +1,123 @@
-# BlockifyCSS Framework
+# BlockifyCSS (BFY Framework)
 
-BFY is a modern, mobile-first SCSS flexbox and grid framework packed with layout tools, scroll animations, fluid typography, and a dynamic JIT (Just-in-Time) color parser.
+BFY Framework is a modern, lightweight, mobile-first SCSS framework packed with `:root` CSS custom properties, built-in zero-flicker Dark Mode management, precision breakpoints, client-side JIT engine, 12-column grid, and scroll animations.
 
-## Features
+---
 
-- **Responsive Grid System**: 12-column grid (`bfy-grid-cols-1` to `12`) with breakpoint modifiers (`mob:`, `tab:`, `desk:`).
-- **Flexbox Utilities**: Easy alignment, justification, and layout classes.
-- **Fluid Typography**: Built-in CSS `clamp()` means your font sizes (`bfy-fs-1` to `bfy-fs-6`) automatically scale smoothly between mobile and desktop.
-- **Scroll Animations**: Add `.bfy-animate-on-scroll` to any element along with entrance animations like `.bfy-slideInUp` or `.bfy-zoomIn`.
-- **Dynamic JIT Colors**: Use arbitrary colors on the fly! e.g., `bfy-bg-[#253685]`, `bfy-text-[tomato]`. No CSS compilation required.
+## 🚀 Features
 
-## Installation
+- 🎨 **CSS Custom Properties (`:root`)**: 100% of design tokens (colors, spacing, typography, radius, shadows, global gap) are defined under `:root` for runtime customization.
+- 🌙 **Built-in Dark Mode System (`BFYTheme`)**:
+  - Instant theme caching via `localStorage` (Zero Flicker on reload/navigation).
+  - OS theme preference detection (`prefers-color-scheme: dark`).
+  - Automatic button binding via `data-bfy-theme-toggle` attribute.
+- 📐 **Precision Breakpoint Ranges**:
+  - `mob`: Mobile up to `767px` (`max-width: 767px`).
+  - `tab`: Tablet range `767.00000001px – 1024px`.
+  - `desk`: Desktop `> 1024.00000001px`.
+- ⚡ **Advanced Client-Side JIT Engine**: Use arbitrary values on the fly with responsive prefix support! E.g. `mob:bfy-bg-[#253685]`, `bfy-w-[350px]`, `bfy-p-[20px]`, `desk:bfy-fs-[24px]`.
+- 📊 **12-Column Responsive CSS Grid**: Clean 12-column grid system (`bfy-grid-cols-1` to `12`) with responsive modifiers (`mob:`, `tab:`, `desk:`).
+- 📦 **Flexbox & Alignment**: Utility classes for flex direction, alignment, justification, and wrapping.
+- 📜 **Scroll Animations**: Add `.bfy-animate-on-scroll` with entrance effects like `.bfy-slideInUp`, `.bfy-fadeIn`, or `.bfy-zoomIn`.
+- 📚 **Bootstrap Docs-Style Demo**: Includes comprehensive interactive documentation with live `:root` variable controls.
 
-1. Clone or download the repository.
-2. Link the CSS and JS files in your HTML:
+---
+
+## 📦 Quick Start
+
+### 1. Include in HTML
+
+Link the production minified CSS and JavaScript in your HTML document:
+
 ```html
-<link rel="stylesheet" href="css/blockify.css">
-<script src="js/blockify.js"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My BFY App</title>
+  <link rel="stylesheet" href="css/blockify.min.css">
+  <script src="js/blockify.js"></script>
+</head>
+<body>
+
+  <!-- Dark Mode Toggle Button (Zero JS Config Required) -->
+  <button data-bfy-theme-toggle class="bfy-btn bfy-bg-light bfy-text-body-emphasis bfy-rounded">
+    🌙 Dark Mode
+  </button>
+
+  <h1 class="bfy-fs-1 bfy-text-primary">Hello BFY Framework!</h1>
+
+</body>
+</html>
 ```
-3. Run `npm install` if you wish to modify the SCSS files.
 
-## Development
+---
 
-To compile the SCSS to CSS during development:
-```bash
-npm run watch
+## 🌙 Dark Mode Usage & JS API
+
+### HTML Attribute Method
+Add `data-bfy-theme-toggle` to any button or link to instantly make it a Dark Mode toggle:
+```html
+<button data-bfy-theme-toggle class="bfy-btn bfy-bg-primary bfy-text-white">
+  Toggle Theme
+</button>
 ```
 
-To build for production (minified):
-```bash
-npm run build:min
+### JavaScript API (`window.BFYTheme`)
+```javascript
+// Toggle Theme (Light <-> Dark)
+BFYTheme.toggleTheme();
+
+// Set Specific Theme ('light' | 'dark' | 'auto')
+BFYTheme.setTheme('dark');
+
+// Get Currently Active Effective Theme ('light' | 'dark')
+console.log(BFYTheme.getCurrentEffectiveTheme());
 ```
 
-## Documentation
+---
 
-View the included HTML files (like `index.html`, `grid.html`, `flexbox.html`, `animations.html`, etc.) in your browser for detailed documentation and interactive examples of all framework components.
+## 🛠️ Development & Build Scripts
 
-## License
+1. **Install Dependencies**:
+   ```bash
+   npm install
+   ```
 
-MIT License
+2. **Watch SCSS Changes**:
+   ```bash
+   npm run watch
+   ```
+
+3. **Build Production Assets** (Compiles both `blockify.css` and minified `blockify.min.css`):
+   ```bash
+   npm run build
+   ```
+
+---
+
+## 📁 Repository Structure
+
+```
+bfy-framework/
+├── css/
+│   ├── blockify.css          # Expanded CSS
+│   └── blockify.min.css      # Minified Production CSS
+├── js/
+│   └── blockify.js           # Core JS & JIT Engine & Dark Mode API
+├── scss/
+│   ├── _variables.scss       # Design Tokens & Breakpoint Definitions
+│   ├── _colors.scss          # Color Tokens & Dark Mode Overrides
+│   ├── _grid.scss            # 12-Column Grid
+│   ├── _flexbox.scss         # Flexbox Utilities
+│   └── blockify.scss         # Main SCSS Entry Point
+└── demo/
+    ├── index.html            # Documentation Overview & Live Inspector
+    └── colors.html           # Color Palette & Theme Demo
+```
+
+---
+
+## 📄 License
+
+[MIT License](LICENSE)

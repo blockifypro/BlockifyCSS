@@ -28,6 +28,10 @@ html {
 body {
   height: 100%;
   line-height: 1.5;
+  font-family: var(--bfy-body-font-family);
+  color: var(--bfy-body-emphasis);
+  background-color: var(--bfy-body);
+  transition: background-color 0.3s ease, color 0.3s ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -43,6 +47,10 @@ input, button, textarea, select {
   font: inherit;
 }
 
+button, .bfy-btn {
+  padding: var(--bfy-button-padding);
+}
+
 /* 7. Avoid text overflows */
 p, h1, h2, h3, h4, h5, h6 {
   overflow-wrap: break-word;
@@ -54,6 +62,7 @@ p {
 }
 h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
+  font-family: var(--bfy-heading-font-family);
 }
 
 /* 9. Create a root stacking context */

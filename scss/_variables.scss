@@ -1,10 +1,21 @@
 // Grid & Flexbox Variables
 $grid-columns: 12 !default;
 
-// Breakpoints (Mobile First)
-// Base is 0px
+// Global Design Tokens
+$global-gap: 1rem !default;
+$heading-font-family: 'Inter', sans-serif !default;
+$body-font-family: 'Inter', sans-serif !default;
+$button-padding: 0.5rem 1rem !default;
+
+:root {
+  --bfy-global-gap: #{$global-gap};
+  --bfy-heading-font-family: #{$heading-font-family};
+  --bfy-body-font-family: #{$body-font-family};
+  --bfy-button-padding: #{$button-padding};
+}
+
+// Breakpoints
 $breakpoints: (
-  mob: 480px,
-  tab: 768px,
-  desk: 1024px
-) !default;
+  mob: (max: 767px),
+  tab: (min: 767.00000001px, max: 1024px),
+  desk: (min: 1024.00000001px)) !default;

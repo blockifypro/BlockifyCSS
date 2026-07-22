@@ -4,6 +4,7 @@
 // Grid Container
 .bfy-grid {
   display: grid;
+  gap: var(--bfy-global-gap);
 }
 
 // Base Grid Columns and Spans (applies to 0px and up)
