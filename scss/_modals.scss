@@ -16,12 +16,16 @@
   overflow-x: hidden;
   overflow-y: auto;
   outline: 0;
+  padding: 1rem;
 
   &.show {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
 
     .bfy-modal-dialog {
-      transform: none;
+      transform: scale(1);
     }
   }
 }
@@ -41,15 +45,21 @@
 
 .bfy-modal-dialog {
   position: relative;
-  width: auto;
-  margin: 1.75rem auto;
+  width: 100%;
+  margin: auto;
   max-width: 500px;
   pointer-events: none;
-  transform: scale(0.95);
-  transition: transform 0.2s ease-out;
+  transform: scale(0.92);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 
   @include breakpoint(mob) {
-    margin: 1rem;
+    margin: auto;
+  }
+
+  &.bfy-modal-centered {
+    display: flex;
+    align-items: center;
+    min-height: calc(100% - 3.5rem);
   }
 
   &.bfy-modal-lg {

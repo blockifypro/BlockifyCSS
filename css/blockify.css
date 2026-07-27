@@ -12571,12 +12571,16 @@ textarea.bfy-form-control {
   overflow-x: hidden;
   overflow-y: auto;
   outline: 0;
+  padding: 1rem;
 }
 .bfy-modal.show {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
 }
 .bfy-modal.show .bfy-modal-dialog {
-  transform: none;
+  transform: scale(1);
 }
 
 .bfy-modal-backdrop {
@@ -12594,17 +12598,22 @@ textarea.bfy-form-control {
 
 .bfy-modal-dialog {
   position: relative;
-  width: auto;
-  margin: 1.75rem auto;
+  width: 100%;
+  margin: auto;
   max-width: 500px;
   pointer-events: none;
-  transform: scale(0.95);
-  transition: transform 0.2s ease-out;
+  transform: scale(0.92);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 @media (max-width: 767.98px) {
   .bfy-modal-dialog {
-    margin: 1rem;
+    margin: auto;
   }
+}
+.bfy-modal-dialog.bfy-modal-centered {
+  display: flex;
+  align-items: center;
+  min-height: calc(100% - 3.5rem);
 }
 .bfy-modal-dialog.bfy-modal-lg {
   max-width: 800px;
