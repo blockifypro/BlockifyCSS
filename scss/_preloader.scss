@@ -1,0 +1,57 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+/* ==========================================================================
+   BFY Framework - Full Page Preloader System
+   ========================================================================== */
+
+.bfy-preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bfy-body);
+  color: var(--bfy-body-emphasis);
+  transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+  gap: 1.25rem;
+
+  &.bfy-preloader-loaded,
+  &.loaded {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  // Glassmorphic Preloader
+  &.bfy-glass,
+  &.bfy-preloader-glass {
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    [data-theme="dark"] & {
+      background-color: rgba(15, 23, 42, 0.85);
+    }
+  }
+}
+
+.bfy-preloader-logo {
+  font-size: 2.25rem;
+  font-weight: 900;
+  animation: bfy-pulse 1.5s infinite ease-in-out;
+}
+
+.bfy-preloader-text {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--bfy-body-secondary);
+  letter-spacing: 0.05em;
+}

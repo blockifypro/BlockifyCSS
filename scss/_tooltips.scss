@@ -1,0 +1,36 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+/* ==========================================================================
+   BFY Framework - Tooltip Component System
+   ========================================================================== */
+
+.bfy-tooltip {
+  position: absolute;
+  z-index: 1080;
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+
+  &.show {
+    opacity: 1;
+  }
+}
+
+.bfy-tooltip-inner {
+  max-width: 220px;
+  padding: 0.4rem 0.75rem;
+  color: #ffffff;
+  text-align: center;
+  background-color: #0f172a;
+  border-radius: var(--bfy-border-radius-md);
+  box-shadow: var(--bfy-shadow-lg);
+
+  [data-theme="dark"] & {
+    background-color: #334155;
+  }
+}

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BFY Framework - Forms & Inputs Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/blockify.css">
+  <style>
+    :root {
+      --docs-sidebar-width: 260px;
+    }
+
+    body {
+      background-color: var(--bfy-body);
+      color: var(--bfy-body-emphasis);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: calc(100vh - 65px);
+    }
+
+    @media (min-width: 1025px) {
+      .docs-layout {
+        grid-template-columns: var(--docs-sidebar-width) 1fr;
+      }
+    }
+
+    .docs-sidebar {
+      background: var(--bfy-body);
+      border-right: 1px solid var(--bfy-light-emphasis);
+      position: sticky;
+      top: 65px;
+      height: calc(100vh - 65px);
+      overflow-y: auto;
+    }
+
+    .docs-nav-item {
+      display: block;
+      padding: 0.65rem 1.25rem;
+      color: var(--bfy-body-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      border-left: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .docs-nav-item:hover,
+    .docs-nav-item.active {
+      color: var(--bfy-primary);
+      background-color: rgba(79, 70, 229, 0.1);
+      border-left-color: var(--bfy-primary);
+    }
+
+    .doc-card {
+      background: var(--bfy-light);
+      border: 1px solid var(--bfy-light-emphasis);
+      border-radius: var(--bfy-border-radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--bfy-shadow-sm);
+    }
+  </style>
+  <script src="../js/blockify.js"></script>
+</head>
+
+<body>
+
+  <!-- Header / Navbar -->
+  <header
+    class="bfy-bg-body bfy-border-bottom bfy-border-light-emphasis bfy-py-3 bfy-px-4 bfy-d-flex bfy-justify-content-space-between bfy-align-items-center bfy-position-sticky bfy-top-0"
+    style="z-index: 100; height: 65px;">
+    <div class="bfy-d-flex bfy-align-items-center" style="gap: 1rem;">
+      <a href="index.html" class="bfy-fw-black bfy-fs-3 bfy-text-primary" style="text-decoration: none;">
+        BFY <span class="bfy-text-body-emphasis bfy-fw-light bfy-fs-5">Framework</span>
+      </a>
+      <span class="bfy-bg-primary bfy-text-white bfy-px-2 bfy-py-1 bfy-rounded-pill bfy-fs-xs bfy-fw-bold">Forms System</span>
+    </div>
+    <div class="bfy-d-flex bfy-align-items-center" style="gap: 1rem;">
+      <button data-bfy-theme-toggle
+        class="bfy-btn bfy-theme-toggle-btn bfy-bg-light bfy-text-body-emphasis bfy-border bfy-border-light-emphasis bfy-rounded bfy-fw-semibold bfy-fs-sm"
+        style="cursor: pointer;">
+        🌙
+      </button>
+      <a href="index.html" class="bfy-btn bfy-btn-sm bfy-btn-primary">Doküman Ana Sayfa &rarr;</a>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <!-- Sidebar Navigation -->
+    <!-- Sidebar Navigation -->
+    <!-- Sidebar Navigation -->
+    <aside class="docs-sidebar bfy-d-none desk:bfy-d-block bfy-py-4">
+      <div class="bfy-px-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">Başlangıç</div>
+      <a href="index.html" class="docs-nav-item ">Genel Bakış</a>
+      <a href="jit.html" class="docs-nav-item ">JIT Engine</a>
+
+      <div class="bfy-px-4 bfy-mt-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">Tüm Modüller (29 Ayrı Sayfa)</div>
+      <a href="accordion.html" class="docs-nav-item ">Accordion</a>
+      <a href="alerts.html" class="docs-nav-item ">Alerts</a>
+      <a href="alignment.html" class="docs-nav-item ">Alignment</a>
+      <a href="animations.html" class="docs-nav-item ">Animations</a>
+      <a href="badges.html" class="docs-nav-item ">Badges</a>
+      <a href="borders.html" class="docs-nav-item ">Borders</a>
+      <a href="buttons.html" class="docs-nav-item ">Buttons</a>
+      <a href="cards.html" class="docs-nav-item ">Cards</a>
+      <a href="colors.html" class="docs-nav-item ">Colors</a>
+      <a href="container.html" class="docs-nav-item ">Container</a>
+      <a href="display.html" class="docs-nav-item ">Display</a>
+      <a href="dropdowns.html" class="docs-nav-item ">Dropdowns</a>
+      <a href="flexbox.html" class="docs-nav-item ">Flexbox</a>
+      <a href="forms.html" class="docs-nav-item active">Forms</a>
+      <a href="grid.html" class="docs-nav-item ">Grid</a>
+      <a href="modals.html" class="docs-nav-item ">Modals</a>
+      <a href="navbar.html" class="docs-nav-item ">Navbar</a>
+      <a href="position.html" class="docs-nav-item ">Position</a>
+      <a href="preloader.html" class="docs-nav-item ">Preloader</a>
+      <a href="progress.html" class="docs-nav-item ">Progress</a>
+      <a href="sizing.html" class="docs-nav-item ">Sizing</a>
+      <a href="skeleton.html" class="docs-nav-item ">Skeleton</a>
+      <a href="spacing.html" class="docs-nav-item ">Spacing</a>
+      <a href="spinners.html" class="docs-nav-item ">Spinners</a>
+      <a href="tables.html" class="docs-nav-item ">Tables</a>
+      <a href="tabs.html" class="docs-nav-item ">Tabs</a>
+      <a href="toast.html" class="docs-nav-item ">Toast</a>
+      <a href="tooltip.html" class="docs-nav-item ">Tooltip</a>
+      <a href="typography.html" class="docs-nav-item ">Typography</a>
+
+      <div class="bfy-px-4 bfy-mt-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">Hazır Şablonlar</div>
+      <a href="landing.html" class="docs-nav-item ">Landing Page</a>
+      <a href="dashboard.html" class="docs-nav-item ">Admin Dashboard</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="bfy-p-4 tab:bfy-p-5" style="max-width: 1000px;">
+
+      <div class="doc-card bfy-mb-5">
+        <h1 class="bfy-fs-1 bfy-fw-black bfy-text-body-emphasis bfy-mb-2">Forms & Inputs (Girdi Elemanları)</h1>
+        <p class="bfy-fs-4 bfy-text-body-secondary bfy-fw-light">
+          Modern form alanları, Floating Label (Süzülen Etiketler), özel Checkbox/Radio, Toggle Switch ve doğrulama durumları.
+        </p>
+      </div>
+
+      <!-- 1. Temel Girdiler -->
+      <section class="bfy-mb-5">
+        <h2 class="bfy-fs-3 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">1. Temel Form Alanları</h2>
+        <div class="doc-card">
+          <div class="bfy-form-group">
+            <label class="bfy-form-label">E-Posta Adresi</label>
+            <input type="email" class="bfy-form-control" placeholder="ornek@domain.com">
+            <div class="bfy-form-text">E-posta adresiniz güvende kalacaktır.</div>
+          </div>
+
+          <div class="bfy-form-group">
+            <label class="bfy-form-label">Şehir Seçimi (.bfy-form-select)</label>
+            <select class="bfy-form-select">
+              <option selected>Bir şehir seçin...</option>
+              <option value="1">İstanbul</option>
+              <option value="2">Ankara</option>
+              <option value="3">İzmir</option>
+            </select>
+          </div>
+
+          <div class="bfy-form-group bfy-mb-0">
+            <label class="bfy-form-label">Açıklama (Textarea)</label>
+            <textarea class="bfy-form-control" placeholder="Mesajınızı buraya yazın..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Floating Labels (Süzülen Etiketler) -->
+      <section class="bfy-mb-5">
+        <h2 class="bfy-fs-3 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">2. Floating Labels (Süzülen Etiketler)</h2>
+        <div class="doc-card bfy-d-flex bfy-flex-col bfy-gap-3">
+          <div class="bfy-form-floating">
+            <input type="email" class="bfy-form-control" id="floatingEmail" placeholder="name@example.com">
+            <label for="floatingEmail">E-Posta Adresi</label>
+          </div>
+          <div class="bfy-form-floating">
+            <input type="password" class="bfy-form-control" id="floatingPass" placeholder="Password">
+            <label for="floatingPass">Şifre</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Checkbox, Radio & Switch -->
+      <section class="bfy-mb-5">
+        <h2 class="bfy-fs-3 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">3. Checkbox, Radio ve Toggle Switch</h2>
+        <div class="doc-card">
+          <div class="bfy-form-check bfy-mb-3">
+            <input class="bfy-form-check-input" type="checkbox" id="check1" checked>
+            <label class="bfy-form-check-label" for="check1">Kullanım şartlarını okudum ve kabul ediyorum</label>
+          </div>
+
+          <div class="bfy-form-check bfy-mb-3">
+            <input class="bfy-form-check-input" type="radio" name="plan" id="radio1" checked>
+            <label class="bfy-form-check-label" for="radio1">Aylık Abonelik</label>
+          </div>
+          <div class="bfy-form-check bfy-mb-4">
+            <input class="bfy-form-check-input" type="radio" name="plan" id="radio2">
+            <label class="bfy-form-check-label" for="radio2">Yıllık Abonelik (%20 İndirimli)</label>
+          </div>
+
+          <div class="bfy-form-check bfy-form-switch bfy-mb-0">
+            <input class="bfy-form-check-input" type="checkbox" id="switch1" checked>
+            <label class="bfy-form-check-label" for="switch1">E-Posta bildirimlerini aktif et</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Input Groups & Validation -->
+      <section class="bfy-mb-5">
+        <h2 class="bfy-fs-3 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">4. Input Groups & Doğrulama Durumları</h2>
+        <div class="doc-card">
+          <div class="bfy-input-group bfy-mb-4">
+            <span class="bfy-input-group-text">@</span>
+            <input type="text" class="bfy-form-control" placeholder="Kullanıcı Adı">
+          </div>
+
+          <div class="bfy-form-group">
+            <label class="bfy-form-label">Başarılı Girdi (.is-valid)</label>
+            <input type="text" class="bfy-form-control is-valid" value="Ahmet Yılmaz">
+            <div class="bfy-valid-feedback">Kullanıcı adı kullanılabilir!</div>
+          </div>
+
+          <div class="bfy-form-group bfy-mb-0">
+            <label class="bfy-form-label">Hatalı Girdi (.is-invalid)</label>
+            <input type="email" class="bfy-form-control is-invalid" value="gecersiz-eposta">
+            <div class="bfy-invalid-feedback">Lütfen geçerli bir e-posta adresi girin.</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+
+</html>

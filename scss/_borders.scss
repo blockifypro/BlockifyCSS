@@ -68,6 +68,23 @@ $shadows: (
   @each $key, $value in $shadows {
     .#{$prefix}shadow-#{$key} { box-shadow: var(--bfy-shadow-#{$key}) !important; }
   }
+
+  // Glassmorphism & Backdrop Filters
+  .#{$prefix}glass {
+    background: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
+  .#{$prefix}glass-dark {
+    background: rgba(15, 23, 42, 0.6) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+  .#{$prefix}backdrop-blur-sm { backdrop-filter: blur(4px) !important; -webkit-backdrop-filter: blur(4px) !important; }
+  .#{$prefix}backdrop-blur { backdrop-filter: blur(8px) !important; -webkit-backdrop-filter: blur(8px) !important; }
+  .#{$prefix}backdrop-blur-lg { backdrop-filter: blur(16px) !important; -webkit-backdrop-filter: blur(16px) !important; }
 }
 
 // Generate base utilities

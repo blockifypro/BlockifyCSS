@@ -38,6 +38,11 @@ $spacers: (
       .#{$prefix}px-#{$key} { padding-left: var(--bfy-spacer-#{$key}) !important; padding-right: var(--bfy-spacer-#{$key}) !important; }
       .#{$prefix}py-#{$key} { padding-top: var(--bfy-spacer-#{$key}) !important; padding-bottom: var(--bfy-spacer-#{$key}) !important; }
     }
+    
+    // Gap
+    .#{$prefix}gap-#{$key} { gap: var(--bfy-spacer-#{$key}) !important; }
+    .#{$prefix}row-gap-#{$key} { row-gap: var(--bfy-spacer-#{$key}) !important; }
+    .#{$prefix}col-gap-#{$key} { column-gap: var(--bfy-spacer-#{$key}) !important; }
   }
 }
 

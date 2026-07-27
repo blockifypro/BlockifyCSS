@@ -1,0 +1,108 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+/* ==========================================================================
+   BFY Framework - Progress Bar Component System
+   ========================================================================== */
+
+@keyframes bfy-progress-indeterminate {
+  0% {
+    left: -35%;
+    width: 35%;
+  }
+  60% {
+    left: 100%;
+    width: 80%;
+  }
+  100% {
+    left: 100%;
+    width: 90%;
+  }
+}
+
+@keyframes bfy-progress-stripes {
+  0% {
+    background-position: 1rem 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+.bfy-progress {
+  display: flex;
+  height: 0.875rem;
+  overflow: hidden;
+  font-size: 0.75rem;
+  background-color: rgba(148, 163, 184, 0.15);
+  border-radius: var(--bfy-border-radius-pill);
+  position: relative;
+
+  &.bfy-progress-sm {
+    height: 0.375rem;
+  }
+
+  &.bfy-progress-lg {
+    height: 1.25rem;
+  }
+}
+
+.bfy-progress-bar {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  color: #ffffff;
+  text-align: center;
+  white-space: nowrap;
+  background-color: var(--bfy-primary);
+  border-radius: var(--bfy-border-radius-pill);
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  font-weight: 700;
+  font-size: 0.7rem;
+}
+
+// 1. Striped Progress Bar
+.bfy-progress-bar-striped,
+.bfy-progress-striped .bfy-progress-bar {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.2) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.2) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 1rem 1rem;
+}
+
+// 2. Animated Moving Stripes
+.bfy-progress-bar-animated,
+.bfy-progress-animated .bfy-progress-bar {
+  animation: bfy-progress-stripes 1s linear infinite;
+}
+
+// 3. Fill Loading Animation (0% -> Target Value)
+.bfy-progress-fill-on-scroll {
+  .bfy-progress-bar {
+    width: 0% !important;
+    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+
+  &.bfy-is-visible .bfy-progress-bar {
+    width: var(--bfy-progress-val, 100%) !important;
+  }
+}
+
+// 4. Indeterminate / Loading Progress
+.bfy-progress-indeterminate {
+  .bfy-progress-bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 35%;
+    animation: bfy-progress-indeterminate 1.5s infinite ease-in-out;
+  }
+}

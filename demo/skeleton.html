@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlockifyCSS - Skeleton & Progress Dokümanı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/blockify.css">
+  <style>
+    :root {
+      --docs-sidebar-width: 280px;
+    }
+
+    body {
+      background-color: var(--bfy-body);
+      color: var(--bfy-body-emphasis);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: calc(100vh - 65px);
+    }
+
+    @media (min-width: 1024px) {
+      .docs-layout {
+        grid-template-columns: var(--docs-sidebar-width) 1fr;
+      }
+    }
+
+    .docs-sidebar {
+      background: var(--bfy-body);
+      border-right: 1px solid var(--bfy-light-emphasis);
+      position: sticky;
+      top: 65px;
+      height: calc(100vh - 65px);
+      overflow-y: auto;
+    }
+
+    .docs-nav-item {
+      display: block;
+      padding: 0.65rem 1.25rem;
+      color: var(--bfy-body-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      border-left: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .docs-nav-item:hover,
+    .docs-nav-item.active {
+      color: var(--bfy-primary);
+      background-color: rgba(79, 70, 229, 0.1);
+      border-left-color: var(--bfy-primary);
+    }
+
+    .doc-card {
+      background: var(--bfy-light);
+      border: 1px solid var(--bfy-light-emphasis);
+      border-radius: var(--bfy-border-radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--bfy-shadow-sm);
+    }
+
+    code {
+      background: rgba(148, 163, 184, 0.15);
+      padding: 0.2rem 0.4rem;
+      border-radius: var(--bfy-border-radius-sm);
+      font-family: monospace;
+      color: var(--bfy-primary);
+    }
+  </style>
+  <script src="../js/blockify.js"></script>
+</head>
+
+<body>
+
+  <!-- Header / Navbar -->
+  <header
+    class="bfy-bg-body bfy-border-bottom bfy-border-light-emphasis bfy-py-3 bfy-px-4 bfy-d-flex bfy-justify-content-space-between bfy-align-items-center bfy-position-sticky bfy-top-0"
+    style="z-index: 1000; height: 65px;">
+    <div class="bfy-d-flex bfy-align-items-center" style="gap: 1rem;">
+      <a href="index.html" class="bfy-fw-black bfy-fs-3 bfy-text-primary" style="text-decoration: none;">
+        ⚡ Blockify<span class="bfy-text-body-emphasis bfy-fw-light bfy-fs-5">CSS</span>
+      </a>
+      <span class="bfy-bg-primary bfy-text-white bfy-px-2 bfy-py-1 bfy-rounded-pill bfy-fs-xs bfy-fw-bold">Skeleton & Progress</span>
+    </div>
+    <div class="bfy-d-flex bfy-align-items-center" style="gap: 1rem;">
+      <button data-bfy-theme-toggle
+        class="bfy-btn bfy-theme-toggle-btn bfy-bg-light bfy-text-body-emphasis bfy-border bfy-border-light-emphasis bfy-rounded bfy-fw-semibold bfy-fs-sm"
+        style="cursor: pointer;">
+        🌙
+      </button>
+      <a href="index.html" class="bfy-btn bfy-btn-sm bfy-btn-primary">Doküman Ana Sayfa &rarr;</a>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <!-- Sidebar Navigation -->
+    <!-- Sidebar Navigation -->
+    <!-- Sidebar Navigation -->
+    <aside class="docs-sidebar bfy-d-none desk:bfy-d-block bfy-py-4">
+      <div class="bfy-px-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">Başlangıç</div>
+      <a href="index.html" class="docs-nav-item ">Genel Bakış</a>
+      <a href="jit.html" class="docs-nav-item ">JIT Engine</a>
+
+      <div class="bfy-px-4 bfy-mt-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">Tüm Modüller (29 Ayrı Sayfa)</div>
+      <a href="accordion.html" class="docs-nav-item ">Accordion</a>
+      <a href="alerts.html" class="docs-nav-item ">Alerts</a>
+      <a href="alignment.html" class="docs-nav-item ">Alignment</a>
+      <a href="animations.html" class="docs-nav-item ">Animations</a>
+      <a href="badges.html" class="docs-nav-item ">Badges</a>
+      <a href="borders.html" class="docs-nav-item ">Borders</a>
+      <a href="buttons.html" class="docs-nav-item ">Buttons</a>
+      <a href="cards.html" class="docs-nav-item ">Cards</a>
+      <a href="colors.html" class="docs-nav-item ">Colors</a>
+      <a href="container.html" class="docs-nav-item ">Container</a>
+      <a href="display.html" class="docs-nav-item ">Display</a>
+      <a href="dropdowns.html" class="docs-nav-item ">Dropdowns</a>
+      <a href="flexbox.html" class="docs-nav-item ">Flexbox</a>
+      <a href="forms.html" class="docs-nav-item ">Forms</a>
+      <a href="grid.html" class="docs-nav-item ">Grid</a>
+      <a href="modals.html" class="docs-nav-item ">Modals</a>
+      <a href="navbar.html" class="docs-nav-item ">Navbar</a>
+      <a href="position.html" class="docs-nav-item ">Position</a>
+      <a href="preloader.html" class="docs-nav-item ">Preloader</a>
+      <a href="progress.html" class="docs-nav-item ">Progress</a>
+      <a href="sizing.html" class="docs-nav-item ">Sizing</a>
+      <a href="skeleton.html" class="docs-nav-item active">Skeleton</a>
+      <a href="spacing.html" class="docs-nav-item ">Spacing</a>
+      <a href="spinners.html" class="docs-nav-item ">Spinners</a>
+      <a href="tables.html" class="docs-nav-item ">Tables</a>
+      <a href="tabs.html" class="docs-nav-item ">Tabs</a>
+      <a href="toast.html" class="docs-nav-item ">Toast</a>
+      <a href="tooltip.html" class="docs-nav-item ">Tooltip</a>
+      <a href="typography.html" class="docs-nav-item ">Typography</a>
+
+      <div class="bfy-px-4 bfy-mt-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">Hazır Şablonlar</div>
+      <a href="landing.html" class="docs-nav-item ">Landing Page</a>
+      <a href="dashboard.html" class="docs-nav-item ">Admin Dashboard</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="bfy-p-4 tab:bfy-p-5" style="max-width: 1100px;">
+
+      <div class="doc-card bfy-mb-5">
+        <h1 class="bfy-fs-1 bfy-fw-black bfy-text-body-emphasis bfy-mb-2">Skeleton Screens & Progress Bars</h1>
+        <p class="bfy-fs-4 bfy-text-body-secondary bfy-fw-light">
+          Parlak shimmer animasyonlu taslak yüklenme alanları (`.bfy-skeleton`) ve ilerleme çubukları (`.bfy-progress`).
+        </p>
+      </div>
+
+      <!-- 1. Skeleton Loading -->
+      <section class="bfy-mb-5">
+        <h2 class="bfy-fs-2 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">1. Skeleton Screens (Shimmer Loading)</h2>
+        <div class="doc-card">
+          <div class="bfy-grid bfy-grid-cols-1 tab:bfy-grid-cols-2" style="gap: 1.5rem;">
+            
+            <!-- Skeleton Card Demo -->
+            <div class="bfy-card bfy-p-4">
+              <div class="bfy-d-flex bfy-align-items-center bfy-mb-3" style="gap: 1rem;">
+                <div class="bfy-skeleton bfy-skeleton-avatar"></div>
+                <div class="bfy-flex-1">
+                  <div class="bfy-skeleton bfy-skeleton-text short"></div>
+                  <div class="bfy-skeleton bfy-skeleton-text tiny"></div>
+                </div>
+              </div>
+              <div class="bfy-skeleton bfy-skeleton-card bfy-mb-3"></div>
+              <div class="bfy-skeleton bfy-skeleton-button"></div>
+            </div>
+
+            <!-- Skeleton Description -->
+            <div class="bfy-d-flex bfy-flex-col bfy-justify-content-center">
+              <h3 class="bfy-fs-3 bfy-fw-bold bfy-text-body-emphasis bfy-mb-2">Shimmer Animasyonu</h3>
+              <p class="bfy-text-body-secondary bfy-mb-3">
+                Veriler yüklenirken gri boş sayfalar yerine modern sosyal medya sitelerindeki gibi akıcı ışık dalgalanması sunar.
+              </p>
+              <code>&lt;div class="bfy-skeleton bfy-skeleton-text"&gt;&lt;/div&gt;</code>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Progress Bars -->
+      <section class="bfy-mb-5">
+        <h2 class="bfy-fs-2 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">2. Progress Bars & Animasyonlar</h2>
+        <div class="doc-card bfy-d-flex bfy-flex-col bfy-gap-4">
+          
+          <div>
+            <label class="bfy-fw-bold bfy-fs-sm bfy-mb-1 bfy-d-block">1. Varsayılan İlerleme Çubuğu (%75)</label>
+            <div class="bfy-progress">
+              <div class="bfy-progress-bar" style="width: 75%;">%75</div>
+            </div>
+          </div>
+
+          <div>
+            <label class="bfy-fw-bold bfy-fs-sm bfy-mb-1 bfy-d-block">2. Çizgili Deseni Olan Çubuk (.bfy-progress-bar-striped)</label>
+            <div class="bfy-progress">
+              <div class="bfy-progress-bar bfy-progress-bar-striped bfy-bg-success" style="width: 60%;">%60</div>
+            </div>
+          </div>
+
+          <div>
+            <label class="bfy-fw-bold bfy-fs-sm bfy-mb-1 bfy-d-block">3. Hareketli Çizgili Animasyon (.bfy-progress-bar-animated)</label>
+            <div class="bfy-progress">
+              <div class="bfy-progress-bar bfy-progress-bar-striped bfy-progress-bar-animated bfy-bg-warning" style="width: 85%;">%85 Hareketli</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="bfy-d-flex bfy-justify-content-space-between bfy-align-items-center bfy-mb-2">
+              <label class="bfy-fw-bold bfy-fs-sm bfy-mb-0">4. 0'dan Ayarlanan Değere Yüklenme Animasyonu (.bfy-progress-fill-on-scroll)</label>
+              <button class="bfy-btn bfy-btn-xs bfy-btn-outline-primary" onclick="
+                const prog = document.getElementById('demoFillBar');
+                const bar = prog.querySelector('.bfy-progress-bar');
+                bar.style.width = '0%';
+                setTimeout(() => { bar.style.width = '90%'; }, 100);
+              ">
+                ▶️ Yüklenmeyi Yeniden Çalıştır
+              </button>
+            </div>
+            <div class="bfy-progress bfy-progress-lg bfy-progress-fill-on-scroll" id="demoFillBar" data-bfy-progress-val="90">
+              <div class="bfy-progress-bar bfy-progress-bar-striped bfy-progress-bar-animated bfy-bg-primary" style="width: 90%;">%90 Yükleniyor...</div>
+            </div>
+          </div>
+
+          <div>
+            <label class="bfy-fw-bold bfy-fs-sm bfy-mb-1 bfy-d-block">5. Sonsuz Dönen Yükleniyor Çubuğu (.bfy-progress-indeterminate)</label>
+            <div class="bfy-progress bfy-progress-indeterminate">
+              <div class="bfy-progress-bar bfy-bg-info"></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. Full-Page Preloader & Süre Ayarları -->
+      <section class="bfy-mb-5">
+        <h2 class="bfy-fs-2 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">3. Full-Page Preloader (Açılış Ekranı & Süre Ayarı)</h2>
+        <div class="doc-card">
+          <p class="bfy-mb-3 bfy-text-body-secondary">
+            Sayfa yüklenirken tüm ekranı kaplayan açılış ekranının kalma süresini <code>data-bfy-preloader-delay="MİLİSANİYE"</code> niteliği veya <code>BFYPreloader.hide(süre)</code> API'si ile belirleyebilirsiniz:
+          </p>
+
+          <!-- Interactive Preloader Duration Buttons -->
+          <div class="bfy-d-flex bfy-flex-wrap bfy-gap-3 bfy-mb-4">
+            <button class="bfy-btn bfy-btn-primary" onclick="
+              const loader = document.createElement('div');
+              loader.className = 'bfy-preloader bfy-glass';
+              loader.setAttribute('data-bfy-preloader-delay', '1000');
+              loader.innerHTML = '<div class=&quot;bfy-preloader-logo bfy-text-primary&quot;>⚡ BlockifyCSS</div><div class=&quot;bfy-spinner-border bfy-text-primary&quot;></div><div class=&quot;bfy-preloader-text&quot;>1 Saniye Bekleniyor...</div>';
+              document.body.appendChild(loader);
+              window.addEventListener('load', () => {});
+              setTimeout(() => {
+                loader.classList.add('loaded');
+                setTimeout(() => loader.remove(), 500);
+              }, 1000);
+            ">
+              ⏱️ 1 Saniye Gecikmeli Preloader
+            </button>
+
+            <button class="bfy-btn bfy-btn-success" onclick="
+              const loader = document.createElement('div');
+              loader.className = 'bfy-preloader bfy-glass';
+              loader.setAttribute('data-bfy-preloader-delay', '3000');
+              loader.innerHTML = '<div class=&quot;bfy-preloader-logo bfy-text-success&quot;>⚡ BlockifyCSS</div><div class=&quot;bfy-spinner-border bfy-text-success&quot;></div><div class=&quot;bfy-preloader-text&quot;>3 Saniye Bekleniyor...</div>';
+              document.body.appendChild(loader);
+              setTimeout(() => {
+                loader.classList.add('loaded');
+                setTimeout(() => loader.remove(), 500);
+              }, 3000);
+            ">
+              ⏱️ 3 Saniye Gecikmeli Preloader
+            </button>
+
+            <button class="bfy-btn bfy-btn-info" onclick="
+              const loader = document.createElement('div');
+              loader.className = 'bfy-preloader bfy-glass';
+              loader.innerHTML = '<div class=&quot;bfy-preloader-logo bfy-text-info&quot;>⚡ BlockifyCSS</div><div class=&quot;bfy-spinner-border bfy-text-info&quot;></div><div class=&quot;bfy-preloader-text&quot;>BFYPreloader.hide(2000) Çalıştı!</div>';
+              document.body.appendChild(loader);
+              BFYPreloader.hide(2000);
+            ">
+              🛠️ BFYPreloader.hide(2000) JS API
+            </button>
+          </div>
+
+          <h4 class="bfy-fs-4 bfy-fw-bold bfy-text-body-emphasis bfy-mb-2">1. HTML Niteliği İle Süre Tanımlama:</h4>
+          <pre class="bfy-bg-body bfy-p-3 bfy-rounded bfy-border bfy-border-light-emphasis bfy-fs-sm bfy-mb-4"><code>&lt;!-- 2 Saniye (2000ms) Görünmesini Sağlamak İçin --&gt;
+&lt;div class="bfy-preloader bfy-glass" data-bfy-preloader-delay="2000"&gt;
+  &lt;div class="bfy-preloader-logo bfy-text-primary"&gt;⚡ BlockifyCSS&lt;/div&gt;
+  &lt;div class="bfy-spinner-border bfy-text-primary"&gt;&lt;/div&gt;
+  &lt;div class="bfy-preloader-text"&gt;Sayfa Yükleniyor...&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+          <h4 class="bfy-fs-4 bfy-fw-bold bfy-text-body-emphasis bfy-mb-2">2. JavaScript API İle Manuel Kapatma:</h4>
+          <pre class="bfy-bg-body bfy-p-3 bfy-rounded bfy-border bfy-border-light-emphasis bfy-fs-sm"><code>// 1.5 Saniye sonra veya veri geldikten sonra kapatmak için:
+BFYPreloader.hide(1500);</code></pre>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+
+</html>

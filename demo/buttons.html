@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BFY Framework - Buttons Component Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/blockify.css">
+  <style>
+    :root {
+      --docs-sidebar-width: 260px;
+    }
+
+    body {
+      background-color: var(--bfy-body);
+      color: var(--bfy-body-emphasis);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: calc(100vh - 65px);
+    }
+
+    @media (min-width: 1025px) {
+      .docs-layout {
+        grid-template-columns: var(--docs-sidebar-width) 1fr;
+      }
+    }
+
+    .docs-sidebar {
+      background: var(--bfy-body);
+      border-right: 1px solid var(--bfy-light-emphasis);
+      position: sticky;
+      top: 65px;
+      height: calc(100vh - 65px);
+      overflow-y: auto;
+    }
+
+    .docs-nav-item {
+      display: block;
+      padding: 0.65rem 1.25rem;
+      color: var(--bfy-body-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      border-left: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .docs-nav-item:hover,
+    .docs-nav-item.active {
+      color: var(--bfy-primary);
+      background-color: rgba(79, 70, 229, 0.1);
+      border-left-color: var(--bfy-primary);
+    }
+
+    .doc-card {
+      background: var(--bfy-light);
+      border: 1px solid var(--bfy-light-emphasis);
+      border-radius: var(--bfy-border-radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--bfy-shadow-sm);
+    }
+  </style>
+  <script src="../js/blockify.js"></script>
+</head>
+
+<body>
+
+  <!-- Header / Navbar -->
+  <header
+    class="bfy-bg-body bfy-border-bottom bfy-border-light-emphasis bfy-py-3 bfy-px-4 bfy-d-flex bfy-justify-content-space-between bfy-align-items-center bfy-position-sticky bfy-top-0"
+    style="z-index: 100; height: 65px;">
+    <div class="bfy-d-flex bfy-align-items-center" style="gap: 1rem;">
+      <a href="index.html" class="bfy-fw-black bfy-fs-3 bfy-text-primary" style="text-decoration: none;">
+        BFY <span class="bfy-text-body-emphasis bfy-fw-light bfy-fs-5">Framework</span>
+      </a>
+      <span class="bfy-bg-primary bfy-text-white bfy-px-2 bfy-py-1 bfy-rounded-pill bfy-fs-xs bfy-fw-bold">Buttons System</span>
+    </div>
+    <div class="bfy-d-flex bfy-align-items-center" style="gap: 1rem;">
+      <button data-bfy-theme-toggle
+        class="bfy-btn bfy-theme-toggle-btn bfy-bg-light bfy-text-body-emphasis bfy-border bfy-border-light-emphasis bfy-rounded bfy-fw-semibold bfy-fs-sm"
+        style="cursor: pointer;">
+        🌙
+      </button>
+      <a href="index.html" class="bfy-btn bfy-btn-sm bfy-btn-primary">Doküman Ana Sayfa &rarr;</a>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <!-- Sidebar Navigation -->
+    <!-- Sidebar Navigation -->
+    <!-- Sidebar Navigation -->
+    <aside class="docs-sidebar bfy-d-none desk:bfy-d-block bfy-py-4">
+      <div class="bfy-px-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">Başlangıç</div>
+      <a href="index.html" class="docs-nav-item ">Genel Bakış</a>
+      <a href="jit.html" class="docs-nav-item ">JIT Engine</a>
+
+      <div class="bfy-px-4 bfy-mt-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">Tüm Modüller (29 Ayrı Sayfa)</div>
+      <a href="accordion.html" class="docs-nav-item ">Accordion</a>
+      <a href="alerts.html" class="docs-nav-item ">Alerts</a>
+      <a href="alignment.html" class="docs-nav-item ">Alignment</a>
+      <a href="animations.html" class="docs-nav-item ">Animations</a>
+      <a href="badges.html" class="docs-nav-item ">Badges</a>
+      <a href="borders.html" class="docs-nav-item ">Borders</a>
+      <a href="buttons.html" class="docs-nav-item active">Buttons</a>
+      <a href="cards.html" class="docs-nav-item ">Cards</a>
+      <a href="colors.html" class="docs-nav-item ">Colors</a>
+      <a href="container.html" class="docs-nav-item ">Container</a>
+      <a href="display.html" class="docs-nav-item ">Display</a>
+      <a href="dropdowns.html" class="docs-nav-item ">Dropdowns</a>
+      <a href="flexbox.html" class="docs-nav-item ">Flexbox</a>
+      <a href="forms.html" class="docs-nav-item ">Forms</a>
+      <a href="grid.html" class="docs-nav-item ">Grid</a>
+      <a href="modals.html" class="docs-nav-item ">Modals</a>
+      <a href="navbar.html" class="docs-nav-item ">Navbar</a>
+      <a href="position.html" class="docs-nav-item ">Position</a>
+      <a href="preloader.html" class="docs-nav-item ">Preloader</a>
+      <a href="progress.html" class="docs-nav-item ">Progress</a>
+      <a href="sizing.html" class="docs-nav-item ">Sizing</a>
+      <a href="skeleton.html" class="docs-nav-item ">Skeleton</a>
+      <a href="spacing.html" class="docs-nav-item ">Spacing</a>
+      <a href="spinners.html" class="docs-nav-item ">Spinners</a>
+      <a href="tables.html" class="docs-nav-item ">Tables</a>
+      <a href="tabs.html" class="docs-nav-item ">Tabs</a>
+      <a href="toast.html" class="docs-nav-item ">Toast</a>
+      <a href="tooltip.html" class="docs-nav-item ">Tooltip</a>
+      <a href="typography.html" class="docs-nav-item ">Typography</a>
+
+      <div class="bfy-px-4 bfy-mt-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">Hazır Şablonlar</div>
+      <a href="landing.html" class="docs-nav-item ">Landing Page</a>
+      <a href="dashboard.html" class="docs-nav-item ">Admin Dashboard</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="bfy-p-4 tab:bfy-p-5" style="max-width: 1200px;">
+
+      <div class="doc-card bfy-mb-5">
+        <h1 class="bfy-fs-1 bfy-fw-black bfy-text-body-emphasis bfy-mb-2">Buttons (Buton Bileşeni)</h1>
+        <p class="bfy-fs-4 bfy-text-body-secondary bfy-fw-light">
+          Modern UI standartlarında hazırlanmış, Dark Mode destekli, responsive boyut ve şekil varyantlarına sahip Buton Bileşeni.
+        </p>
+      </div>
+
+      <!-- 1. Renk Varyantları -->
+      <section class="bfy-mb-5">
+        <h2 class="bfy-fs-3 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">1. Renk Varyantları (Solid Colors)</h2>
+        <div class="doc-card bfy-d-flex bfy-flex-wrap bfy-gap-3">
+          <button type="button" class="bfy-btn bfy-btn-primary">Primary</button>
+          <button type="button" class="bfy-btn bfy-btn-secondary">Secondary</button>
+          <button type="button" class="bfy-btn bfy-btn-success">Success</button>
+          <button type="button" class="bfy-btn bfy-btn-danger">Danger</button>
+          <button type="button" class="bfy-btn bfy-btn-warning">Warning</button>
+          <button type="button" class="bfy-btn bfy-btn-info">Info</button>
+          <button type="button" class="bfy-btn bfy-btn-light">Light</button>
+          <button type="button" class="bfy-btn bfy-btn-dark">Dark</button>
+        </div>
+      </section>
+
+      <!-- 2. Şekil Varyantları (Rounded, Pill, Circle, Square) -->
+      <section class="bfy-mb-5">
+        <h2 class="bfy-fs-3 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">2. Şekil Varyantları (Shapes)</h2>
+        <div class="doc-card bfy-d-flex bfy-flex-wrap bfy-align-items-center bfy-gap-3">
+          <button type="button" class="bfy-btn bfy-btn-primary">Standart (Border Radius)</button>
+          <button type="button" class="bfy-btn bfy-btn-rounded bfy-btn-primary">bfy-btn-rounded</button>
+          <button type="button" class="bfy-btn bfy-btn-pill bfy-btn-success">bfy-btn-pill</button>
+          <button type="button" class="bfy-btn bfy-btn-circle bfy-btn-danger">🚀</button>
+          <button type="button" class="bfy-btn bfy-btn-square bfy-btn-info">⚙️</button>
+        </div>
+      </section>
+
+      <!-- 3. Boyut Varyantları (Small, Base, Large) -->
+      <section class="bfy-mb-5">
+        <h2 class="bfy-fs-3 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">3. Boyut Varyantları (Sizes)</h2>
+        <div class="doc-card bfy-d-flex bfy-flex-wrap bfy-align-items-center bfy-gap-3">
+          <button type="button" class="bfy-btn bfy-btn-sm bfy-btn-primary">Small (.bfy-btn-sm)</button>
+          <button type="button" class="bfy-btn bfy-btn-primary">Base (Varsayılan)</button>
+          <button type="button" class="bfy-btn bfy-btn-lg bfy-btn-primary">Large (.bfy-btn-lg)</button>
+          
+          <div class="bfy-w-100 bfy-my-2"></div>
+          
+          <button type="button" class="bfy-btn bfy-btn-sm bfy-btn-pill bfy-btn-success">Small Pill</button>
+          <button type="button" class="bfy-btn bfy-btn-pill bfy-btn-success">Base Pill</button>
+          <button type="button" class="bfy-btn bfy-btn-lg bfy-btn-pill bfy-btn-success">Large Pill</button>
+        </div>
+      </section>
+
+      <!-- 4. Çerçeveli & Hayalet Varyantlar (Outline & Ghost) -->
+      <section class="bfy-mb-5">
+        <h2 class="bfy-fs-3 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">4. Çerçeveli (Outline) & Ghost Varyantlar</h2>
+        <div class="doc-card bfy-d-flex bfy-flex-wrap bfy-gap-3">
+          <button type="button" class="bfy-btn bfy-btn-outline-primary">Outline Primary</button>
+          <button type="button" class="bfy-btn bfy-btn-outline-secondary">Outline Secondary</button>
+          <button type="button" class="bfy-btn bfy-btn-outline-success">Outline Success</button>
+          <button type="button" class="bfy-btn bfy-btn-outline-danger">Outline Danger</button>
+          <button type="button" class="bfy-btn bfy-btn-ghost">Ghost Button</button>
+          <button type="button" class="bfy-btn bfy-btn-link">Link Button</button>
+        </div>
+      </section>
+
+      <!-- 5. Block / Full Width Buttons -->
+      <section class="bfy-mb-5">
+        <h2 class="bfy-fs-3 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">5. Tam Genişlik Butonlar (Block Buttons)</h2>
+        <div class="doc-card">
+          <button type="button" class="bfy-btn bfy-btn-block bfy-btn-primary bfy-mb-2">Full Width Button (.bfy-btn-block)</button>
+          <button type="button" class="bfy-btn bfy-btn-block bfy-btn-outline-primary">Outline Block Button</button>
+        </div>
+      </section>
+
+      <!-- 6. Dinamik Hover Renk Değişimi (hover:bfy-*) -->
+      <section class="bfy-mb-5">
+        <h2 class="bfy-fs-3 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">6. Dinamik Hover Renk Değişimi (`hover:bfy-*`)</h2>
+        <div class="doc-card">
+          <p class="bfy-mb-4 bfy-text-body-secondary">
+            Herhangi bir elemana varsayılan bir renk ve <code>hover:bfy-bg-*</code>, <code>hover:bfy-text-*</code> veya <code>hover:bfy-btn-*</code> ekleyerek fare üzerine geldiğinde renk değişimini sağlayabilirsiniz:
+          </p>
+
+          <div class="bfy-grid bfy-grid-cols-1 tab:bfy-grid-cols-3 bfy-gap-3 bfy-mb-4">
+            
+            <!-- Hover Background Change -->
+            <div class="bfy-p-4 bfy-rounded-lg bfy-bg-primary bfy-text-white hover:bfy-bg-primary-emphasis" style="cursor: pointer;">
+              <h4 class="bfy-fs-5 bfy-fw-bold bfy-mb-1">Hover Arka Plan</h4>
+              <p class="bfy-fs-xs bfy-mb-0" style="opacity: 0.9;"><code>bfy-bg-primary hover:bfy-bg-primary-emphasis</code></p>
+            </div>
+
+            <!-- Hover Text Change -->
+            <div class="bfy-p-4 bfy-rounded-lg bfy-bg-body bfy-border bfy-border-light-emphasis bfy-text-body-emphasis hover:bfy-text-primary" style="cursor: pointer;">
+              <h4 class="bfy-fs-5 bfy-fw-bold bfy-mb-1">Hover Yazı Rengi</h4>
+              <p class="bfy-fs-xs bfy-mb-0" style="opacity: 0.9;"><code>hover:bfy-text-primary</code></p>
+            </div>
+
+            <!-- Hover Button Overrides -->
+            <button class="bfy-btn bfy-btn-light hover:bfy-btn-danger bfy-h-100">
+              Hover Kırmızı Buton (hover:bfy-btn-danger)
+            </button>
+
+          </div>
+
+          <pre class="bfy-bg-body bfy-p-3 bfy-rounded bfy-border bfy-border-light-emphasis bfy-fs-sm"><code>&lt;!-- Hover Arka Plan Rengi Değiştirme --&gt;
+&lt;div class="bfy-bg-primary hover:bfy-bg-primary-emphasis"&gt;Üzerine Gelince Koyu İndigo Olur&lt;/div&gt;
+
+&lt;!-- Hover Buton Rengi Değiştirme --&gt;
+&lt;button class="bfy-btn bfy-btn-light hover:bfy-btn-danger"&gt;Üzerine Gelince Kırmızı Olur&lt;/button&gt;</code></pre>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+
+</html>

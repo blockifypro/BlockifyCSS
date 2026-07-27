@@ -14,8 +14,10 @@ $button-padding: 0.5rem 1rem !default;
   --bfy-button-padding: #{$button-padding};
 }
 
-// Breakpoints
+// Breakpoints (WordPress & Elementor Compatible Mobile-First Standard)
 $breakpoints: (
-  mob: (max: 767px),
-  tab: (min: 767.00000001px, max: 1024px),
-  desk: (min: 1024.00000001px)) !default;
+  mob: (max: 767.98px),
+  tab: (min: 768px),
+  desk: (min: 1024px),
+  desk-xl: (min: 1440px)
+) !default;

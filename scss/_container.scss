@@ -2,16 +2,34 @@
 @use "variables" as *;
 @use "mixins" as *;
 
+/* ==========================================================================
+   BFY Framework - Container System
+   ========================================================================== */
+
+:root {
+  --bfy-container-padding: 1rem;
+}
+
 .bfy-container,
-.bfy-container-fluid {
+.bfy-container-fluid,
+.bfy-container-tab,
+.bfy-container-desk,
+.bfy-container-xl {
   width: 100%;
   max-width: 100%;
   margin-right: auto;
   margin-left: auto;
-  padding-right: 1rem;
-  padding-left: 1rem;
+  padding-right: var(--bfy-container-padding);
+  padding-left: var(--bfy-container-padding);
+  box-sizing: border-box;
 }
 
+// Fluid Container (Always 100%)
+.bfy-container-fluid {
+  max-width: 100% !important;
+}
+
+// Standard Responsive Container
 .bfy-container {
   @include breakpoint(mob) {
     max-width: 100%;
@@ -22,7 +40,23 @@
   @include breakpoint(desk) {
     max-width: 960px;
   }
-  @media (min-width: 1200px) {
-    max-width: 1140px;
+  @include breakpoint(desk-xl) {
+    max-width: 1320px;
   }
+}
+
+// Breakpoint-Specific Progressive Containers
+.bfy-container-tab {
+  @include breakpoint(tab) { max-width: 720px; }
+  @include breakpoint(desk) { max-width: 960px; }
+  @include breakpoint(desk-xl) { max-width: 1320px; }
+}
+
+.bfy-container-desk {
+  @include breakpoint(desk) { max-width: 960px; }
+  @include breakpoint(desk-xl) { max-width: 1320px; }
+}
+
+.bfy-container-xl {
+  @include breakpoint(desk-xl) { max-width: 1320px; }
 }

@@ -1,0 +1,79 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+/* ==========================================================================
+   BFY Framework - Tables Component System
+   ========================================================================== */
+
+.bfy-table {
+  width: 100%;
+  margin-bottom: 1rem;
+  vertical-align: top;
+  border-color: var(--bfy-light-emphasis);
+  caption-side: bottom;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 0.875rem 1rem;
+    color: var(--bfy-body-emphasis);
+    background-color: transparent;
+    border-bottom: 1px solid var(--bfy-light-emphasis);
+    transition: background-color 0.2s ease;
+  }
+
+  th {
+    font-weight: 700;
+    text-align: inherit;
+    text-align: -webkit-match-parent;
+    background-color: rgba(148, 163, 184, 0.05);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+// Striped Table
+.bfy-table-striped {
+  tbody tr:nth-of-type(odd) th,
+  tbody tr:nth-of-type(odd) td {
+    background-color: rgba(148, 163, 184, 0.06);
+  }
+}
+
+// Hoverable Table
+.bfy-table-hover {
+  tbody tr:hover th,
+  tbody tr:hover td {
+    background-color: rgba(79, 70, 229, 0.06);
+  }
+}
+
+// Bordered Table
+.bfy-table-bordered {
+  border: 1px solid var(--bfy-light-emphasis);
+
+  th,
+  td {
+    border: 1px solid var(--bfy-light-emphasis);
+  }
+}
+
+// Compact Table
+.bfy-table-sm {
+  th,
+  td {
+    padding: 0.45rem 0.65rem;
+    font-size: 0.875rem;
+  }
+}
+
+// Responsive Table Container
+.bfy-table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}

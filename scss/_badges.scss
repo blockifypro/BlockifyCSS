@@ -1,0 +1,96 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+/* ==========================================================================
+   BFY Framework - Badges Component System
+   ========================================================================== */
+
+.bfy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35em 0.65em;
+  font-size: 0.75em;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  border-radius: var(--bfy-border-radius-sm);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.bfy-badge-pill {
+  border-radius: 50rem !important;
+  padding-right: 0.85em;
+  padding-left: 0.85em;
+}
+
+.bfy-badge-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-block;
+}
+
+// Color Variants
+.bfy-badge-primary {
+  background-color: var(--bfy-primary);
+  color: #ffffff;
+}
+
+.bfy-badge-secondary {
+  background-color: var(--bfy-secondary);
+  color: #ffffff;
+}
+
+.bfy-badge-success {
+  background-color: var(--bfy-success);
+  color: #ffffff;
+}
+
+.bfy-badge-danger {
+  background-color: var(--bfy-danger);
+  color: #ffffff;
+}
+
+.bfy-badge-warning {
+  background-color: var(--bfy-warning);
+  color: #0f172a;
+}
+
+.bfy-badge-info {
+  background-color: var(--bfy-info);
+  color: #ffffff;
+}
+
+.bfy-badge-light {
+  background-color: var(--bfy-light-emphasis);
+  color: var(--bfy-body-emphasis);
+}
+
+.bfy-badge-dark {
+  background-color: var(--bfy-dark);
+  color: var(--bfy-body);
+}
+
+// Outline Badges
+.bfy-badge-outline-primary {
+  background-color: transparent;
+  border: 1px solid var(--bfy-primary);
+  color: var(--bfy-primary);
+}
+
+.bfy-badge-outline-success {
+  background-color: transparent;
+  border: 1px solid var(--bfy-success);
+  color: var(--bfy-success);
+}
+
+.bfy-badge-outline-danger {
+  background-color: transparent;
+  border: 1px solid var(--bfy-danger);
+  color: var(--bfy-danger);
+}

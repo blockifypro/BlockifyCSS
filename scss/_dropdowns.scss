@@ -1,0 +1,95 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+/* ==========================================================================
+   BFY Framework - Dropdowns Component System
+   ========================================================================== */
+
+.bfy-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.bfy-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+  display: none;
+  min-width: 12rem;
+  padding: 0.5rem 0;
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--bfy-body-emphasis);
+  text-align: left;
+  list-style: none;
+  background-color: var(--bfy-body);
+  background-clip: padding-box;
+  border: 1px solid var(--bfy-light-emphasis);
+  border-radius: var(--bfy-border-radius-lg);
+  box-shadow: var(--bfy-shadow-lg);
+
+  &.show {
+    display: block;
+    animation: bfy-fadeIn 0.15s ease-out;
+  }
+
+  &.bfy-dropdown-menu-end {
+    right: 0;
+    left: auto;
+  }
+}
+
+.bfy-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 1.25rem;
+  clear: both;
+  font-weight: 500;
+  color: var(--bfy-body-emphasis);
+  text-align: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  background-color: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover,
+  &:focus {
+    color: var(--bfy-primary);
+    background-color: rgba(79, 70, 229, 0.08);
+  }
+
+  &.active,
+  &:active {
+    color: #ffffff;
+    background-color: var(--bfy-primary);
+  }
+
+  &.disabled,
+  &:disabled {
+    color: var(--bfy-body-tertiary);
+    pointer-events: none;
+    background-color: transparent;
+  }
+}
+
+.bfy-dropdown-header {
+  display: block;
+  padding: 0.5rem 1.25rem 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--bfy-body-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.bfy-dropdown-divider {
+  height: 0;
+  margin: 0.5rem 0;
+  overflow: hidden;
+  border-top: 1px solid var(--bfy-light-emphasis);
+}

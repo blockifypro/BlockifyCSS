@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlockifyCSS - Modern SAAS Landing Page Template</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/blockify.css">
+  <script src="../js/blockify.js"></script>
+</head>
+
+<body>
+
+  <!-- Glassmorphism Navbar -->
+  <header class="bfy-navbar bfy-position-sticky bfy-top-0 bfy-glass" style="z-index: 1000;">
+    <div class="bfy-container bfy-d-flex bfy-align-items-center bfy-justify-content-space-between">
+      <a href="index.html" class="bfy-navbar-brand">
+        ⚡ Blockify<span class="bfy-text-primary">Pro</span>
+      </a>
+
+      <button class="bfy-navbar-toggle" data-bfy-navbar-toggle="#landingNav">
+        ☰
+      </button>
+
+      <div class="bfy-navbar-collapse" id="landingNav">
+        <ul class="bfy-navbar-nav bfy-mx-auto">
+          <li class="bfy-nav-item"><a href="#features" class="bfy-nav-link active">Özellikler</a></li>
+          <li class="bfy-nav-item"><a href="#pricing" class="bfy-nav-link">Fiyatlandırma</a></li>
+          <li class="bfy-nav-item"><a href="#faq" class="bfy-nav-link">SSS</a></li>
+        </ul>
+
+        <div class="bfy-d-flex bfy-align-items-center" style="gap: 0.75rem;">
+          <button data-bfy-theme-toggle class="bfy-btn bfy-btn-ghost bfy-btn-circle" data-bfy-tooltip="Temayı Değiştir">
+            🌙
+          </button>
+          <button class="bfy-btn bfy-btn-primary bfy-btn-pill" onclick="BFYToast.show({ title: 'Giriş Başarılı', message: 'Hoş geldiniz!', type: 'success' })">
+            Giriş Yap
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bfy-py-5 tab:bfy-py-5 bfy-text-center">
+    <div class="bfy-container">
+      <span class="bfy-badge bfy-badge-pill bfy-badge-primary bfy-mb-3 bfy-px-3 bfy-py-2">
+        🚀 Next-Gen CSS Framework v1.2
+      </span>
+      <h1 class="bfy-fs-1 bfy-fw-black bfy-text-body-emphasis bfy-mb-4" style="max-width: 900px; margin-left: auto; margin-right: auto;">
+        Geleceğin Web Uygulamalarını <span class="bfy-text-primary">BlockifyCSS</span> İle İnşa Edin
+      </h1>
+      <p class="bfy-fs-3 bfy-text-body-secondary bfy-fw-light bfy-mb-5" style="max-width: 700px; margin-left: auto; margin-right: auto;">
+        Dahili Zero-Flicker Dark Mode, istemci taraflı JIT motoru ve ultra-premium hazır UI bileşenleriyle web geliştirme sürecinizi 10 kat hızlandırın.
+      </p>
+
+      <div class="bfy-d-flex bfy-justify-content-center bfy-flex-wrap" style="gap: 1rem;">
+        <button class="bfy-btn bfy-btn-lg bfy-btn-primary bfy-btn-pill bfy-shadow-lg" onclick="BFYToast.show({ title: 'İndirme Başladı', message: 'BlockifyCSS v1.2 indiriliyor...', type: 'info' })">
+          Ücretsiz Başla &rarr;
+        </button>
+        <a href="index.html" class="bfy-btn bfy-btn-lg bfy-btn-outline-primary bfy-btn-pill">
+          Dokümantasyonu İncele
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Cards Section -->
+  <section id="features" class="bfy-py-5 bfy-bg-light">
+    <div class="bfy-container">
+      <div class="bfy-text-center bfy-mb-5">
+        <h2 class="bfy-fs-2 bfy-fw-bold bfy-text-body-emphasis">Neden BlockifyCSS?</h2>
+        <p class="bfy-fs-5 bfy-text-body-secondary">Performans ve tasarım tutkunları için özel olarak tasarlandı.</p>
+      </div>
+
+      <div class="bfy-grid bfy-grid-cols-1 tab:bfy-grid-cols-3" style="gap: 1.5rem;">
+        <div class="bfy-card bfy-card-hover-lift bfy-p-4">
+          <div class="bfy-fs-1 bfy-mb-3">⚡</div>
+          <h3 class="bfy-card-title bfy-fs-3">İstemci Taraflı JIT</h3>
+          <p class="bfy-card-text">
+            Derleme beklemeden HTML içerisinden <code>mob:bfy-bg-[#253685]</code> gibi anlık özel değerler tanımlayın.
+          </p>
+        </div>
+
+        <div class="bfy-card bfy-card-hover-lift bfy-p-4">
+          <div class="bfy-fs-1 bfy-mb-3">🌙</div>
+          <h3 class="bfy-card-title bfy-fs-3">Zero-Flicker Dark Mode</h3>
+          <p class="bfy-card-text">
+            Sayfa yüklenirken beyaz parlamayı engelleyen IIFE önbellekleme mimarisi ve otomatize edilmiş temalar.
+          </p>
+        </div>
+
+        <div class="bfy-card bfy-card-hover-lift bfy-p-4">
+          <div class="bfy-fs-1 bfy-mb-3">💎</div>
+          <h3 class="bfy-card-title bfy-fs-3">Ultra-Premium UI</h3>
+          <p class="bfy-card-text">
+            Modallar, Toast bildirimleri, Akordeon paneller, Skeleton ekranlar ve Cam efektleri hazır halde gelir.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion Section -->
+  <section id="faq" class="bfy-py-5">
+    <div class="bfy-container" style="max-width: 800px;">
+      <div class="bfy-text-center bfy-mb-5">
+        <h2 class="bfy-fs-2 bfy-fw-bold bfy-text-body-emphasis">Sıkça Sorulan Sorular</h2>
+      </div>
+
+      <div class="bfy-accordion">
+        <div class="bfy-accordion-item">
+          <h3 class="bfy-accordion-header">
+            <button class="bfy-accordion-button">
+              BlockifyCSS diğer CSS framework'lerinden nasıl ayrışır?
+            </button>
+          </h3>
+          <div class="bfy-accordion-collapse show">
+            BlockifyCSS, utility-first esnekliği ile component-driven (bileşen tabanlı) hızı birleştirir. JS tabanlı JIT motoru sayesinde ek CSS oluşturmadan anlık stiller verebilirsiniz.
+          </div>
+        </div>
+
+        <div class="bfy-accordion-item">
+          <h3 class="bfy-accordion-header">
+            <button class="bfy-accordion-button collapsed">
+              Dark Mode sıfır parlama (Zero-Flicker) garantisi sunuyor mu?
+            </button>
+          </h3>
+          <div class="bfy-accordion-collapse">
+            Evet! HTML başlığı render edilmeden önce çalışan IIFE motoru sayesinde kullanıcının teması hafızadan çekilir ve sayfa yenilendiğinde asla beyaz flaş patlaması yaşanmaz.
+          </div>
+        </div>
+
+        <div class="bfy-accordion-item">
+          <h3 class="bfy-accordion-header">
+            <button class="bfy-accordion-button collapsed">
+              WordPress ve Elementor ile uyumlu mu?
+            </button>
+          </h3>
+          <div class="bfy-accordion-collapse">
+            Kesinlikle. Breakpoint aralıkları ve container max-width oranları WordPress Core ve Elementor standartlarıyla %100 örtüşecek şekilde optimize edilmiştir.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bfy-border-top bfy-border-light-emphasis bfy-py-4 bfy-text-center bfy-text-body-secondary bfy-fs-sm">
+    <div class="bfy-container">
+      &copy; 2026 BlockifyCSS (BFY Framework) - Tüm Hakları Saklıdır. MIT Lisansı.
+    </div>
+  </footer>
+
+</body>
+
+</html>

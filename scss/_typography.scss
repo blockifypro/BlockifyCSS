@@ -2,13 +2,14 @@
 @use "mixins" as *;
 
 $font-sizes: (
-  1: clamp(2rem, 5vw, 3.5rem),
-  2: clamp(1.75rem, 4vw, 2.5rem),
-  3: clamp(1.5rem, 3vw, 2rem),
-  4: clamp(1.25rem, 2.5vw, 1.75rem),
-  5: clamp(1.125rem, 2vw, 1.5rem),
-  6: clamp(1rem, 1.5vw, 1.125rem),
+  1: clamp(2rem, 1.25rem + 2.5vw, 3.5rem),
+  2: clamp(1.75rem, 1.15rem + 2vw, 2.75rem),
+  3: clamp(1.5rem, 1.05rem + 1.5vw, 2.25rem),
+  4: clamp(1.25rem, 0.95rem + 1vw, 1.75rem),
+  5: clamp(1.125rem, 0.9rem + 0.75vw, 1.35rem),
+  6: clamp(1rem, 0.85rem + 0.5vw, 1.15rem),
   "lg": 1.125rem,
+  "base": 1rem,
   "sm": 0.875rem,
   "xs": 0.75rem
 ) !default;
@@ -52,6 +53,25 @@ $font-weights: (
   .#{$prefix}text-uppercase { text-transform: uppercase !important; }
   .#{$prefix}text-lowercase { text-transform: lowercase !important; }
   .#{$prefix}text-capitalize { text-transform: capitalize !important; }
+
+  // Text Truncate
+  .#{$prefix}truncate {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  // Line Heights
+  .#{$prefix}lh-1 { line-height: 1 !important; }
+  .#{$prefix}lh-sm { line-height: 1.25 !important; }
+  .#{$prefix}lh-base { line-height: 1.5 !important; }
+  .#{$prefix}lh-lg { line-height: 1.75 !important; }
+
+  // Letter Spacing
+  .#{$prefix}tracking-tight { letter-spacing: -0.025em !important; }
+  .#{$prefix}tracking-normal { letter-spacing: 0em !important; }
+  .#{$prefix}tracking-wide { letter-spacing: 0.025em !important; }
+  .#{$prefix}tracking-wider { letter-spacing: 0.05em !important; }
 }
 
 // Generate base utilities

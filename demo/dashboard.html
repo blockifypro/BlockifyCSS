@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlockifyCSS - Admin Dashboard Starter Template</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/blockify.css">
+  <style>
+    :root {
+      --sidebar-w: 260px;
+    }
+
+    body {
+      background-color: var(--bfy-body);
+      color: var(--bfy-body-emphasis);
+      min-height: 100vh;
+    }
+
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: 100vh;
+    }
+
+    @media (min-width: 1024px) {
+      .dashboard-layout {
+        grid-template-columns: var(--sidebar-w) 1fr;
+      }
+    }
+
+    .dash-sidebar {
+      background: var(--bfy-body);
+      border-right: 1px solid var(--bfy-light-emphasis);
+      height: 100vh;
+      position: sticky;
+      top: 0;
+    }
+  </style>
+  <script src="../js/blockify.js"></script>
+</head>
+
+<body>
+
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="dash-sidebar bfy-d-none desk:bfy-d-block bfy-p-4">
+      <a href="index.html" class="bfy-fs-3 bfy-fw-black bfy-text-primary bfy-d-block bfy-mb-5" style="text-decoration: none;">
+        ⚡ BFY <span class="bfy-text-body-emphasis bfy-fw-light">Admin</span>
+      </a>
+
+      <div class="bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase bfy-mb-3">Ana Menü</div>
+      <div class="bfy-d-flex bfy-flex-col bfy-gap-1 bfy-mb-4">
+        <a href="#" class="bfy-btn bfy-btn-primary bfy-justify-content-start">📊 Gösterge Paneli</a>
+        <a href="#" class="bfy-btn bfy-btn-ghost bfy-justify-content-start">👥 Kullanıcılar</a>
+        <a href="#" class="bfy-btn bfy-btn-ghost bfy-justify-content-start">🛍️ Siparişler</a>
+        <a href="#" class="bfy-btn bfy-btn-ghost bfy-justify-content-start">📈 Analitik</a>
+      </div>
+
+      <div class="bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase bfy-mb-3">Sistem</div>
+      <div class="bfy-d-flex bfy-flex-col bfy-gap-1">
+        <a href="index.html" class="bfy-btn bfy-btn-ghost bfy-justify-content-start">📚 Dokümantasyon</a>
+        <a href="#" class="bfy-btn bfy-btn-ghost bfy-justify-content-start">⚙️ Ayarlar</a>
+      </div>
+    </aside>
+
+    <!-- Main Section -->
+    <div class="bfy-d-flex bfy-flex-col">
+      <!-- Topbar -->
+      <header class="bfy-navbar bfy-border-bottom bfy-border-light-emphasis bfy-px-4 bfy-py-3">
+        <div class="bfy-d-flex bfy-align-items-center" style="gap: 1rem;">
+          <h2 class="bfy-fs-3 bfy-fw-bold bfy-mb-0">Gösterge Paneli</h2>
+          <span class="bfy-badge bfy-badge-pill bfy-badge-success">Canlı Veri</span>
+        </div>
+
+        <div class="bfy-d-flex bfy-align-items-center" style="gap: 1rem;">
+          <button data-bfy-theme-toggle class="bfy-btn bfy-btn-ghost bfy-btn-circle" data-bfy-tooltip="Temayı Değiştir">
+            🌙
+          </button>
+
+          <!-- User Dropdown -->
+          <div class="bfy-dropdown">
+            <button class="bfy-btn bfy-btn-ghost bfy-d-flex bfy-align-items-center" data-bfy-dropdown-toggle style="gap: 0.5rem;">
+              <span class="bfy-badge bfy-badge-primary bfy-badge-pill bfy-p-2">AH</span>
+              <span class="bfy-fw-bold bfy-fs-sm">Ahmet Yılmaz ▾</span>
+            </button>
+            <ul class="bfy-dropdown-menu bfy-dropdown-menu-end">
+              <li><h6 class="bfy-dropdown-header">Hesabım</h6></li>
+              <li><a class="bfy-dropdown-item" href="#">👤 Profil Ayarları</a></li>
+              <li><a class="bfy-dropdown-item" href="#">🔔 Bildirimler</a></li>
+              <li><div class="bfy-dropdown-divider"></div></li>
+              <li><a class="bfy-dropdown-item bfy-text-danger" href="#">🚪 Çıkış Yap</a></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Content -->
+      <main class="bfy-p-4 tab:bfy-p-5">
+
+        <!-- Stats Grid -->
+        <div class="bfy-grid bfy-grid-cols-1 mob:bfy-grid-cols-1 tab:bfy-grid-cols-2 desk:bfy-grid-cols-4 bfy-mb-5" style="gap: 1.25rem;">
+          
+          <div class="bfy-card bfy-p-4">
+            <div class="bfy-d-flex bfy-justify-content-space-between bfy-align-items-center bfy-mb-2">
+              <span class="bfy-fs-sm bfy-text-body-secondary bfy-fw-bold">Toplam Gelir</span>
+              <span class="bfy-badge bfy-badge-success">+14%</span>
+            </div>
+            <div class="bfy-fs-1 bfy-fw-black bfy-text-primary">₺142,500</div>
+            <div class="bfy-progress bfy-progress-sm bfy-mt-3">
+              <div class="bfy-progress-bar" style="width: 75%;"></div>
+            </div>
+          </div>
+
+          <div class="bfy-card bfy-p-4">
+            <div class="bfy-d-flex bfy-justify-content-space-between bfy-align-items-center bfy-mb-2">
+              <span class="bfy-fs-sm bfy-text-body-secondary bfy-fw-bold">Yeni Müşteri</span>
+              <span class="bfy-badge bfy-badge-primary">+28</span>
+            </div>
+            <div class="bfy-fs-1 bfy-fw-black bfy-text-body-emphasis">1,482</div>
+            <div class="bfy-progress bfy-progress-sm bfy-mt-3">
+              <div class="bfy-progress-bar bfy-bg-success" style="width: 60%;"></div>
+            </div>
+          </div>
+
+          <div class="bfy-card bfy-p-4">
+            <div class="bfy-d-flex bfy-justify-content-space-between bfy-align-items-center bfy-mb-2">
+              <span class="bfy-fs-sm bfy-text-body-secondary bfy-fw-bold">Tamamlanan Sipariş</span>
+              <span class="bfy-badge bfy-badge-info">Tamamlandı</span>
+            </div>
+            <div class="bfy-fs-1 bfy-fw-black bfy-text-info">849</div>
+            <div class="bfy-progress bfy-progress-sm bfy-mt-3">
+              <div class="bfy-progress-bar bfy-bg-info" style="width: 85%;"></div>
+            </div>
+          </div>
+
+          <div class="bfy-card bfy-p-4">
+            <div class="bfy-d-flex bfy-justify-content-space-between bfy-align-items-center bfy-mb-2">
+              <span class="bfy-fs-sm bfy-text-body-secondary bfy-fw-bold">Sistem Durumu</span>
+              <span class="bfy-badge bfy-badge-dot bfy-badge-success"></span>
+            </div>
+            <div class="bfy-fs-1 bfy-fw-black bfy-text-success">%99.9</div>
+            <div class="bfy-progress bfy-progress-sm bfy-mt-3">
+              <div class="bfy-progress-bar bfy-bg-success" style="width: 99%;"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Recent Orders Table & Toast Trigger Card -->
+        <div class="bfy-grid bfy-grid-cols-1 desk:bfy-grid-cols-3" style="gap: 1.5rem;">
+          
+          <div class="bfy-card desk:bfy-grid-col-span-2 bfy-p-4">
+            <div class="bfy-d-flex bfy-justify-content-space-between bfy-align-items-center bfy-mb-4">
+              <h3 class="bfy-fs-3 bfy-fw-bold bfy-mb-0">Son Siparişler</h3>
+              <button class="bfy-btn bfy-btn-sm bfy-btn-outline-primary" onclick="BFYToast.show({ title: 'Yenilendi', message: 'Tablo verileri güncellendi.', type: 'info' })">
+                🔄 Yenile
+              </button>
+            </div>
+
+            <div class="bfy-table-responsive">
+              <table class="bfy-table bfy-table-hover">
+                <thead>
+                  <tr>
+                    <th>Müşteri</th>
+                    <th>Tutar</th>
+                    <th>Tarih</th>
+                    <th>Durum</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="bfy-fw-bold">Ahmet Yılmaz</td>
+                    <td>₺1,250.00</td>
+                    <td>27 Temmuz 2026</td>
+                    <td><span class="bfy-badge bfy-badge-pill bfy-badge-success">Ödendi</span></td>
+                  </tr>
+                  <tr>
+                    <td class="bfy-fw-bold">Zeynep Kaya</td>
+                    <td>₺3,400.00</td>
+                    <td>27 Temmuz 2026</td>
+                    <td><span class="bfy-badge bfy-badge-pill bfy-badge-warning">Kargoda</span></td>
+                  </tr>
+                  <tr>
+                    <td class="bfy-fw-bold">Mehmet Öztürk</td>
+                    <td>₺850.00</td>
+                    <td>26 Temmuz 2026</td>
+                    <td><span class="bfy-badge bfy-badge-pill bfy-badge-success">Ödendi</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Quick Toast & Modal Trigger Panel -->
+          <div class="bfy-card bfy-p-4 bfy-d-flex bfy-flex-col bfy-justify-content-space-between">
+            <div>
+              <h3 class="bfy-fs-3 bfy-fw-bold bfy-mb-3">Hızlı İşlemler</h3>
+              <p class="bfy-text-body-secondary bfy-fs-sm bfy-mb-4">
+                Sistem bildirimleri ve pop-up onay mekanizmalarını test edin.
+              </p>
+
+              <div class="bfy-d-flex bfy-flex-col bfy-gap-2">
+                <button class="bfy-btn bfy-btn-success bfy-btn-block" onclick="BFYToast.show({ title: 'Başarılı!', message: 'Yeni rapor oluşturuldu.', type: 'success' })">
+                  ✅ Success Toast Tetikle
+                </button>
+                <button class="bfy-btn bfy-btn-danger bfy-btn-block" onclick="BFYToast.show({ title: 'Hata Oluştu', message: 'Sunucuya bağlanılamadı.', type: 'danger' })">
+                  🚨 Danger Toast Tetikle
+                </button>
+                <button class="bfy-btn bfy-btn-primary bfy-btn-block" data-bfy-modal-target="#dashModal">
+                  ✨ Modal Onay Penceresi Aç
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Dashboard Modal -->
+  <div class="bfy-modal" id="dashModal">
+    <div class="bfy-modal-dialog">
+      <div class="bfy-modal-content">
+        <div class="bfy-modal-header">
+          <h3 class="bfy-modal-title">Sistem Onayı</h3>
+          <button type="button" class="bfy-btn-close" data-bfy-modal-close></button>
+        </div>
+        <div class="bfy-modal-body">
+          Raporu dışa aktarmak istediğinize emin misiniz? Bu işlem birkaç saniye sürebilir.
+        </div>
+        <div class="bfy-modal-footer">
+          <button type="button" class="bfy-btn bfy-btn-light" data-bfy-modal-close>İptal</button>
+          <button type="button" class="bfy-btn bfy-btn-primary" onclick="BFYToast.show({ title: 'Dışa Aktarıldı', message: 'PDF Raporu indirildi.', type: 'success' })" data-bfy-modal-close>Dışa Aktar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

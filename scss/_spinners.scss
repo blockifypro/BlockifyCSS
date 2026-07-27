@@ -1,0 +1,56 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+/* ==========================================================================
+   BFY Framework - Spinners & Loaders Component System
+   ========================================================================== */
+
+@keyframes bfy-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bfy-spinner-grow {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.bfy-spinner-border {
+  display: inline-block;
+  width: 1.75rem;
+  height: 1.75rem;
+  vertical-align: -0.125em;
+  border: 0.22em solid currentColor;
+  border-right-color: transparent !important;
+  border-radius: 50%;
+  animation: bfy-spin 0.75s linear infinite;
+}
+
+.bfy-spinner-grow {
+  display: inline-block;
+  width: 1.75rem;
+  height: 1.75rem;
+  vertical-align: -0.125em;
+  background-color: currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  animation: bfy-spinner-grow 0.75s linear infinite;
+}
+
+.bfy-spinner-sm {
+  width: 1rem;
+  height: 1rem;
+  border-width: 0.15em;
+}
+
+.bfy-spinner-lg {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-width: 0.28em;
+}

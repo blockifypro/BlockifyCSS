@@ -1,0 +1,94 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+/* ==========================================================================
+   BFY Framework - Tabs Component System
+   ========================================================================== */
+
+.bfy-nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  padding-left: 0;
+  margin-bottom: 1.5rem;
+  list-style: none;
+  border-bottom: 1px solid var(--bfy-light-emphasis);
+  gap: 0.25rem;
+
+  .bfy-nav-link {
+    display: block;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--bfy-body-secondary);
+    text-decoration: none;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-top-left-radius: var(--bfy-border-radius-md);
+    border-top-right-radius: var(--bfy-border-radius-md);
+    cursor: pointer;
+    margin-bottom: -1px;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+
+    &:hover {
+      color: var(--bfy-primary);
+      border-color: var(--bfy-light-emphasis) var(--bfy-light-emphasis) transparent;
+    }
+
+    &.active {
+      color: var(--bfy-primary);
+      background-color: var(--bfy-body);
+      border-color: var(--bfy-light-emphasis) var(--bfy-light-emphasis) var(--bfy-body);
+    }
+  }
+}
+
+// Pills variant for tabs
+.bfy-nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  padding-left: 0;
+  margin-bottom: 1.5rem;
+  list-style: none;
+  gap: 0.5rem;
+  border-bottom: 0;
+
+  .bfy-nav-link {
+    display: block;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--bfy-body-secondary);
+    text-decoration: none;
+    background-color: rgba(148, 163, 184, 0.1);
+    border-radius: var(--bfy-border-radius-pill);
+    border: 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: var(--bfy-primary);
+      background-color: rgba(79, 70, 229, 0.12);
+    }
+
+    &.active {
+      color: #ffffff;
+      background-color: var(--bfy-primary);
+    }
+  }
+}
+
+.bfy-tab-content {
+  position: relative;
+}
+
+.bfy-tab-pane {
+  display: none;
+  color: var(--bfy-body-secondary);
+  line-height: 1.6;
+
+  &.show,
+  &.active {
+    display: block;
+    animation: bfy-fadeIn 0.25s ease-out;
+  }
+}

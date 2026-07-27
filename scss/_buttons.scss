@@ -1,0 +1,299 @@
+@use "variables" as *;
+@use "colors" as *;
+@use "mixins" as *;
+
+/* ==========================================================================
+   BFY Framework - Button Component System
+   ========================================================================== */
+
+// Base Button
+.bfy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--bfy-body-font-family);
+  font-weight: 500;
+  line-height: 1.5;
+  padding: 0.5rem 1.25rem;
+  font-size: 1rem;
+  border-radius: var(--bfy-border-radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, transform 0.1s ease;
+
+  &:focus {
+    outline: 0;
+  }
+
+  &:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.35);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:disabled,
+  &.disabled {
+    opacity: 0.65;
+    pointer-events: none;
+    box-shadow: none !important;
+  }
+}
+
+// Button Sizes
+.bfy-btn-sm,
+.bfy-btn-small {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  border-radius: var(--bfy-border-radius-sm);
+}
+
+.bfy-btn-lg,
+.bfy-btn-large {
+  padding: 0.75rem 1.75rem;
+  font-size: 1.125rem;
+  border-radius: var(--bfy-border-radius-lg);
+}
+
+// Button Shapes
+.bfy-btn-rounded {
+  border-radius: var(--bfy-border-radius-lg) !important;
+}
+
+.bfy-btn-pill {
+  border-radius: 50rem !important;
+}
+
+.bfy-btn-circle {
+  border-radius: 50% !important;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &.bfy-btn-sm,
+  &.bfy-btn-small {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  &.bfy-btn-lg,
+  &.bfy-btn-large {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+}
+
+.bfy-btn-square {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &.bfy-btn-sm,
+  &.bfy-btn-small {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  &.bfy-btn-lg,
+  &.bfy-btn-large {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+}
+
+.bfy-btn-block,
+.bfy-btn-full {
+  display: flex;
+  width: 100%;
+}
+
+// Solid Color Variants
+.bfy-btn-primary {
+  background-color: var(--bfy-primary);
+  border-color: var(--bfy-primary);
+  color: #ffffff;
+
+  &:hover {
+    background-color: var(--bfy-primary-emphasis);
+    border-color: var(--bfy-primary-emphasis);
+    color: #ffffff;
+  }
+}
+
+.bfy-btn-secondary {
+  background-color: var(--bfy-secondary);
+  border-color: var(--bfy-secondary);
+  color: #ffffff;
+
+  &:hover {
+    background-color: var(--bfy-secondary-emphasis);
+    border-color: var(--bfy-secondary-emphasis);
+    color: #ffffff;
+  }
+}
+
+.bfy-btn-success {
+  background-color: var(--bfy-success);
+  border-color: var(--bfy-success);
+  color: #ffffff;
+
+  &:hover {
+    background-color: var(--bfy-success-emphasis);
+    border-color: var(--bfy-success-emphasis);
+    color: #ffffff;
+  }
+}
+
+.bfy-btn-danger {
+  background-color: var(--bfy-danger);
+  border-color: var(--bfy-danger);
+  color: #ffffff;
+
+  &:hover {
+    background-color: var(--bfy-danger-emphasis);
+    border-color: var(--bfy-danger-emphasis);
+    color: #ffffff;
+  }
+}
+
+.bfy-btn-warning {
+  background-color: var(--bfy-warning);
+  border-color: var(--bfy-warning);
+  color: #0f172a;
+
+  &:hover {
+    background-color: var(--bfy-warning-emphasis);
+    border-color: var(--bfy-warning-emphasis);
+    color: #ffffff;
+  }
+}
+
+.bfy-btn-info {
+  background-color: var(--bfy-info);
+  border-color: var(--bfy-info);
+  color: #ffffff;
+
+  &:hover {
+    background-color: var(--bfy-info-emphasis);
+    border-color: var(--bfy-info-emphasis);
+    color: #ffffff;
+  }
+}
+
+.bfy-btn-light {
+  background-color: var(--bfy-light);
+  border-color: var(--bfy-light-emphasis);
+  color: var(--bfy-body-emphasis);
+
+  &:hover {
+    background-color: var(--bfy-light-emphasis);
+    border-color: var(--bfy-light-emphasis);
+    color: var(--bfy-body-emphasis);
+  }
+}
+
+.bfy-btn-dark {
+  background-color: var(--bfy-dark);
+  border-color: var(--bfy-dark);
+  color: var(--bfy-body);
+
+  &:hover {
+    background-color: var(--bfy-dark-emphasis);
+    border-color: var(--bfy-dark-emphasis);
+    color: #ffffff;
+  }
+}
+
+// Outline Variants
+.bfy-btn-outline-primary {
+  background-color: transparent;
+  border-color: var(--bfy-primary);
+  color: var(--bfy-primary);
+
+  &:hover {
+    background-color: var(--bfy-primary);
+    color: #ffffff;
+  }
+}
+
+.bfy-btn-outline-secondary {
+  background-color: transparent;
+  border-color: var(--bfy-secondary);
+  color: var(--bfy-secondary);
+
+  &:hover {
+    background-color: var(--bfy-secondary);
+    color: #ffffff;
+  }
+}
+
+.bfy-btn-outline-success {
+  background-color: transparent;
+  border-color: var(--bfy-success);
+  color: var(--bfy-success);
+
+  &:hover {
+    background-color: var(--bfy-success);
+    color: #ffffff;
+  }
+}
+
+.bfy-btn-outline-danger {
+  background-color: transparent;
+  border-color: var(--bfy-danger);
+  color: var(--bfy-danger);
+
+  &:hover {
+    background-color: var(--bfy-danger);
+    color: #ffffff;
+  }
+}
+
+.bfy-btn-ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--bfy-body-emphasis);
+
+  &:hover {
+    background-color: rgba(148, 163, 184, 0.15);
+    color: var(--bfy-primary);
+  }
+}
+
+.bfy-btn-link {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--bfy-primary);
+  padding: 0;
+
+  &:hover {
+    text-decoration: underline;
+    color: var(--bfy-primary-emphasis);
+  }
+}
+
+// Dynamic Hover Button Color Overrides (e.g. class="bfy-btn bfy-btn-light hover:bfy-btn-primary")
+@each $name, $hex in $colors {
+  .hover\:bfy-btn-#{$name} {
+    transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, color 0.2s ease-in-out !important;
+    &:hover {
+      background-color: var(--bfy-#{$name}) !important;
+      border-color: var(--bfy-#{$name}) !important;
+      color: #ffffff !important;
+    }
+  }
+}

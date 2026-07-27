@@ -1,0 +1,117 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+/* ==========================================================================
+   BFY Framework - Modals Component System
+   ========================================================================== */
+
+.bfy-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1055;
+  display: none;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  outline: 0;
+
+  &.show {
+    display: block;
+
+    .bfy-modal-dialog {
+      transform: none;
+    }
+  }
+}
+
+.bfy-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1050;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: bfy-fadeIn 0.2s ease-out;
+}
+
+.bfy-modal-dialog {
+  position: relative;
+  width: auto;
+  margin: 1.75rem auto;
+  max-width: 500px;
+  pointer-events: none;
+  transform: scale(0.95);
+  transition: transform 0.2s ease-out;
+
+  @include breakpoint(mob) {
+    margin: 1rem;
+  }
+
+  &.bfy-modal-lg {
+    max-width: 800px;
+  }
+
+  &.bfy-modal-sm {
+    max-width: 380px;
+  }
+}
+
+.bfy-modal-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  pointer-events: auto;
+  background-color: var(--bfy-body);
+  background-clip: padding-box;
+  border: 1px solid var(--bfy-light-emphasis);
+  border-radius: var(--bfy-border-radius-lg);
+  box-shadow: var(--bfy-shadow-xl);
+  outline: 0;
+}
+
+.bfy-modal-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--bfy-light-emphasis);
+  border-top-left-radius: calc(var(--bfy-border-radius-lg) - 1px);
+  border-top-right-radius: calc(var(--bfy-border-radius-lg) - 1px);
+}
+
+.bfy-modal-title {
+  margin-bottom: 0;
+  line-height: 1.5;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--bfy-body-emphasis);
+}
+
+.bfy-modal-body {
+  position: relative;
+  flex: 1 1 auto;
+  padding: 1.5rem;
+  color: var(--bfy-body-secondary);
+  line-height: 1.6;
+}
+
+.bfy-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  background-color: rgba(148, 163, 184, 0.05);
+  border-top: 1px solid var(--bfy-light-emphasis);
+  border-bottom-left-radius: calc(var(--bfy-border-radius-lg) - 1px);
+  border-bottom-right-radius: calc(var(--bfy-border-radius-lg) - 1px);
+}

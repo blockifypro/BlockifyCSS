@@ -1,4 +1,6 @@
+@use "sass:map";
 @use "variables" as *;
+@use "mixins" as *;
 
 $colors: (
   "body": #ffffff,
@@ -31,12 +33,81 @@ $dark-colors: (
   "body-emphasis": #f8fafc,
   "body-secondary": #94a3b8,
   "body-tertiary": #64748b,
+  "success": #34d399,
+  "success-emphasis": #6ee7b7,
+  "danger": #f87171,
+  "danger-emphasis": #fca5a5,
+  "warning": #fbbf24,
+  "warning-emphasis": #fde047,
+  "info": #60a5fa,
+  "info-emphasis": #93c5fd,
+  "primary": #6366f1,
+  "primary-emphasis": #818cf8,
+  "secondary": #94a3b8,
+  "secondary-emphasis": #cbd5e1,
   "light": #1e293b,
   "light-emphasis": #334155,
   "dark": #f8fafc,
   "dark-emphasis": #ffffff,
   "white": #0f172a,
-  "black": #ffffff
+  "black": #ffffff,
+  "transparent": transparent
+) !default;
+
+// Theme Presets
+$cyberpunk-colors: (
+  "body": #090d16,
+  "body-emphasis": #06b6d4,
+  "body-secondary": #ec4899,
+  "body-tertiary": #a855f7,
+  "primary": #06b6d4,
+  "primary-emphasis": #22d3ee,
+  "secondary": #ec4899,
+  "secondary-emphasis": #f472b6,
+  "light": #131b2e,
+  "light-emphasis": #1e293b,
+  "dark": #090d16,
+  "dark-emphasis": #020617
+) !default;
+
+$emerald-colors: (
+  "body": #022c22,
+  "body-emphasis": #ecfdf5,
+  "body-secondary": #6ee7b7,
+  "body-tertiary": #34d399,
+  "primary": #10b981,
+  "primary-emphasis": #34d399,
+  "secondary": #059669,
+  "secondary-emphasis": #10b981,
+  "light": #064e3b,
+  "light-emphasis": #047857,
+  "dark": #022c22,
+  "dark-emphasis": #064e3b
+) !default;
+
+$sunset-colors: (
+  "body": #1e1b4b,
+  "body-emphasis": #fff1f2,
+  "body-secondary": #fca5a5,
+  "body-tertiary": #fcd34d,
+  "primary": #e11d48,
+  "primary-emphasis": #f43f5e,
+  "secondary": #f59e0b,
+  "secondary-emphasis": #fbbf24,
+  "light": #312e81,
+  "light-emphasis": #4338ca,
+  "dark": #1e1b4b,
+  "dark-emphasis": #312e81
+) !default;
+
+// Glassmorphism Blur Levels & Alpha Profiles
+$glass-blurs: (
+  "xs": (blur: 4px, bg-light: rgba(255, 255, 255, 0.25), bg-dark: rgba(15, 23, 42, 0.45)),
+  "sm": (blur: 8px, bg-light: rgba(255, 255, 255, 0.2), bg-dark: rgba(15, 23, 42, 0.55)),
+  "base": (blur: 12px, bg-light: rgba(255, 255, 255, 0.15), bg-dark: rgba(15, 23, 42, 0.65)),
+  "md": (blur: 16px, bg-light: rgba(255, 255, 255, 0.12), bg-dark: rgba(15, 23, 42, 0.75)),
+  "lg": (blur: 24px, bg-light: rgba(255, 255, 255, 0.1), bg-dark: rgba(15, 23, 42, 0.82)),
+  "xl": (blur: 32px, bg-light: rgba(255, 255, 255, 0.08), bg-dark: rgba(15, 23, 42, 0.88))
 ) !default;
 
 @mixin generate-color-utilities($prefix: "") {
@@ -44,6 +115,91 @@ $dark-colors: (
     .#{$prefix}bg-#{$name} { background-color: var(--bfy-#{$name}) !important; }
     .#{$prefix}text-#{$name} { color: var(--bfy-#{$name}) !important; }
     .#{$prefix}border-#{$name} { border-color: var(--bfy-#{$name}) !important; }
+
+    .hover\:#{$prefix}bg-#{$name} {
+      transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+      &:hover {
+        background-color: var(--bfy-#{$name}) !important;
+      }
+    }
+
+    .hover\:#{$prefix}text-#{$name} {
+      transition: color 0.2s ease-in-out;
+      &:hover {
+        color: var(--bfy-#{$name}) !important;
+      }
+    }
+
+    .hover\:#{$prefix}border-#{$name} {
+      transition: border-color 0.2s ease-in-out;
+      &:hover {
+        border-color: var(--bfy-#{$name}) !important;
+      }
+    }
+  }
+}
+
+@mixin generate-glass-utilities($prefix: "") {
+  // Base .bfy-bg-glass
+  .#{$prefix}bg-glass {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+
+    [data-theme="dark"] & {
+      background-color: rgba(15, 23, 42, 0.65) !important;
+      border-color: rgba(255, 255, 255, 0.1) !important;
+    }
+  }
+
+  // Depth Control Variants: bfy-bg-glass-xs, bfy-bg-glass-sm, bfy-bg-glass-md, bfy-bg-glass-lg, bfy-bg-glass-xl
+  @each $key, $config in $glass-blurs {
+    $blur-val: map.get($config, blur);
+    $bg-light-val: map.get($config, bg-light);
+    $bg-dark-val: map.get($config, bg-dark);
+    $class-name: "bg-glass-#{$key}";
+    @if $key == "base" {
+      $class-name: "bg-glass-base";
+    }
+
+    .#{$prefix}#{$class-name} {
+      background-color: #{$bg-light-val} !important;
+      backdrop-filter: blur(#{$blur-val}) !important;
+      -webkit-backdrop-filter: blur(#{$blur-val}) !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+
+      [data-theme="dark"] & {
+        background-color: #{$bg-dark-val} !important;
+        border-color: rgba(255, 255, 255, 0.1) !important;
+      }
+    }
+  }
+
+  // Tinted Glassmorphism
+  .#{$prefix}bg-glass-primary {
+    background-color: rgba(79, 70, 229, 0.15) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(79, 70, 229, 0.3) !important;
+  }
+  .#{$prefix}bg-glass-success {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(16, 185, 129, 0.3) !important;
+  }
+  .#{$prefix}bg-glass-danger {
+    background-color: rgba(239, 68, 68, 0.15) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(239, 68, 68, 0.3) !important;
+  }
+  .#{$prefix}bg-glass-dark {
+    background-color: rgba(15, 23, 42, 0.75) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
   }
 }
 
@@ -60,6 +216,25 @@ $dark-colors: (
   }
 }
 
+// Preset Themes
+[data-theme="cyberpunk"] {
+  @each $name, $hex in $cyberpunk-colors {
+    --bfy-#{$name}: #{$hex};
+  }
+}
+
+[data-theme="emerald"] {
+  @each $name, $hex in $emerald-colors {
+    --bfy-#{$name}: #{$hex};
+  }
+}
+
+[data-theme="sunset"] {
+  @each $name, $hex in $sunset-colors {
+    --bfy-#{$name}: #{$hex};
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     @each $name, $hex in $dark-colors {
@@ -68,5 +243,15 @@ $dark-colors: (
   }
 }
 
-// Base colors
+// Base color and glass utilities
 @include generate-color-utilities("bfy-");
+@include generate-glass-utilities("bfy-");
+
+// Responsive color, glass & hover utilities (mob:bfy-bg-*, desk:hover:bfy-bg-*, etc.)
+@each $name, $width in $breakpoints {
+  @include breakpoint($name) {
+    @include generate-color-utilities("#{$name}\\:bfy-");
+    @include generate-glass-utilities("#{$name}\\:bfy-");
+  }
+}
+

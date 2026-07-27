@@ -9,6 +9,33 @@
   gap: var(--bfy-global-gap);
 }
 
+@mixin generate-flexbox-utilities($prefix: "") {
+  .#{$prefix}flex-row { flex-direction: row; }
+  .#{$prefix}flex-col { flex-direction: column; }
+  .#{$prefix}flex-row-reverse { flex-direction: row-reverse; }
+  .#{$prefix}flex-col-reverse { flex-direction: column-reverse; }
+
+  .#{$prefix}flex-wrap { flex-wrap: wrap; }
+  .#{$prefix}flex-nowrap { flex-wrap: nowrap; }
+  .#{$prefix}flex-wrap-reverse { flex-wrap: wrap-reverse; }
+
+  .#{$prefix}flex-grow-0 { flex-grow: 0 !important; }
+  .#{$prefix}flex-grow-1 { flex-grow: 1 !important; }
+  .#{$prefix}flex-shrink-0 { flex-shrink: 0 !important; }
+  .#{$prefix}flex-shrink-1 { flex-shrink: 1 !important; }
+  .#{$prefix}flex-1 { flex: 1 1 0% !important; }
+  .#{$prefix}flex-auto { flex: 1 1 auto !important; }
+  .#{$prefix}flex-none { flex: none !important; }
+}
+
+@mixin generate-gutter-utilities($prefix: "") {
+  @each $key, $value in (0: 0, 1: 0.25rem, 2: 0.5rem, 3: 1rem, 4: 1.5rem, 5: 3rem) {
+    .#{$prefix}g-#{$key} { gap: var(--bfy-spacer-#{$key}, #{$value}) !important; }
+    .#{$prefix}gx-#{$key} { column-gap: var(--bfy-spacer-#{$key}, #{$value}) !important; }
+    .#{$prefix}gy-#{$key} { row-gap: var(--bfy-spacer-#{$key}, #{$value}) !important; }
+  }
+}
+
 // Base Flexbox Columns (applies to 0px and up)
 @for $i from 1 through $grid-columns {
   .bfy-col-#{$i} {
@@ -18,7 +45,11 @@
   }
 }
 
-// Responsive Flexbox Columns
+// Generate base flexbox and gutter utilities
+@include generate-flexbox-utilities("bfy-");
+@include generate-gutter-utilities("bfy-");
+
+// Responsive Flexbox Columns, Utilities and Gutters
 @each $name, $width in $breakpoints {
   @include breakpoint($name) {
     @for $i from 1 through $grid-columns {
@@ -28,5 +59,7 @@
         box-sizing: border-box;
       }
     }
+    @include generate-flexbox-utilities("#{$name}\\:bfy-");
+    @include generate-gutter-utilities("#{$name}\\:bfy-");
   }
 }

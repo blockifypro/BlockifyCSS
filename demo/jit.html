@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlockifyCSS - JIT Engine & Dinamik Stil Rehberi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/blockify.css">
+  <style>
+    :root {
+      --docs-sidebar-width: 280px;
+    }
+
+    body {
+      background-color: var(--bfy-body);
+      color: var(--bfy-body-emphasis);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: calc(100vh - 65px);
+    }
+
+    @media (min-width: 1024px) {
+      .docs-layout {
+        grid-template-columns: var(--docs-sidebar-width) 1fr;
+      }
+    }
+
+    .docs-sidebar {
+      background: var(--bfy-body);
+      border-right: 1px solid var(--bfy-light-emphasis);
+      position: sticky;
+      top: 65px;
+      height: calc(100vh - 65px);
+      overflow-y: auto;
+    }
+
+    .docs-nav-item {
+      display: block;
+      padding: 0.65rem 1.25rem;
+      color: var(--bfy-body-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      border-left: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .docs-nav-item:hover,
+    .docs-nav-item.active {
+      color: var(--bfy-primary);
+      background-color: rgba(79, 70, 229, 0.1);
+      border-left-color: var(--bfy-primary);
+    }
+
+    .doc-card {
+      background: var(--bfy-light);
+      border: 1px solid var(--bfy-light-emphasis);
+      border-radius: var(--bfy-border-radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--bfy-shadow-sm);
+    }
+
+    code {
+      background: rgba(148, 163, 184, 0.15);
+      padding: 0.2rem 0.4rem;
+      border-radius: var(--bfy-border-radius-sm);
+      font-family: monospace;
+      color: var(--bfy-primary);
+    }
+
+    .jit-demo-box {
+      transition: all 0.3s ease;
+    }
+  </style>
+  <script src="../js/blockify.js"></script>
+</head>
+
+<body>
+
+  <!-- Header / Navbar -->
+  <header
+    class="bfy-bg-body bfy-border-bottom bfy-border-light-emphasis bfy-py-3 bfy-px-4 bfy-d-flex bfy-justify-content-space-between bfy-align-items-center bfy-position-sticky bfy-top-0"
+    style="z-index: 1000; height: 65px;">
+    <div class="bfy-d-flex bfy-align-items-center" style="gap: 1rem;">
+      <a href="index.html" class="bfy-fw-black bfy-fs-3 bfy-text-primary" style="text-decoration: none;">
+        ⚡ Blockify<span class="bfy-text-body-emphasis bfy-fw-light bfy-fs-5">CSS</span>
+      </a>
+      <span class="bfy-bg-primary bfy-text-white bfy-px-2 bfy-py-1 bfy-rounded-pill bfy-fs-xs bfy-fw-bold">JIT Engine</span>
+    </div>
+    <div class="bfy-d-flex bfy-align-items-center" style="gap: 1rem;">
+      <button data-bfy-theme-toggle
+        class="bfy-btn bfy-theme-toggle-btn bfy-bg-light bfy-text-body-emphasis bfy-border bfy-border-light-emphasis bfy-rounded bfy-fw-semibold bfy-fs-sm"
+        style="cursor: pointer;">
+        🌙
+      </button>
+      <a href="index.html" class="bfy-btn bfy-btn-sm bfy-btn-primary">Doküman Ana Sayfa &rarr;</a>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <!-- Sidebar Navigation -->
+    <!-- Sidebar Navigation -->
+    <!-- Sidebar Navigation -->
+    <aside class="docs-sidebar bfy-d-none desk:bfy-d-block bfy-py-4">
+      <div class="bfy-px-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">Başlangıç</div>
+      <a href="index.html" class="docs-nav-item ">Genel Bakış</a>
+      <a href="jit.html" class="docs-nav-item active">JIT Engine</a>
+
+      <div class="bfy-px-4 bfy-mt-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">Tüm Modüller (29 Ayrı Sayfa)</div>
+      <a href="accordion.html" class="docs-nav-item ">Accordion</a>
+      <a href="alerts.html" class="docs-nav-item ">Alerts</a>
+      <a href="alignment.html" class="docs-nav-item ">Alignment</a>
+      <a href="animations.html" class="docs-nav-item ">Animations</a>
+      <a href="badges.html" class="docs-nav-item ">Badges</a>
+      <a href="borders.html" class="docs-nav-item ">Borders</a>
+      <a href="buttons.html" class="docs-nav-item ">Buttons</a>
+      <a href="cards.html" class="docs-nav-item ">Cards</a>
+      <a href="colors.html" class="docs-nav-item ">Colors</a>
+      <a href="container.html" class="docs-nav-item ">Container</a>
+      <a href="display.html" class="docs-nav-item ">Display</a>
+      <a href="dropdowns.html" class="docs-nav-item ">Dropdowns</a>
+      <a href="flexbox.html" class="docs-nav-item ">Flexbox</a>
+      <a href="forms.html" class="docs-nav-item ">Forms</a>
+      <a href="grid.html" class="docs-nav-item ">Grid</a>
+      <a href="modals.html" class="docs-nav-item ">Modals</a>
+      <a href="navbar.html" class="docs-nav-item ">Navbar</a>
+      <a href="position.html" class="docs-nav-item ">Position</a>
+      <a href="preloader.html" class="docs-nav-item ">Preloader</a>
+      <a href="progress.html" class="docs-nav-item ">Progress</a>
+      <a href="sizing.html" class="docs-nav-item ">Sizing</a>
+      <a href="skeleton.html" class="docs-nav-item ">Skeleton</a>
+      <a href="spacing.html" class="docs-nav-item ">Spacing</a>
+      <a href="spinners.html" class="docs-nav-item ">Spinners</a>
+      <a href="tables.html" class="docs-nav-item ">Tables</a>
+      <a href="tabs.html" class="docs-nav-item ">Tabs</a>
+      <a href="toast.html" class="docs-nav-item ">Toast</a>
+      <a href="tooltip.html" class="docs-nav-item ">Tooltip</a>
+      <a href="typography.html" class="docs-nav-item ">Typography</a>
+
+      <div class="bfy-px-4 bfy-mt-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">Hazır Şablonlar</div>
+      <a href="landing.html" class="docs-nav-item ">Landing Page</a>
+      <a href="dashboard.html" class="docs-nav-item ">Admin Dashboard</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="bfy-p-4 tab:bfy-p-5" style="max-width: 1100px;">
+
+      <div class="doc-card bfy-mb-5">
+        <div class="bfy-d-flex bfy-align-items-center bfy-mb-2" style="gap: 0.5rem;">
+          <span class="bfy-badge bfy-badge-success">Client-Side JIT</span>
+          <span class="bfy-badge bfy-badge-primary">Zero CSS Build</span>
+        </div>
+        <h1 class="bfy-fs-1 bfy-fw-black bfy-text-body-emphasis bfy-mb-2">Client-Side JIT (Dinamik Stil Motoru)</h1>
+        <p class="bfy-fs-4 bfy-text-body-secondary bfy-fw-light">
+          CSS yazmaya veya derleme beklemeye gerek kalmadan HTML içinde <code>bfy-w-[320px]</code>, <code>bfy-bg-[#4f46e5]</code> veya <code>mob:bfy-p-[12px]</code> gibi anlık milimetrik değerler verin.
+        </p>
+      </div>
+
+      <!-- 1. Özel HEX ve Renk Kodları -->
+      <section class="bfy-mb-5">
+        <h2 class="bfy-fs-2 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">1. Özel Renkler (`bg-[#hex]`, `text-[#hex]`, `border-[#hex]`)</h2>
+        <div class="doc-card">
+          <p class="bfy-mb-4 bfy-text-body-secondary">Aşağıdaki kutular hiçbir CSS kuralı yazılmadan doğrudan JIT motoruyla renklendirilmiştir:</p>
+
+          <div class="bfy-grid bfy-grid-cols-1 tab:bfy-grid-cols-3 bfy-gap-3 bfy-mb-4">
+            
+            <div class="bfy-p-[20px] bfy-rounded-[12px] bfy-bg-[#4f46e5] bfy-text-[#ffffff]">
+              <h4 class="bfy-fs-4 bfy-fw-bold bfy-mb-1">HEX Arka Plan</h4>
+              <code class="bfy-bg-[rgba(255,255,255,0.2)] bfy-text-[#ffffff]">bfy-bg-[#4f46e5]</code>
+            </div>
+
+            <div class="bfy-p-[20px] bfy-rounded-[12px] bfy-bg-[#0f172a] bfy-text-[#38bdf8] bfy-border-[2px] bfy-border-[#0284c7]">
+              <h4 class="bfy-fs-4 bfy-fw-bold bfy-mb-1">Kenarlık & Yazı</h4>
+              <code class="bfy-bg-[rgba(56,189,248,0.15)] bfy-text-[#38bdf8]">bfy-text-[#38bdf8]</code>
+            </div>
+
+            <div class="bfy-p-[20px] bfy-rounded-[12px] bfy-bg-[#ec4899] bfy-text-[#ffffff]">
+              <h4 class="bfy-fs-4 bfy-fw-bold bfy-mb-1">Pembe Tonlar</h4>
+              <code class="bfy-bg-[rgba(255,255,255,0.2)] bfy-text-[#ffffff]">bfy-bg-[#ec4899]</code>
+            </div>
+
+          </div>
+
+          <pre class="bfy-bg-body bfy-p-3 bfy-rounded bfy-border bfy-border-light-emphasis bfy-fs-sm"><code>&lt;div class="bfy-bg-[#4f46e5] bfy-text-[#ffffff] bfy-p-[20px] bfy-rounded-[12px]"&gt;
+  Anlık Özel Renk ve Padding
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- 2. Milimetrik Boyutlar & Boşluklar -->
+      <section class="bfy-mb-5">
+        <h2 class="bfy-fs-2 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">2. Milimetrik Boyutlandırma (`w`, `h`, `p`, `m`, `rounded`, `fs`)</h2>
+        <div class="doc-card">
+          <p class="bfy-mb-4 bfy-text-body-secondary">Piksel (`px`), yüzde (`%`) veya `vh/vw` birimleriyle anlık boyutlandırma:</p>
+
+          <div class="bfy-d-flex bfy-flex-wrap bfy-align-items-center bfy-gap-3 bfy-mb-4">
+            
+            <div class="bfy-w-[280px] bfy-h-[100px] bfy-p-[15px] bfy-rounded-[16px] bfy-bg-primary bfy-text-white bfy-d-flex bfy-align-items-center bfy-justify-content-center bfy-fw-bold">
+              w-[280px] h-[100px] rounded-[16px]
+            </div>
+
+            <div class="bfy-w-[180px] bfy-h-[100px] bfy-p-[15px] bfy-rounded-[50px] bfy-bg-success bfy-text-white bfy-d-flex bfy-align-items-center bfy-justify-content-center bfy-fw-bold">
+              rounded-[50px]
+            </div>
+
+          </div>
+
+          <pre class="bfy-bg-body bfy-p-3 bfy-rounded bfy-border bfy-border-light-emphasis bfy-fs-sm"><code>&lt;div class="bfy-w-[280px] bfy-h-[100px] bfy-rounded-[16px]"&gt;&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- 3. Dinamik Glassmorphism Blur -->
+      <section class="bfy-mb-5">
+        <h2 class="bfy-fs-2 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">3. Dinamik Glassmorphism Bulanıklık (`glass-blur-[px]`)</h2>
+        <div class="doc-card bfy-p-5 bfy-position-relative bfy-overflow-hidden" style="background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);">
+          
+          <div class="bfy-grid bfy-grid-cols-1 tab:bfy-grid-cols-2 bfy-gap-4" style="position: relative; z-index: 2;">
+            
+            <div class="bfy-p-[20px] bfy-rounded-[16px] bfy-bg-glass bfy-glass-blur-[8px] bfy-text-white">
+              <h4 class="bfy-fs-4 bfy-fw-bold bfy-mb-1">JIT Blur: 8px</h4>
+              <code>bfy-glass-blur-[8px]</code>
+            </div>
+
+            <div class="bfy-p-[20px] bfy-rounded-[16px] bfy-bg-glass bfy-glass-blur-[24px] bfy-text-white">
+              <h4 class="bfy-fs-4 bfy-fw-bold bfy-mb-1">JIT Blur: 24px</h4>
+              <code>bfy-glass-blur-[24px]</code>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. Responsive Breakpoint JIT -->
+      <section class="bfy-mb-5">
+        <h2 class="bfy-fs-2 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">4. Responsive Ekran Ön Ekleri (`mob:`, `tab:`, `desk:`)</h2>
+        <div class="doc-card">
+          <p class="bfy-mb-3 bfy-text-body-secondary">Aşağıdaki kutu pencere genişliğine göre anlık renk ve boyut değiştirir (Tarayıcı pencerenizi daraltıp genişleterek test edebilirsiniz):</p>
+
+          <div class="jit-demo-box mob:bfy-bg-[#ef4444] tab:bfy-bg-[#f59e0b] desk:bfy-bg-[#10b981] mob:bfy-p-[15px] desk:bfy-p-[35px] bfy-rounded-[14px] bfy-text-white bfy-fw-bold bfy-text-center bfy-mb-3">
+            📱 Mobilde Kırmızı (15px) | 📑 Tablettte Sarı | 💻 Masaüstünde Yeşil (35px)
+          </div>
+
+          <pre class="bfy-bg-body bfy-p-3 bfy-rounded bfy-border bfy-border-light-emphasis bfy-fs-sm"><code>&lt;div class="mob:bfy-bg-[#ef4444] tab:bfy-bg-[#f59e0b] desk:bfy-bg-[#10b981] mob:bfy-p-[15px] desk:bfy-p-[35px]"&gt;
+  Responsive JIT Sınıfları
+&lt;/div&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- 5. JIT Property Map Reference Table -->
+      <section class="bfy-mb-5">
+        <h2 class="bfy-fs-2 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">5. JIT Özellik Haritası (Property Map)</h2>
+        <div class="doc-card">
+          <div class="bfy-table-responsive">
+            <table class="bfy-table bfy-table-hover">
+              <thead>
+                <tr>
+                  <th>JIT Kısa Adı</th>
+                  <th>Karşılık Gelen CSS Özelliği</th>
+                  <th>Örnek HTML Sınıfı</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>bg</code></td><td><code>background-color</code></td><td><code>bfy-bg-[#4f46e5]</code></td></tr>
+                <tr><td><code>text</code></td><td><code>color</code></td><td><code>bfy-text-[#ef4444]</code></td></tr>
+                <tr><td><code>border</code></td><td><code>border-color</code></td><td><code>bfy-border-[#10b981]</code></td></tr>
+                <tr><td><code>w</code> / <code>h</code></td><td><code>width</code> / <code>height</code></td><td><code>bfy-w-[320px] bfy-h-[150px]</code></td></tr>
+                <tr><td><code>max-w</code> / <code>max-h</code></td><td><code>max-width</code> / <code>max-height</code></td><td><code>bfy-max-w-[1200px]</code></td></tr>
+                <tr><td><code>p</code> / <code>m</code></td><td><code>padding</code> / <code>margin</code></td><td><code>bfy-p-[20px] bfy-mt-[40px]</code></td></tr>
+                <tr><td><code>fs</code></td><td><code>font-size</code></td><td><code>bfy-fs-[22px]</code></td></tr>
+                <tr><td><code>rounded</code></td><td><code>border-radius</code></td><td><code>bfy-rounded-[16px]</code></td></tr>
+                <tr><td><code>z</code></td><td><code>z-index</code></td><td><code>bfy-z-[9999]</code></td></tr>
+                <tr><td><code>opacity</code></td><td><code>opacity</code></td><td><code>bfy-opacity-[0.85]</code></td></tr>
+                <tr><td><code>glass-blur</code></td><td><code>backdrop-filter: blur()</code></td><td><code>bfy-glass-blur-[12px]</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+
+</html>
