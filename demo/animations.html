@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 
 <head>
@@ -27,16 +27,16 @@
 
   <header class="bfy-bg-body bfy-border-bottom bfy-border-light-emphasis bfy-py-3 bfy-px-4 bfy-d-flex bfy-justify-content-space-between bfy-align-items-center bfy-position-sticky bfy-top-0" style="z-index: 1000; height: 65px;">
     <div class="bfy-d-flex bfy-align-items-center" style="gap: 1rem;">
-      <a href="index.html" class="bfy-fw-black bfy-fs-3 bfy-text-primary" style="text-decoration: none;">⚡ Blockify<span class="bfy-text-body-emphasis bfy-fw-light bfy-fs-5">CSS</span></a>
+      <a href="index.html" class="bfy-fw-black bfy-fs-3 bfy-text-primary" style="text-decoration: none;">âš¡ Blockify<span class="bfy-text-body-emphasis bfy-fw-light bfy-fs-5">CSS</span></a>
       <span class="bfy-bg-primary bfy-text-white bfy-px-2 bfy-py-1 bfy-rounded-pill bfy-fs-xs bfy-fw-bold">Animations</span>
     </div>
     <div class="bfy-d-flex bfy-align-items-center" style="gap: 1rem;">
-      <select onchange="document.documentElement.setAttribute('data-theme', this.value)" class="bfy-form-select bfy-py-1 bfy-px-2 bfy-fs-xs" style="width: auto;">
-        <option value="light">☀️ Light Theme</option>
-        <option value="dark">🌙 Dark Theme</option>
-        <option value="cyberpunk">⚡ Cyberpunk Theme</option>
-        <option value="emerald">🌲 Emerald Theme</option>
-        <option value="sunset">🌅 Sunset Theme</option>
+      <select onchange="BFYTheme.setTheme(this.value)" class="bfy-form-select bfy-py-1 bfy-px-2 bfy-fs-xs" style="width: auto;">
+        <option value="light">â˜€ï¸ Light Theme</option>
+        <option value="dark">ğŸŒ™ Dark Theme</option>
+        <option value="cyberpunk">âš¡ Cyberpunk Theme</option>
+        <option value="emerald">ğŸŒ² Emerald Theme</option>
+        <option value="sunset">ğŸŒ… Sunset Theme</option>
       </select>
     </div>
   </header>
@@ -45,11 +45,11 @@
     <!-- Sidebar Navigation -->
     <!-- Sidebar Navigation -->
     <aside class="docs-sidebar bfy-d-none desk:bfy-d-block bfy-py-4">
-      <div class="bfy-px-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">Başlangıç</div>
-      <a href="index.html" class="docs-nav-item ">Genel Bakış</a>
+      <div class="bfy-px-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">BaÅŸlangÄ±Ã§</div>
+      <a href="index.html" class="docs-nav-item ">Genel BakÄ±ÅŸ</a>
       <a href="jit.html" class="docs-nav-item ">JIT Engine</a>
 
-      <div class="bfy-px-4 bfy-mt-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">Tüm Modüller (29 Ayrı Sayfa)</div>
+      <div class="bfy-px-4 bfy-mt-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">TÃ¼m ModÃ¼ller (29 AyrÄ± Sayfa)</div>
       <a href="accordion.html" class="docs-nav-item ">Accordion</a>
       <a href="alerts.html" class="docs-nav-item ">Alerts</a>
       <a href="alignment.html" class="docs-nav-item ">Alignment</a>
@@ -80,36 +80,36 @@
       <a href="tooltip.html" class="docs-nav-item ">Tooltip</a>
       <a href="typography.html" class="docs-nav-item ">Typography</a>
 
-      <div class="bfy-px-4 bfy-mt-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">Hazır Şablonlar</div>
+      <div class="bfy-px-4 bfy-mt-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">HazÄ±r Åablonlar</div>
       <a href="landing.html" class="docs-nav-item ">Landing Page</a>
       <a href="dashboard.html" class="docs-nav-item ">Admin Dashboard</a>
     </aside>
 
     <main class="bfy-p-4 tab:bfy-p-5" style="max-width: 1100px;">
       <div class="doc-card bfy-mb-5">
-        <h1 class="bfy-fs-1 bfy-fw-black bfy-text-body-emphasis bfy-mb-2">Animations (Scroll & Giriş Animasyonları)</h1>
+        <h1 class="bfy-fs-1 bfy-fw-black bfy-text-body-emphasis bfy-mb-2">Animations (Scroll & GiriÅŸ AnimasyonlarÄ±)</h1>
         <p class="bfy-fs-4 bfy-text-body-secondary bfy-fw-light">
-          Sayfa kaydırıldığında görünür hale gelen IntersectionObserver destekli yumuşak giriş animasyonları.
+          Sayfa kaydÄ±rÄ±ldÄ±ÄŸÄ±nda gÃ¶rÃ¼nÃ¼r hale gelen IntersectionObserver destekli yumuÅŸak giriÅŸ animasyonlarÄ±.
         </p>
       </div>
 
       <section class="bfy-mb-5">
-        <h2 class="bfy-fs-2 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">1. Scroll Animasyon Çeşitleri</h2>
+        <h2 class="bfy-fs-2 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">1. Scroll Animasyon Ã‡eÅŸitleri</h2>
         <div class="doc-card bfy-grid bfy-grid-cols-1 tab:bfy-grid-cols-3 bfy-gap-3">
           
           <div class="bfy-p-4 bfy-bg-primary bfy-text-white bfy-rounded-lg bfy-animate-on-scroll bfy-slideInUp">
             <h4 class="bfy-fs-4 bfy-fw-bold">SlideInUp</h4>
-            <p class="bfy-fs-xs bfy-mb-0">Aşağıdan yukarı kayarak gelir</p>
+            <p class="bfy-fs-xs bfy-mb-0">AÅŸaÄŸÄ±dan yukarÄ± kayarak gelir</p>
           </div>
 
           <div class="bfy-p-4 bfy-bg-success bfy-text-white bfy-rounded-lg bfy-animate-on-scroll bfy-fadeIn">
             <h4 class="bfy-fs-4 bfy-fw-bold">FadeIn</h4>
-            <p class="bfy-fs-xs bfy-mb-0">Yavaşça belirerek gelir</p>
+            <p class="bfy-fs-xs bfy-mb-0">YavaÅŸÃ§a belirerek gelir</p>
           </div>
 
           <div class="bfy-p-4 bfy-bg-info bfy-text-white bfy-rounded-lg bfy-animate-on-scroll bfy-zoomIn">
             <h4 class="bfy-fs-4 bfy-fw-bold">ZoomIn</h4>
-            <p class="bfy-fs-xs bfy-mb-0">Büyüyerek odaklanır</p>
+            <p class="bfy-fs-xs bfy-mb-0">BÃ¼yÃ¼yerek odaklanÄ±r</p>
           </div>
 
         </div>
@@ -119,3 +119,4 @@
 
 </body>
 </html>
+

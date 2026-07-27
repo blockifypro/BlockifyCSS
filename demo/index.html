@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BlockifyCSS - Dokümantasyon & Genel Bakış</title>
+  <title>BlockifyCSS - DokÃ¼mantasyon & Genel BakÄ±ÅŸ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
@@ -92,19 +92,19 @@
     style="z-index: 1000; height: 65px;">
     <div class="bfy-d-flex bfy-align-items-center" style="gap: 1rem;">
       <a href="index.html" class="bfy-fw-black bfy-fs-3 bfy-text-primary" style="text-decoration: none;">
-        ⚡ Blockify<span class="bfy-text-body-emphasis bfy-fw-light bfy-fs-5">CSS</span>
+        âš¡ Blockify<span class="bfy-text-body-emphasis bfy-fw-light bfy-fs-5">CSS</span>
       </a>
       <span class="bfy-bg-primary bfy-text-white bfy-px-2 bfy-py-1 bfy-rounded-pill bfy-fs-xs bfy-fw-bold">v1.2 Ultra-Premium</span>
     </div>
     <div class="bfy-d-flex bfy-align-items-center" style="gap: 1rem;">
-      <select onchange="document.documentElement.setAttribute('data-theme', this.value)" class="bfy-form-select bfy-py-1 bfy-px-2 bfy-fs-xs" style="width: auto;">
-        <option value="light">☀️ Light Theme</option>
-        <option value="dark">🌙 Dark Theme</option>
-        <option value="cyberpunk">⚡ Cyberpunk Theme</option>
-        <option value="emerald">🌲 Emerald Theme</option>
-        <option value="sunset">🌅 Sunset Theme</option>
+      <select onchange="BFYTheme.setTheme(this.value)" class="bfy-form-select bfy-py-1 bfy-px-2 bfy-fs-xs" style="width: auto;">
+        <option value="light">â˜€ï¸ Light Theme</option>
+        <option value="dark">ğŸŒ™ Dark Theme</option>
+        <option value="cyberpunk">âš¡ Cyberpunk Theme</option>
+        <option value="emerald">ğŸŒ² Emerald Theme</option>
+        <option value="sunset">ğŸŒ… Sunset Theme</option>
       </select>
-      <a href="landing.html" class="bfy-btn bfy-btn-sm bfy-btn-primary">Hazır Şablonlar &rarr;</a>
+      <a href="landing.html" class="bfy-btn bfy-btn-sm bfy-btn-primary">HazÄ±r Åablonlar &rarr;</a>
     </div>
   </header>
 
@@ -113,11 +113,11 @@
     <!-- Sidebar Navigation -->
     <!-- Sidebar Navigation -->
     <aside class="docs-sidebar bfy-d-none desk:bfy-d-block bfy-py-4">
-      <div class="bfy-px-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">Başlangıç</div>
-      <a href="index.html" class="docs-nav-item active">Genel Bakış</a>
+      <div class="bfy-px-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">BaÅŸlangÄ±Ã§</div>
+      <a href="index.html" class="docs-nav-item active">Genel BakÄ±ÅŸ</a>
       <a href="jit.html" class="docs-nav-item ">JIT Engine</a>
 
-      <div class="bfy-px-4 bfy-mt-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">Tüm Modüller (29 Ayrı Sayfa)</div>
+      <div class="bfy-px-4 bfy-mt-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">TÃ¼m ModÃ¼ller (29 AyrÄ± Sayfa)</div>
       <a href="accordion.html" class="docs-nav-item ">Accordion</a>
       <a href="alerts.html" class="docs-nav-item ">Alerts</a>
       <a href="alignment.html" class="docs-nav-item ">Alignment</a>
@@ -148,7 +148,7 @@
       <a href="tooltip.html" class="docs-nav-item ">Tooltip</a>
       <a href="typography.html" class="docs-nav-item ">Typography</a>
 
-      <div class="bfy-px-4 bfy-mt-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">Hazır Şablonlar</div>
+      <div class="bfy-px-4 bfy-mt-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">HazÄ±r Åablonlar</div>
       <a href="landing.html" class="docs-nav-item ">Landing Page</a>
       <a href="dashboard.html" class="docs-nav-item ">Admin Dashboard</a>
     </aside>
@@ -161,26 +161,26 @@
         <div class="bfy-d-flex bfy-align-items-center bfy-mb-3" style="gap: 0.5rem; flex-wrap: wrap;">
           <span class="bfy-badge bfy-badge-primary">Zero Flicker Dark Mode</span>
           <span class="bfy-badge bfy-badge-success">Client-Side JIT Engine</span>
-          <span class="bfy-badge bfy-badge-info">29 Ayrı UI Modülü</span>
-          <span class="bfy-badge bfy-badge-warning">5 Hazır Tema Preset</span>
+          <span class="bfy-badge bfy-badge-info">29 AyrÄ± UI ModÃ¼lÃ¼</span>
+          <span class="bfy-badge bfy-badge-warning">5 HazÄ±r Tema Preset</span>
         </div>
-        <h1 class="bfy-fs-1 bfy-fw-black bfy-text-body-emphasis bfy-mb-3">BlockifyCSS Dokümantasyon Portalı</h1>
+        <h1 class="bfy-fs-1 bfy-fw-black bfy-text-body-emphasis bfy-mb-3">BlockifyCSS DokÃ¼mantasyon PortalÄ±</h1>
         <p class="bfy-fs-4 bfy-text-body-secondary bfy-fw-light bfy-mb-4" style="max-width: 850px;">
-          BlockifyCSS; modern projeler için geliştirilmiş, Client-Side JIT motoruna, 5 farklı hazır temaya, dinamik <code>hover:bfy-*</code> renk yönetimine ve 29 adet aşırı detaylı UI modülüne sahip kütüphanedir.
+          BlockifyCSS; modern projeler iÃ§in geliÅŸtirilmiÅŸ, Client-Side JIT motoruna, 5 farklÄ± hazÄ±r temaya, dinamik <code>hover:bfy-*</code> renk yÃ¶netimine ve 29 adet aÅŸÄ±rÄ± detaylÄ± UI modÃ¼lÃ¼ne sahip kÃ¼tÃ¼phanedir.
         </p>
         <div class="bfy-d-flex bfy-flex-wrap" style="gap: 1rem;">
-          <button class="bfy-btn bfy-btn-primary bfy-btn-pill bfy-px-4 bfy-py-2 bfy-fw-bold" onclick="BFYToast.show({ title: 'Hoş Geldiniz!', message: 'BlockifyCSS v1.2 Canlı Dokümantasyon Portalı Aktif.', type: 'info' })">
-            🔔 Portal Bildirimini Test Et
+          <button class="bfy-btn bfy-btn-primary bfy-btn-pill bfy-px-4 bfy-py-2 bfy-fw-bold" onclick="BFYToast.show({ title: 'HoÅŸ Geldiniz!', message: 'BlockifyCSS v1.2 CanlÄ± DokÃ¼mantasyon PortalÄ± Aktif.', type: 'info' })">
+            ğŸ”” Portal Bildirimini Test Et
           </button>
         </div>
       </div>
 
       <!-- Quick Setup Guide -->
       <section class="bfy-mb-5">
-        <h2 class="bfy-fs-2 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">1. Hızlı Kurulum</h2>
+        <h2 class="bfy-fs-2 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">1. HÄ±zlÄ± Kurulum</h2>
         <div class="doc-card">
-          <p class="bfy-mb-3 bfy-text-body-secondary">Projenize derlenmiş CSS & JS dosyalarını ekleyin:</p>
-          <pre class="bfy-bg-body bfy-p-3 bfy-rounded bfy-border bfy-border-light-emphasis bfy-fs-sm bfy-mb-0" style="overflow-x: auto;"><code>&lt;!-- BlockifyCSS Üretim Varlıkları --&gt;
+          <p class="bfy-mb-3 bfy-text-body-secondary">Projenize derlenmiÅŸ CSS & JS dosyalarÄ±nÄ± ekleyin:</p>
+          <pre class="bfy-bg-body bfy-p-3 bfy-rounded bfy-border bfy-border-light-emphasis bfy-fs-sm bfy-mb-0" style="overflow-x: auto;"><code>&lt;!-- BlockifyCSS Ãœretim VarlÄ±klarÄ± --&gt;
 &lt;link rel="stylesheet" href="css/blockify.min.css"&gt;
 &lt;script src="js/blockify.js"&gt;&lt;/script&gt;</code></pre>
         </div>
@@ -188,152 +188,152 @@
 
       <!-- 29 Modules Interactive Index Grid -->
       <section class="bfy-mb-5">
-        <h2 class="bfy-fs-2 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">2. Tüm 29 Modül Rehber Sayfaları</h2>
+        <h2 class="bfy-fs-2 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">2. TÃ¼m 29 ModÃ¼l Rehber SayfalarÄ±</h2>
         
         <div class="bfy-grid bfy-grid-cols-1 tab:bfy-grid-cols-2 desk:bfy-grid-cols-3 bfy-gap-3">
           
           <a href="accordion.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-primary bfy-mb-1">🪗 Accordion</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Açılır/kapanır akordeon panelleri.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-primary bfy-mb-1">ğŸª— Accordion</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">AÃ§Ä±lÄ±r/kapanÄ±r akordeon panelleri.</p>
           </a>
 
           <a href="alerts.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-danger bfy-mb-1">🚨 Alerts</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Kapatılabilir uyarı banner'ları.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-danger bfy-mb-1">ğŸš¨ Alerts</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">KapatÄ±labilir uyarÄ± banner'larÄ±.</p>
           </a>
 
           <a href="alignment.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-info bfy-mb-1">📐 Alignment</h3>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-info bfy-mb-1">ğŸ“ Alignment</h3>
             <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Metin ve dikey/yatay hizalama.</p>
           </a>
 
           <a href="animations.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-success bfy-mb-1">✨ Animations</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Scroll & giriş animasyonları.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-success bfy-mb-1">âœ¨ Animations</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Scroll & giriÅŸ animasyonlarÄ±.</p>
           </a>
 
           <a href="badges.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-warning bfy-mb-1">🏷️ Badges</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Rozetler & canlı durum noktaları.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-warning bfy-mb-1">ğŸ·ï¸ Badges</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Rozetler & canlÄ± durum noktalarÄ±.</p>
           </a>
 
           <a href="borders.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-primary bfy-mb-1">🖼️ Borders</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Kenarlıklar & radius ölçekleri.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-primary bfy-mb-1">ğŸ–¼ï¸ Borders</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">KenarlÄ±klar & radius Ã¶lÃ§ekleri.</p>
           </a>
 
           <a href="buttons.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-primary bfy-mb-1">🔘 Buttons</h3>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-primary bfy-mb-1">ğŸ”˜ Buttons</h3>
             <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Butonlar & dinamik hover renkleri.</p>
           </a>
 
           <a href="cards.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-secondary bfy-mb-1">🃏 Cards</h3>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-secondary bfy-mb-1">ğŸƒ Cards</h3>
             <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Kartlar & cam efekti (Glassmorphism).</p>
           </a>
 
           <a href="colors.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-info bfy-mb-1">🎨 Colors & Presets</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">5 Farklı hazır tema önayarı.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-info bfy-mb-1">ğŸ¨ Colors & Presets</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">5 FarklÄ± hazÄ±r tema Ã¶nayarÄ±.</p>
           </a>
 
           <a href="container.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-success bfy-mb-1">📦 Container</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">WordPress & Elementor genişlikleri.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-success bfy-mb-1">ğŸ“¦ Container</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">WordPress & Elementor geniÅŸlikleri.</p>
           </a>
 
           <a href="display.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-warning bfy-mb-1">👁️ Display</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Responsive ekran modları.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-warning bfy-mb-1">ğŸ‘ï¸ Display</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Responsive ekran modlarÄ±.</p>
           </a>
 
           <a href="dropdowns.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-primary bfy-mb-1">🔽 Dropdowns</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Açılır menüler ve bölücüler.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-primary bfy-mb-1">ğŸ”½ Dropdowns</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">AÃ§Ä±lÄ±r menÃ¼ler ve bÃ¶lÃ¼cÃ¼ler.</p>
           </a>
 
           <a href="flexbox.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-info bfy-mb-1">🧩 Flexbox</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Flex yönleri ve boşluk sınıfları.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-info bfy-mb-1">ğŸ§© Flexbox</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Flex yÃ¶nleri ve boÅŸluk sÄ±nÄ±flarÄ±.</p>
           </a>
 
           <a href="forms.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-success bfy-mb-1">📝 Forms</h3>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-success bfy-mb-1">ğŸ“ Forms</h3>
             <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Form girdileri, switches & validasyon.</p>
           </a>
 
           <a href="grid.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-danger bfy-mb-1">📊 Grid System</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">12-Sütunlu responsive izgara.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-danger bfy-mb-1">ğŸ“Š Grid System</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">12-SÃ¼tunlu responsive izgara.</p>
           </a>
 
           <a href="modals.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-warning bfy-mb-1">🪟 Modals</h3>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-warning bfy-mb-1">ğŸªŸ Modals</h3>
             <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Pop-up pencereler & blur backdrop.</p>
           </a>
 
           <a href="navbar.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-primary bfy-mb-1">🧭 Navbar</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Mobil hamburger navigasyon barları.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-primary bfy-mb-1">ğŸ§­ Navbar</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Mobil hamburger navigasyon barlarÄ±.</p>
           </a>
 
           <a href="position.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-secondary bfy-mb-1">📌 Position</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Konumlandırma & z-index katmanları.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-secondary bfy-mb-1">ğŸ“Œ Position</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">KonumlandÄ±rma & z-index katmanlarÄ±.</p>
           </a>
 
           <a href="preloader.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-info bfy-mb-1">⏳ Preloader</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Süre kontrollü tam sayfa açılış ekranı.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-info bfy-mb-1">â³ Preloader</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">SÃ¼re kontrollÃ¼ tam sayfa aÃ§Ä±lÄ±ÅŸ ekranÄ±.</p>
           </a>
 
           <a href="progress.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-success bfy-mb-1">📈 Progress</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Çizgili & hareketli ilerleme çubukları.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-success bfy-mb-1">ğŸ“ˆ Progress</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Ã‡izgili & hareketli ilerleme Ã§ubuklarÄ±.</p>
           </a>
 
           <a href="sizing.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-warning bfy-mb-1">📏 Sizing</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Genişlik ve yükseklik sınıfları.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-warning bfy-mb-1">ğŸ“ Sizing</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">GeniÅŸlik ve yÃ¼kseklik sÄ±nÄ±flarÄ±.</p>
           </a>
 
           <a href="skeleton.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-secondary bfy-mb-1">💀 Skeleton</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Shimmer yüklenme taslak ekranları.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-secondary bfy-mb-1">ğŸ’€ Skeleton</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Shimmer yÃ¼klenme taslak ekranlarÄ±.</p>
           </a>
 
           <a href="spacing.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-primary bfy-mb-1">📐 Spacing</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Margin ve padding boşluk ölçeği.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-primary bfy-mb-1">ğŸ“ Spacing</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Margin ve padding boÅŸluk Ã¶lÃ§eÄŸi.</p>
           </a>
 
           <a href="spinners.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-info bfy-mb-1">🌀 Spinners</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Dönen ve büyüyen yükleme simgeleri.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-info bfy-mb-1">ğŸŒ€ Spinners</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">DÃ¶nen ve bÃ¼yÃ¼yen yÃ¼kleme simgeleri.</p>
           </a>
 
           <a href="tables.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-success bfy-mb-1">📋 Tables</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Çizgili & süzülmeli tablo yapıları.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-success bfy-mb-1">ğŸ“‹ Tables</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Ã‡izgili & sÃ¼zÃ¼lmeli tablo yapÄ±larÄ±.</p>
           </a>
 
           <a href="tabs.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-danger bfy-mb-1">🗂️ Tabs</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Sekmeli canlı içerik geçişleri.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-danger bfy-mb-1">ğŸ—‚ï¸ Tabs</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Sekmeli canlÄ± iÃ§erik geÃ§iÅŸleri.</p>
           </a>
 
           <a href="toast.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-warning bfy-mb-1">🔔 Toast Engine</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Anlık pop-up bildirim motoru.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-warning bfy-mb-1">ğŸ”” Toast Engine</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">AnlÄ±k pop-up bildirim motoru.</p>
           </a>
 
           <a href="tooltip.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-primary bfy-mb-1">💬 Tooltip</h3>
-            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Sıfır-JS hover ipucu baloncukları.</p>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-primary bfy-mb-1">ğŸ’¬ Tooltip</h3>
+            <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">SÄ±fÄ±r-JS hover ipucu baloncuklarÄ±.</p>
           </a>
 
           <a href="typography.html" class="doc-card" style="text-decoration: none;">
-            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-info bfy-mb-1">🔤 Typography</h3>
+            <h3 class="bfy-fs-4 bfy-fw-bold bfy-text-info bfy-mb-1">ğŸ”¤ Typography</h3>
             <p class="bfy-fs-xs bfy-text-body-secondary bfy-mb-0">Fluid `clamp()` tipografi mimarisi.</p>
           </a>
 

@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BlockifyCSS - Alerts & Toast Engine Dokümanı</title>
+  <title>BlockifyCSS - Alerts & Toast Engine DokÃ¼manÄ±</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap"
@@ -86,7 +86,7 @@
     style="z-index: 1000; height: 65px;">
     <div class="bfy-d-flex bfy-align-items-center" style="gap: 1rem;">
       <a href="index.html" class="bfy-fw-black bfy-fs-3 bfy-text-primary" style="text-decoration: none;">
-        ⚡ Blockify<span class="bfy-text-body-emphasis bfy-fw-light bfy-fs-5">CSS</span>
+        âš¡ Blockify<span class="bfy-text-body-emphasis bfy-fw-light bfy-fs-5">CSS</span>
       </a>
       <span class="bfy-bg-primary bfy-text-white bfy-px-2 bfy-py-1 bfy-rounded-pill bfy-fs-xs bfy-fw-bold">Alerts & Toast</span>
     </div>
@@ -94,9 +94,9 @@
       <button data-bfy-theme-toggle
         class="bfy-btn bfy-theme-toggle-btn bfy-bg-light bfy-text-body-emphasis bfy-border bfy-border-light-emphasis bfy-rounded bfy-fw-semibold bfy-fs-sm"
         style="cursor: pointer;">
-        🌙
+        ğŸŒ™
       </button>
-      <a href="index.html" class="bfy-btn bfy-btn-sm bfy-btn-primary">Doküman Ana Sayfa &rarr;</a>
+      <a href="index.html" class="bfy-btn bfy-btn-sm bfy-btn-primary">DokÃ¼man Ana Sayfa &rarr;</a>
     </div>
   </header>
 
@@ -105,11 +105,11 @@
     <!-- Sidebar Navigation -->
     <!-- Sidebar Navigation -->
     <aside class="docs-sidebar bfy-d-none desk:bfy-d-block bfy-py-4">
-      <div class="bfy-px-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">Başlangıç</div>
-      <a href="index.html" class="docs-nav-item ">Genel Bakış</a>
+      <div class="bfy-px-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">BaÅŸlangÄ±Ã§</div>
+      <a href="index.html" class="docs-nav-item ">Genel BakÄ±ÅŸ</a>
       <a href="jit.html" class="docs-nav-item ">JIT Engine</a>
 
-      <div class="bfy-px-4 bfy-mt-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">Tüm Modüller (29 Ayrı Sayfa)</div>
+      <div class="bfy-px-4 bfy-mt-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">TÃ¼m ModÃ¼ller (29 AyrÄ± Sayfa)</div>
       <a href="accordion.html" class="docs-nav-item ">Accordion</a>
       <a href="alerts.html" class="docs-nav-item active">Alerts</a>
       <a href="alignment.html" class="docs-nav-item ">Alignment</a>
@@ -140,7 +140,7 @@
       <a href="tooltip.html" class="docs-nav-item ">Tooltip</a>
       <a href="typography.html" class="docs-nav-item ">Typography</a>
 
-      <div class="bfy-px-4 bfy-mt-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">Hazır Şablonlar</div>
+      <div class="bfy-px-4 bfy-mt-4 bfy-mb-2 bfy-fs-xs bfy-fw-bold bfy-text-body-tertiary bfy-text-uppercase">HazÄ±r Åablonlar</div>
       <a href="landing.html" class="docs-nav-item ">Landing Page</a>
       <a href="dashboard.html" class="docs-nav-item ">Admin Dashboard</a>
     </aside>
@@ -151,34 +151,34 @@
       <div class="doc-card bfy-mb-5">
         <h1 class="bfy-fs-1 bfy-fw-black bfy-text-body-emphasis bfy-mb-2">Alerts & Toast Notification Engine</h1>
         <p class="bfy-fs-4 bfy-text-body-secondary bfy-fw-light">
-          Kapatılabilir bildirim kutuları (`.bfy-alert`) ve canlı JavaScript Toast bildirim motoru (`BFYToast.show()`).
+          KapatÄ±labilir bildirim kutularÄ± (`.bfy-alert`) ve canlÄ± JavaScript Toast bildirim motoru (`BFYToast.show()`).
         </p>
       </div>
 
       <!-- 1. BFYToast API -->
       <section class="bfy-mb-5">
-        <h2 class="bfy-fs-2 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">1. Canlı BFYToast.show() API'si</h2>
+        <h2 class="bfy-fs-2 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">1. CanlÄ± BFYToast.show() API'si</h2>
         <div class="doc-card">
-          <p class="bfy-mb-4 bfy-text-body-secondary">Aşağıdaki butonlara tıklayarak canlı Toast bildirimlerini tetikleyin:</p>
+          <p class="bfy-mb-4 bfy-text-body-secondary">AÅŸaÄŸÄ±daki butonlara tÄ±klayarak canlÄ± Toast bildirimlerini tetikleyin:</p>
           
           <div class="bfy-d-flex bfy-flex-wrap bfy-gap-3 bfy-mb-4">
-            <button class="bfy-btn bfy-btn-success" onclick="BFYToast.show({ title: 'Başarılı!', message: 'İşlem başarıyla kaydedildi.', type: 'success' })">
-              ✅ Success Toast
+            <button class="bfy-btn bfy-btn-success" onclick="BFYToast.show({ title: 'BaÅŸarÄ±lÄ±!', message: 'Ä°ÅŸlem baÅŸarÄ±yla kaydedildi.', type: 'success' })">
+              âœ… Success Toast
             </button>
-            <button class="bfy-btn bfy-btn-danger" onclick="BFYToast.show({ title: 'Hata!', message: 'Sunucuya erişilemedi.', type: 'danger' })">
-              🚨 Danger Toast
+            <button class="bfy-btn bfy-btn-danger" onclick="BFYToast.show({ title: 'Hata!', message: 'Sunucuya eriÅŸilemedi.', type: 'danger' })">
+              ğŸš¨ Danger Toast
             </button>
-            <button class="bfy-btn bfy-btn-warning" onclick="BFYToast.show({ title: 'Uyarı!', message: 'Lütfen zorunlu alanları doldurun.', type: 'warning' })">
-              ⚠️ Warning Toast
+            <button class="bfy-btn bfy-btn-warning" onclick="BFYToast.show({ title: 'UyarÄ±!', message: 'LÃ¼tfen zorunlu alanlarÄ± doldurun.', type: 'warning' })">
+              âš ï¸ Warning Toast
             </button>
-            <button class="bfy-btn bfy-btn-info" onclick="BFYToast.show({ title: 'Bilgi', message: 'Sistem güncellendi.', type: 'info' })">
-              ℹ️ Info Toast
+            <button class="bfy-btn bfy-btn-info" onclick="BFYToast.show({ title: 'Bilgi', message: 'Sistem gÃ¼ncellendi.', type: 'info' })">
+              â„¹ï¸ Info Toast
             </button>
           </div>
 
-          <pre class="bfy-bg-body bfy-p-3 bfy-rounded bfy-border bfy-border-light-emphasis bfy-fs-sm"><code>// JS Toast Kullanım Kodu
+          <pre class="bfy-bg-body bfy-p-3 bfy-rounded bfy-border bfy-border-light-emphasis bfy-fs-sm"><code>// JS Toast KullanÄ±m Kodu
 BFYToast.show({
-  title: 'Başarılı!',
+  title: 'BaÅŸarÄ±lÄ±!',
   message: 'Profil bilgileriniz kaydedildi.',
   type: 'success', // 'success' | 'danger' | 'warning' | 'info'
   duration: 4000
@@ -186,28 +186,28 @@ BFYToast.show({
         </div>
       </section>
 
-      <!-- 2. Kapatılabilir Bildirim Banners -->
+      <!-- 2. KapatÄ±labilir Bildirim Banners -->
       <section class="bfy-mb-5">
-        <h2 class="bfy-fs-2 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">2. Bildirim Kutuları (.bfy-alert)</h2>
+        <h2 class="bfy-fs-2 bfy-fw-bold bfy-text-body-emphasis bfy-mb-3">2. Bildirim KutularÄ± (.bfy-alert)</h2>
         <div class="doc-card bfy-d-flex bfy-flex-col bfy-gap-3">
           
           <div class="bfy-alert bfy-alert-success bfy-alert-dismissible">
-            <span>✅ <strong>Tebrikler!</strong> İşleminiz başarıyla sonuçlandı.</span>
+            <span>âœ… <strong>Tebrikler!</strong> Ä°ÅŸleminiz baÅŸarÄ±yla sonuÃ§landÄ±.</span>
             <button type="button" class="bfy-btn-close" data-bfy-dismiss="alert"></button>
           </div>
 
           <div class="bfy-alert bfy-alert-danger bfy-alert-dismissible">
-            <span>🚨 <strong>Hata Oluştu!</strong> Lütfen formu tekrar kontrol edin.</span>
+            <span>ğŸš¨ <strong>Hata OluÅŸtu!</strong> LÃ¼tfen formu tekrar kontrol edin.</span>
             <button type="button" class="bfy-btn-close" data-bfy-dismiss="alert"></button>
           </div>
 
           <div class="bfy-alert bfy-alert-warning bfy-alert-dismissible">
-            <span>⚠️ <strong>Dikkat!</strong> Bu işlem geri alınamaz.</span>
+            <span>âš ï¸ <strong>Dikkat!</strong> Bu iÅŸlem geri alÄ±namaz.</span>
             <button type="button" class="bfy-btn-close" data-bfy-dismiss="alert"></button>
           </div>
 
           <div class="bfy-alert bfy-alert-info bfy-alert-dismissible">
-            <span>ℹ️ <strong>Bilgilendirme:</strong> Bakım çalışması saat 02:00'de başlayacaktır.</span>
+            <span>â„¹ï¸ <strong>Bilgilendirme:</strong> BakÄ±m Ã§alÄ±ÅŸmasÄ± saat 02:00'de baÅŸlayacaktÄ±r.</span>
             <button type="button" class="bfy-btn-close" data-bfy-dismiss="alert"></button>
           </div>
 
@@ -220,3 +220,4 @@ BFYToast.show({
 </body>
 
 </html>
+

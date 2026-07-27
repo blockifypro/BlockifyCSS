@@ -36,6 +36,7 @@ window.BFYTheme = {
       }
     } catch (e) { }
     this.updateToggleElements();
+    this.syncSelectElements(theme);
   },
 
   toggleTheme() {
@@ -62,6 +63,25 @@ window.BFYTheme = {
     });
   },
 
+  syncSelectElements(theme) {
+    // Sync any <select data-bfy-theme-select> elements
+    document.querySelectorAll('[data-bfy-theme-select]').forEach(sel => {
+      sel.value = theme === 'auto' ? 'light' : theme;
+    });
+    // Also sync legacy onchange selects that use common theme option values
+    document.querySelectorAll('select').forEach(sel => {
+      const opts = Array.from(sel.options).map(o => o.value);
+      const themeOpts = ['light', 'dark', 'cyberpunk', 'emerald', 'sunset', 'auto'];
+      const isThemeSelect = opts.some(v => themeOpts.includes(v)) && opts.length <= 8;
+      if (isThemeSelect) {
+        const effectiveTheme = theme === 'auto' ? 'light' : theme;
+        if (opts.includes(effectiveTheme)) {
+          sel.value = effectiveTheme;
+        }
+      }
+    });
+  },
+
   init() {
     const saved = this.getTheme();
     this.setTheme(saved);
@@ -80,6 +100,21 @@ window.BFYTheme = {
         this.toggleTheme();
       }
     });
+
+    // Listen for [data-bfy-theme-select] change events
+    document.addEventListener('change', (e) => {
+      const sel = e.target.closest('[data-bfy-theme-select]');
+      if (sel) {
+        this.setTheme(sel.value);
+      }
+    });
+
+    // On DOMContentLoaded, sync selects with current theme
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => this.syncSelectElements(this.getTheme()));
+    } else {
+      this.syncSelectElements(this.getTheme());
+    }
   }
 };
 
@@ -314,6 +349,10 @@ window.BFYUI = {
     }
     modal.classList.add('show');
     document.body.style.overflow = 'hidden';
+    // Blur the page content behind the modal
+    document.querySelectorAll('body > *:not(.bfy-modal):not(.bfy-modal-backdrop)').forEach(el => {
+      el.classList.add('bfy-modal-blur-target');
+    });
   },
 
   closeModal(modal) {
@@ -321,6 +360,10 @@ window.BFYUI = {
     const backdrop = document.querySelector('.bfy-modal-backdrop');
     if (backdrop) backdrop.remove();
     document.body.style.overflow = '';
+    // Remove blur from page content
+    document.querySelectorAll('.bfy-modal-blur-target').forEach(el => {
+      el.classList.remove('bfy-modal-blur-target');
+    });
   }
 };
 
@@ -529,7 +572,7 @@ document.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => {
         preloader.classList.add('bfy-preloader-loaded', 'loaded');
         setTimeout(() => {
-          try { preloader.remove(); } catch (e) {}
+          try { preloader.remove(); } catch (e) { }
         }, 500);
       }, delay);
     });
