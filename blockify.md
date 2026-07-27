@@ -318,6 +318,154 @@
 
 ---
 
+## 🛡️ BFY Framework & Elementor Widget Entegrasyon ve Güvenlik Standartları
+
+Bu bölüm, Elementor eklentilerinde (BFY Elementor Addons) yer alan widget'ların **BlockifyCSS Framework** standartlarına uyarlanması, çalışan mevcut özelliklerin korunması, XSS ve güvenlik açıklarının kapatılması ve production-ready seviyesine getirilmesi için uygulanacak zorunlu kuralları içerir.
+
+### 1. Core Directives (Temel İlkeler)
+
+#### A. Çalışan Özellikleri Koruma İlkesi (Strict Non-Regression)
+1. **Mevcut İşlevleri Bozmama**: Widget'larda çalışan hiçbir kontrol, HTML yapısı, JavaScript döngüsü veya CSS kuralı silinmeyecek veya işlevsiz hale getirilmeyecektir.
+2. **Geriye Dönük Uyumluluk (Backward Compatibility)**: Daha önceden oluşturulmuş widget örneklerinin bozulmaması için varsayılan değerler (`default`) ve `custom` seçim koşulları muhafaza edilecektir.
+
+#### B. Production-Ready & Güvenlik Standartları (Security First)
+1. **Girdi Temizleme (Sanitization & Validation)**:
+   - Sayısal değerler: `absint()`, `intval()`, `floatval()` ile zorlanacaktır.
+   - Metin girdileri: `sanitize_text_field()` ile temizlenecektir.
+   - HTML sınıfları: `sanitize_html_class()` kullanılacaktır.
+   - URL'ler: `esc_url_raw()` ile doğrulanacaktır.
+2. **Çıktı Güvenliği (Output Escaping & XSS Protection)**:
+   - Düz metin çıktıları: `esc_html()`, `esc_html__()` ile escape edilecektir.
+   - HTML Öznitelikleri (`src`, `href`, `class`, `title`, `id` vb.): `esc_attr()`, `esc_url()` ile yazdırılacaktır.
+   - HTML İçerikleri / Zengin Metinler: `wp_kses_post()` veya izin verilen HTML etiketlerini içeren `wp_kses()` süzgecinden geçirilecektir.
+   - JSON verileri / Swiper opsiyonları: `wp_json_encode()` ve `esc_attr()` ile HTML data özniteliğine (`data-swiper-options`) aktarılacaktır.
+
+### 2. Blockify CSS Renk ve Stil Entegrasyonu
+
+#### A. Ön Tanımlı Renk Paleti (Preset Controls)
+Stil kontrollerinde (Arka plan, Yazı Rengi, Kenarlık, Gölge vb.) BFY Blockify renk paleti varsayılan olarak sunulacaktır:
+
+```php
+$this->add_control(
+    'button_bg_color_type',
+    [
+        'label'   => esc_html__( 'Background Color Preset', 'bfy-elementor-addons' ),
+        'type'    => Controls_Manager::SELECT,
+        'default' => 'primary',
+        'options' => $this->get_blockify_color_options(),
+    ]
+);
+```
+
+#### B. Custom (Özel Renk) Esnekliği
+Kullanıcı "Custom" seçtiğinde Elementor renk seçici (`Controls_Manager::COLOR`) aktif hale gelir:
+
+```php
+$this->add_control(
+    'button_bg_color',
+    [
+        'label'     => esc_html__( 'Custom Background Color', 'bfy-elementor-addons' ),
+        'type'      => Controls_Manager::COLOR,
+        'condition' => [
+            'button_bg_color_type' => 'custom',
+        ],
+        'selectors' => [
+            '{{WRAPPER}} .bfy-btn' => 'background-color: {{VALUE}};',
+        ],
+    ]
+);
+```
+
+#### C. CSS Değişkenleri ve Yüksek Spesifiklik (High Specificity)
+Preset seçimlerinde CSS değişkenleri (`var(--bfy-{{VALUE}})`) ve yüksek spesifiklikli selectors tanımları kullanılmalıdır:
+
+```php
+'selectors' => [
+    '{{WRAPPER}} .bfy-swiper-button-next, {{WRAPPER}} .bfy-swiper-button-prev' => 'color: var(--bfy-{{VALUE}}, #ffffff) !important;',
+    '{{WRAPPER}} .bfy-swiper-button-next svg path' => 'fill: var(--bfy-{{VALUE}}, #ffffff) !important;',
+],
+```
+
+### 3. Elementor Control Section Yapılandırma Kuralları
+
+1. **Bölüm Çakışmalarını Önleme**: `$this->start_controls_section()` çağrısı yapılmadan önce bir önceki bölümün `$this->end_controls_section()` ile kapatıldığından emin olunmalıdır.
+2. **Mükerrer Bölüm Tanımlamama**: Aynı bölüm ID'si (`section_style_navigation` vb.) iki defa açılmamalıdır.
+3. **Tab & Section Sıralaması**: İç içe geçen `start_controls_tabs` ve `start_controls_tab` yapıları sırasıyla kapatıldıktan sonra bölüm sonlandırılmalıdır.
+
+```php
+// Doğru Yapı
+$this->start_controls_section( 'section_id', [...] );
+    $this->start_controls_tabs( 'tabs_id' );
+        $this->start_controls_tab( 'tab_1', [...] );
+            // Kontroller
+        $this->end_controls_tab();
+        $this->start_controls_tab( 'tab_2', [...] );
+            // Kontroller
+        $this->end_controls_tab();
+    $this->end_controls_tabs();
+$this->end_controls_section();
+```
+
+### 4. İkon ve SVG Uyum Standartları
+
+1. **Font Icon & Inline SVG Çift Desteği**:
+   Elementor hem FontAwesome simgelerini hem de satıriçi SVG elemanlarını destekler. Bu nedenle stil kuralları her iki yapıyı da kapsamalıdır:
+
+   ```css
+   .bfy-widget .bfy-icon-wrapper svg {
+       fill: currentColor !important;
+       color: inherit !important;
+   }
+   .bfy-widget .bfy-icon-wrapper svg path {
+       fill: currentColor !important;
+   }
+   ```
+
+2. **Dinamik İkon Render Güvenliği**:
+   `Icons_Manager::render_icon()` çağrılırken öznitelikler güvenli şekilde aktarılmalıdır:
+   ```php
+   \Elementor\Icons_Manager::render_icon( $settings['nav_icon_next'], [ 'aria-hidden' => 'true' ] );
+   ```
+
+### 5. Render ve Güvenli HTML Çıktı Mantığı (PHP Example)
+
+```php
+protected function render() {
+    $settings = $this->get_settings_for_display();
+
+    if ( empty( $settings['slides'] ) || ! is_array( $settings['slides'] ) ) {
+        return;
+    }
+
+    $this->add_render_attribute( 'wrapper', 'class', 'bfy-carousel-basic-wrapper' );
+    
+    // Preset Sınıfı Ekleme
+    if ( ! empty( $settings['title_color_type'] ) && 'custom' !== $settings['title_color_type'] ) {
+        $this->add_render_attribute( 'title', 'class', 'bfy-text-' . sanitize_html_class( $settings['title_color_type'] ) );
+    }
+    ?>
+    <div <?php $this->print_render_attribute_string( 'wrapper' ); ?>>
+        <?php foreach ( $settings['slides'] as $index => $slide ) : ?>
+            <div class="swiper-slide">
+                <h3 <?php $this->print_render_attribute_string( 'title' ); ?>>
+                    <?php echo esc_html( $slide['title'] ); ?>
+                </h3>
+            </div>
+        <?php endforeach; ?>
+    </div>
+    <?php
+}
+```
+
+### 6. Özet Altın Kurallar (Golden Rules Summary)
+
+> 1. **Çalışanı Bozma**: Çalışan hiçbir widget özelliğini veya HTML/CSS/JS mantığını silme/değiştirme.
+> 2. **Blockify Uyumu**: Renk ve stil alanlarını `get_blockify_color_options()` ve `var(--bfy-...)` standartlarıyla entegre et.
+> 3. **Güvenlik & Escape**: Tüm PHP çıktılarını `esc_html`, `esc_attr`, `esc_url`, `wp_kses_post` ile koru.
+> 4. **Production-Ready**: PHP lint hatalarından temizlenmiş, performanslı ve güvenli kod yaz.
+
+---
+
 ## 🤖 AI Code Conversion Guidelines & Prompt Instructions
 
 When converting existing HTML/CSS or Tailwind code into **BlockifyCSS**:
